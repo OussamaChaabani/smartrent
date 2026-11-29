@@ -11,7 +11,7 @@
 }
 .listing-card__media {
   display: flex;
-  flex: 0 0 200px;
+  flex: 1 0 200px;
   min-height: 190px;
   text-decoration: none;
 }
@@ -20,7 +20,9 @@
 }
 .listing-card__body {
   display: flex;
-  flex: 1 1 280px;
+  /* Prend presque toute la place libre ; la photo ne s'élargit que si le texte passe dessous */
+  flex: 999 1 260px;
+  box-sizing: border-box;
   flex-direction: column;
   gap: 10px;
   min-width: 0;

@@ -1,4 +1,5 @@
 .listing-form {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -11,8 +12,15 @@
 .listing-form__row .ui-field {
   flex: 1 1 200px;
 }
-.listing-form__row--compact .ui-field {
-  flex-basis: 140px;
+/* Quatre champs courts : une ligne si le formulaire est assez large, sinon deux par deux */
+.listing-form__row--compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (min-width: 500px) {
+  .listing-form__row--compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .listing-form .listing-form__description {
   min-height: 96px;

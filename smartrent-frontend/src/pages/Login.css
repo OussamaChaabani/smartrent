@@ -101,10 +101,6 @@
   }
 }
 @media (max-width: 639.98px) {
-  /* Annule la marge que .ui-main ajoute sur téléphone (base.css) */
-  .pg-login .login {
-    padding-block: 0;
-  }
   .pg-login .login__form-side {
     padding-block: var(--space-5) var(--space-6);
   }

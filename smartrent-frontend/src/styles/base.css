@@ -217,7 +217,8 @@
 
 /* Téléphone */
 @media (max-width: 639.98px) {
-  .ui-main {
+  /* Les pages en pleine largeur (accueil, connexion) gèrent leurs propres marges */
+  .ui-main:where(:not(.ui-main--full)) {
     padding-block: var(--space-5) var(--space-7);
   }
   .ui-page .ui-card:not(.detail__location) {
