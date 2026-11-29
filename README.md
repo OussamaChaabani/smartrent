@@ -13,6 +13,7 @@ Projet académique, Tunisie, 2026. Zone pilote : Grand Tunis.
 | Dossier | Contenu | État |
 |---|---|---|
 | `smartrent-frontend/` | Application React + Vite | En cours (données fictives) |
+| `supabase/` | Schéma, règles RLS, fonctions et données de test (SQL) | En place |
 | `backend/` | API Express | À créer |
 | Service IA | Python + FastAPI | À créer |
 

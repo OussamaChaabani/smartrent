@@ -1,0 +1,51 @@
+/* Variables du design SmartRent */
+:root {
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-strong: #0b5f58;
+  --color-primary-soft: #e6f4f1;
+  --color-primary-dark: #0f3d3a;
+  --color-on-dark: #d3ece8;
+
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-muted: #e9edf2;
+  --color-border: #e3e7ec;
+  --color-border-strong: #cbd5e1;
+
+  --color-text: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+
+  --color-success-bg: #e8f5ec;
+  --color-success-text: #166534;
+  --color-good-bg: #dcf3e3;
+  --color-good-text: #14532d;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
+  --color-error-bg: #fee2e2;
+  --color-error-text: #991b1b;
+
+  --font-body: Inter, system-ui, sans-serif;
+  --font-title: 'Space Grotesk', Inter, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Hauteur minimale des éléments cliquables */
+  --control-height: 44px;
+  --control-height-lg: 48px;
+}

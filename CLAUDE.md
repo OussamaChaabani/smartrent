@@ -35,9 +35,12 @@ Racine Git : `smartrent/` (branche `main`). Le frontend est dans `smartrent-fron
 smartrent-frontend/src/
 ├── pages/        Home, Login, NouveauMotDePasse, Profil, Recherche, Detail, Comparer, Favoris,
 │                 Dashboard, MesAnnonces, NotFound (un fichier .css par page, scopé par .pg-<page>)
-├── components/   Navbar, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── components/   PageLayout, Navbar, Footer, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── constants/    options.js (listes communes, alignées sur supabase/schema.sql, vérifiées par un test)
 ├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
-├── lib/          supabase.js (client Supabase), authErrors.js (messages d'erreur en français)
+├── lib/          supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
+│                 redirect.js (retour sûr après connexion) ; tests Vitest dans les fichiers *.test.js
+├── styles/       tokens.css (variables), base.css (classes « ui- », propriétés CSS logiques)
 ├── data/         listings.js (DONNÉES FICTIVES, à remplacer par l'API)
 ├── App.jsx       routes
 └── main.jsx
@@ -52,6 +55,9 @@ Les pages ont été générées depuis une maquette : beaucoup de styles inline 
 Les données affichées (annonces, scores, prix, stats du dashboard, comparaison, favoris) sont fictives.
 
 ## Supabase
+Le SQL exécuté dans Supabase est dans `supabase/schema.sql` puis `supabase/functions.sql`.
+Ces fichiers font référence : ne pas relancer `schema.sql` sans prévenir (il supprime et recrée les annonces `seed`).
+
 Tables (schéma `public`) : `profiles` (préférences + poids du score, lié à `auth.users`),
 `listings` (annonces, `estimated_price`, `price_gap_pct`, `price_flag`, `lat`, `lng`, `source`),
 `favorites`, `listing_views`, `comparisons`. RLS activé sur toutes les tables.
@@ -76,7 +82,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 - Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
 - La détection de prix atypique est présentée comme une aide à la décision, jamais comme une accusation de fraude.
 - Avant une modification importante, présenter le plan et attendre validation.
-- Après chaque modification, vérifier que `npm run build` passe.
+- Après chaque modification, vérifier que `npm run build` et `npm test` passent.
 
 ## Méthode de travail
 Une seule phase à la fois. Pour chaque phase :
@@ -110,6 +116,8 @@ Les tests de chaque partie sont écrits avec elle ; le rapport et la documentati
    - onglet de `/login` lu depuis l'URL, barre de navigation réduite pour les visiteurs, appel à l'action de l'accueil adapté aux personnes connectées.
 2. Nettoyage du frontend : composants réutilisables, CSS organisé, responsive mobile, états de chargement et d'erreur, listes (régions, etc.) centralisées.
 3. Backend Express : routes, vérification du JWT Supabase, annonces et filtres, score de compatibilité avec explication, coût global, favoris, profil, CRUD annonces, dashboard.
+   - À traiter : la politique RLS `listings_update_owner` (et l'insertion) laisse un propriétaire écrire `estimated_price`, `price_gap_pct`, `price_flag` et `source` directement via Supabase.
+   - À traiter : `handle_new_user` n'enregistre pas le statut choisi à l'inscription (perdu si la confirmation par e-mail est activée).
 4. Raccordement du frontend à l'API (fin des données fictives).
    - La page Profil affiche encore « Sarra Ben Ali » et des valeurs fictives : elle doit lire et enregistrer le vrai profil Supabase (préférences et poids du score), via l'API.
 5. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.

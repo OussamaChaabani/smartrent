@@ -1,2 +1,14 @@
-:where(.pg-notfound) .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:#0F766E;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
-:where(.pg-notfound) .cta:hover{background:#115E59}
+.pg-notfound .notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: 72px;
+  text-align: center;
+}
+.pg-notfound .notfound__code {
+  color: var(--color-primary);
+  font-family: var(--font-title);
+  font-size: 64px;
+  font-weight: 700;
+}

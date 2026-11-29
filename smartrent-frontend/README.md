@@ -11,6 +11,7 @@ cp .env.example .env   # puis renseigner les deux variables
 npm run dev            # http://localhost:5173
 npm run build          # version de production dans dist/
 npm run preview        # tester la version de production
+npm test               # tests unitaires (Vitest)
 ```
 Redémarrer `npm run dev` après toute modification de `.env`.
 
@@ -25,9 +26,11 @@ Redémarrer `npm run dev` après toute modification de `.env`.
 src/
 ├── pages/        Home, Login, NouveauMotDePasse, Profil, Recherche, Detail,
 │                 Comparer, Favoris, Dashboard, MesAnnonces, NotFound  (+ un .css par page)
-├── components/   Navbar, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── components/   PageLayout, Navbar, Footer, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── constants/    options.js (listes communes, alignées sur le schéma Supabase)
 ├── context/      AuthContext (session, profil, connexion, mot de passe)
-├── lib/          supabase.js (client Supabase), authErrors.js (messages d'erreur)
+├── lib/          supabase.js, authErrors.js (erreurs), format.js (prix, distances), redirect.js
+├── styles/       tokens.css (variables), base.css (classes communes « ui- »)
 ├── data/         listings.js (données fictives)
 ├── App.jsx       routes
 └── main.jsx
