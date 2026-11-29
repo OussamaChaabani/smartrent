@@ -1,0 +1,97 @@
+.listing-card {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+.listing-card:hover {
+  border-color: #94a3b8;
+}
+.listing-card__media {
+  display: flex;
+  flex: 0 0 200px;
+  min-height: 190px;
+  text-decoration: none;
+}
+.listing-card__photo {
+  flex: 1;
+}
+.listing-card__body {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-block: 18px;
+  padding-inline: 20px;
+}
+.listing-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.listing-card__heading {
+  min-width: 0;
+}
+.listing-card .listing-card__title {
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.listing-card .listing-card__title:hover {
+  text-decoration: underline;
+}
+.listing-card__facts {
+  margin-block-start: 2px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.listing-card__heart {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: #b91c1c;
+  cursor: pointer;
+}
+.listing-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.listing-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: auto;
+}
+.listing-card__prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.listing-card__price {
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+}
+.listing-card__total {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}

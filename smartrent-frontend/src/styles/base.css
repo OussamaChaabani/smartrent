@@ -97,6 +97,11 @@
 .ui-btn--secondary:hover {
   background: var(--color-surface-hover);
 }
+.ui-btn--sm {
+  min-height: var(--control-height);
+  padding-inline: 14px;
+  font-size: 15px;
+}
 .ui-link-button {
   padding: 0;
   border: 0;
@@ -129,6 +134,11 @@
   font: inherit;
   font-size: 16px;
 }
+.ui-input--sm {
+  min-height: var(--control-height);
+  padding-inline: var(--space-3);
+  font-size: 15px;
+}
 .ui-hint {
   color: var(--color-text-muted);
   font-size: 13px;
@@ -143,6 +153,23 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
+}
+
+.ui-card__title {
+  margin: 0;
+  font-size: 20px;
+}
+/* Ligne « libellé … valeur » */
+.ui-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 15px;
+}
+.ui-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
 }
 
 /* Badges */

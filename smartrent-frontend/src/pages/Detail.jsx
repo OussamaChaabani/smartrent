@@ -1,9 +1,108 @@
-import { Link } from 'react-router-dom'
-import Navbar from '../components/Navbar'
+import { useCallback } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import AmenityPills from '../components/AmenityPills'
+import CostBreakdown from '../components/CostBreakdown'
+import ListingPhoto from '../components/ListingPhoto'
+import { ListingMap } from '../components/MapPlaceholder'
+import PageLayout from '../components/PageLayout'
+import PriceAnalysis from '../components/PriceAnalysis'
+import ScoreBadge from '../components/ScoreBadge'
+import ScoreExplanation from '../components/ScoreExplanation'
+import { AsyncContent, EmptyState } from '../components/states'
+import { useAsync } from '../hooks/useAsync'
+import {
+  formatArea, formatBedrooms, formatDistance, formatFloor, formatFurnished, formatPrice,
+} from '../lib/format'
+import { amenitiesOf } from '../lib/listing'
+import { getListing } from '../services/listings'
 import './Detail.css'
 
-export default function Detail() {
+const publishedLabel = (days) => (days > 1 ? `publié il y a ${days} jours` : 'publié il y a 1 jour')
+
+function ListingDetail({ listing }) {
+  const { pathname } = useLocation()
+  const amenities = amenitiesOf(listing)
+  const pills = [
+    formatArea(listing.surface), formatBedrooms(listing.bedrooms), formatFloor(listing.floor),
+    formatFurnished(listing.furnished), ...(listing.air_conditioning ? ['Climatisation'] : []),
+  ]
+
   return (
-<div className="pg-detail" style={{ minHeight: "100%", background: "#F6F7F9", fontFamily: "Inter,system-ui,sans-serif", color: "#0F172A" }}><Navbar active="search" /><main style={{ maxWidth: "1240px", margin: "0 auto", padding: "24px 32px 64px", boxSizing: "border-box" }}><Link to="/recherche" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "15px" }}>← Retour aux résultats</Link><div style={{ display: "flex", flexWrap: "wrap", gap: "12px", margin: "8px 0 24px" }}><div style={{ flex: "2 1 420px", minHeight: "340px", borderRadius: "16px", background: "linear-gradient(135deg,#CFE8E4,#E6EEF5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B5F58", fontSize: "15px", gap: "10px" }}><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"></path></svg>Photo principale</div><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "12px" }}><div style={{ flex: "1", minHeight: "164px", borderRadius: "16px", background: "#DCE8EE", display: "flex", alignItems: "center", justifyContent: "center", color: "#334155", fontSize: "14px" }}>Photo 2 · salon</div><div style={{ flex: "1", minHeight: "164px", borderRadius: "16px", background: "#E3E8D8", display: "flex", alignItems: "center", justifyContent: "center", color: "#334155", fontSize: "14px" }}>Photo 3 · cuisine</div></div></div><div style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "flex-start" }}><div style={{ flex: "2 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}><section><h1 style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "36px", letterSpacing: "-0.02em" }}>S+1 meublé · Le Bardo</h1><p style={{ margin: "0 0 16px", fontSize: "16px", color: "#475569" }}>Le Bardo, Tunis · publié il y a 2 jours</p><div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}><span style={{ padding: "8px 14px", borderRadius: "999px", background: "#fff", border: "1px solid #E3E7EC", fontSize: "15px" }}>52 m²</span><span style={{ padding: "8px 14px", borderRadius: "999px", background: "#fff", border: "1px solid #E3E7EC", fontSize: "15px" }}>1 chambre</span><span style={{ padding: "8px 14px", borderRadius: "999px", background: "#fff", border: "1px solid #E3E7EC", fontSize: "15px" }}>3e étage</span><span style={{ padding: "8px 14px", borderRadius: "999px", background: "#fff", border: "1px solid #E3E7EC", fontSize: "15px" }}>Meublé</span><span style={{ padding: "8px 14px", borderRadius: "999px", background: "#fff", border: "1px solid #E3E7EC", fontSize: "15px" }}>Climatisation</span></div></section><section className="card"><h2 style={{ margin: "0", fontSize: "20px" }}>Pourquoi ce logement vous est recommandé</h2><div style={{ display: "flex", flexDirection: "column", gap: "14px" }}><div><div className="row"><span>Budget · 480 DT sur 600 DT</span><strong>100 %</strong></div><div className="bar"><span style={{ width: "100%" }}></span></div></div><div><div className="row"><span>Distance · 1,8 km sur 5 km max</span><strong>92 %</strong></div><div className="bar"><span style={{ width: "92%" }}></span></div></div><div><div className="row"><span>Superficie · 52 m² pour 40 m² min</span><strong>85 %</strong></div><div className="bar"><span style={{ width: "85%" }}></span></div></div><div><div className="row"><span>Équipements · meublé, climatisation, transport</span><strong>90 %</strong></div><div className="bar"><span style={{ width: "90%" }}></span></div></div><div><div className="row"><span>Prix cohérent avec l’estimation</span><strong>95 %</strong></div><div className="bar"><span style={{ width: "95%" }}></span></div></div></div><p style={{ margin: "0", fontSize: "14px", color: "#475569" }}>Le score pondère ces critères selon les priorités de votre profil.</p></section><section className="card"><h2 style={{ margin: "0", fontSize: "20px" }}>Analyse du prix</h2><div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}><div><div style={{ fontSize: "14px", color: "#475569" }}>Prix de l’annonce</div><div style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "30px", fontWeight: "700" }}>480 DT</div></div><div><div style={{ fontSize: "14px", color: "#475569" }}>Prix estimé par l’IA</div><div style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "30px", fontWeight: "700" }}>500 DT</div></div><div><div style={{ fontSize: "14px", color: "#475569" }}>Écart</div><div style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "30px", fontWeight: "700", color: "#166534" }}>−4 %</div></div></div><div style={{ position: "relative", height: "56px" }}><div style={{ position: "absolute", top: "24px", left: "0", right: "0", height: "8px", borderRadius: "4px", background: "linear-gradient(90deg,#BFE3C9 0%,#BFE3C9 60%,#FDE7B0 80%,#F8C9A8 100%)" }}></div><div style={{ position: "absolute", left: "44%", top: "12px", width: "4px", height: "32px", borderRadius: "2px", background: "#0F172A" }}></div><div style={{ position: "absolute", left: "44%", top: "-6px", transform: "translateX(-50%)", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>Estimé 500</div><div style={{ position: "absolute", left: "36%", top: "12px", width: "4px", height: "32px", borderRadius: "2px", background: "#0F766E" }}></div><div style={{ position: "absolute", left: "36%", top: "46px", transform: "translateX(-50%)", fontSize: "12px", fontWeight: "600", color: "#0B5F58", whiteSpace: "nowrap" }}>Annonce 480</div></div><p style={{ margin: "0", padding: "12px 14px", borderRadius: "10px", background: "#E8F5EC", color: "#166534", fontSize: "15px" }}>Le prix demandé est proche de l’estimation du modèle pour des logements similaires au Bardo.</p><p style={{ margin: "0", fontSize: "13px", color: "#475569" }}>Estimation indicative fournie comme aide à la décision. Elle ne prouve ni la qualité ni la fiabilité d’une annonce.</p></section><section className="card"><h2 style={{ margin: "0", fontSize: "20px" }}>Description</h2><p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#334155" }}>Appartement lumineux au troisième étage, entièrement meublé, avec cuisine équipée et climatisation. Arrêt de métro léger et de bus à quelques minutes à pied.</p><div style={{ display: "flex", flexWrap: "wrap", gap: "8px 28px", fontSize: "15px", color: "#334155" }}><span>✓ Cuisine équipée</span><span>✓ Climatisation</span><span>✓ Ascenseur</span><span>✓ Transport à proximité</span></div></section><section className="card" style={{ padding: "0", overflow: "hidden" }}><div style={{ padding: "22px 26px 0" }}><h2 style={{ margin: "0 0 4px", fontSize: "20px" }}>Localisation</h2><p style={{ margin: "0 0 14px", fontSize: "15px", color: "#475569" }}>1,8 km de l’Université de la Manouba · environ 8 min en voiture, 25 min en transport</p></div><svg viewBox="0 0 800 240" width="100%" style={{ display: "block", background: "#E9EEF2" }} role="img" aria-label="Carte schématique : logement et université"><rect x="560" y="20" width="180" height="80" rx="10" fill="#CFE6D4"></rect><g stroke="#fff" strokeWidth="12" fill="none"><path d="M-10 70 L810 100"></path><path d="M-10 190 L810 150"></path><path d="M220 -10 L250 250"></path><path d="M520 -10 L500 250"></path></g><path d="M260 120 C 380 100, 460 150, 600 120" stroke="#0F766E" strokeWidth="4" strokeDasharray="8 6" fill="none"></path><g fontFamily="Inter,sans-serif" fontSize="13" fontWeight="600" textAnchor="middle"><g transform="translate(260 120)"><circle r="14" fill="#0F766E"></circle><circle r="5" fill="#fff"></circle><text y="34" fill="#0F172A">Logement</text></g><g transform="translate(600 120)"><circle r="14" fill="#0F172A"></circle><circle r="5" fill="#fff"></circle><text y="34" fill="#0F172A">Université</text></g></g></svg></section></div><aside style={{ flex: "1 1 320px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}><div className="card" style={{ gap: "14px" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ padding: "6px 12px", borderRadius: "999px", background: "#0F766E", color: "#fff", fontWeight: "600", fontSize: "15px" }}>94 % compatible</span></div><div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}><span style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "38px", fontWeight: "700" }}>480 DT</span><span style={{ color: "#475569" }}>/ mois</span></div><Link to="/favoris" className="cta">Ajouter aux favoris</Link><Link to="/comparer" className="out">Ajouter à la comparaison</Link><Link to="/logement" className="out">Contacter l’annonceur</Link></div><div className="card" style={{ gap: "12px" }}><h2 style={{ margin: "0", fontSize: "18px" }}>Coût mensuel global</h2><div className="row"><span style={{ color: "#475569" }}>Loyer</span><strong>480 DT</strong></div><div className="row"><span style={{ color: "#475569" }}>Transport estimé</span><strong>25 DT</strong></div><div className="row"><span style={{ color: "#475569" }}>Charges estimées</span><strong>40 DT</strong></div><div className="row" style={{ borderTop: "1px solid #E3E7EC", paddingTop: "12px", fontSize: "17px" }}><span>Total estimé</span><strong style={{ fontSize: "22px" }}>545 DT</strong></div><p style={{ margin: "0", fontSize: "13px", color: "#475569" }}>Transport et charges sont des estimations, calculées lorsque les informations sont disponibles.</p></div></aside></div></main></div>
+    <>
+      <div className="detail__photos">
+        <ListingPhoto icon={40} label="Photo principale" className="detail__photo-main" />
+        <div className="detail__photo-side">
+          <ListingPhoto tone={1} label="Photo 2" className="detail__photo-small" />
+          <ListingPhoto tone={2} label="Photo 3" className="detail__photo-small" />
+        </div>
+      </div>
+
+      <div className="detail__columns">
+        <div className="detail__content">
+          <section>
+            <h1 className="ui-title detail__title">{listing.title} · {listing.district}</h1>
+            <p className="ui-text detail__subtitle">{listing.district}, {listing.region} · {publishedLabel(listing.published_days_ago)}</p>
+            <AmenityPills items={pills} />
+          </section>
+
+          <ScoreExplanation details={listing.compatibility.details} />
+
+          <PriceAnalysis price={listing.price} estimate={listing.estimated_price} gap={listing.price_gap_pct} flag={listing.price_flag} />
+
+          <section className="ui-card">
+            <h2 className="ui-card__title">Description</h2>
+            <p className="detail__description">{listing.description}</p>
+            <div className="detail__amenities">
+              {amenities.map((amenity) => <span key={amenity}>✓ {amenity}</span>)}
+            </div>
+          </section>
+
+          <section className="ui-card detail__location">
+            <div className="detail__location-text">
+              <h2 className="ui-card__title">Localisation</h2>
+              <p>
+                {formatDistance(listing.distance_km)} de l’{listing.context.place} · environ {listing.drive_minutes} min en voiture, {listing.transit_minutes} min en transport
+              </p>
+            </div>
+            <ListingMap />
+          </section>
+        </div>
+
+        <aside className="detail__aside">
+          <div className="ui-card detail__summary">
+            <div><ScoreBadge score={listing.compatibility.score} suffix="compatible" className="detail__score" /></div>
+            <div className="detail__price"><strong>{formatPrice(listing.price)}</strong><span>/ mois</span></div>
+            {/* Favoris, comparaison et contact seront actifs en phase 4 */}
+            <Link to="/favoris" className="ui-btn ui-btn--primary">Ajouter aux favoris</Link>
+            <Link to="/comparer" className="ui-btn ui-btn--secondary">Ajouter à la comparaison</Link>
+            <Link to={pathname} className="ui-btn ui-btn--secondary">Contacter l’annonceur</Link>
+          </div>
+          <CostBreakdown price={listing.price} transport={listing.transport_cost_est} charges={listing.charges_est} total={listing.total_cost} />
+        </aside>
+      </div>
+    </>
+  )
+}
+
+export default function Detail() {
+  const { id } = useParams()
+  const load = useCallback(() => getListing(id), [id])
+  const state = useAsync(load)
+
+  return (
+    <PageLayout active="search" className="pg-detail" mainClassName="detail">
+      <Link to="/recherche" className="detail__back">← Retour aux résultats</Link>
+      <AsyncContent
+        state={state}
+        isEmpty={(listing) => !listing}
+        empty={
+          <EmptyState title="Logement introuvable" text="Cette annonce n’existe pas ou n’est plus disponible.">
+            <Link to="/recherche" className="ui-btn ui-btn--primary">Voir les logements</Link>
+          </EmptyState>
+        }
+      >
+        {(listing) => <ListingDetail listing={listing} />}
+      </AsyncContent>
+    </PageLayout>
   )
 }

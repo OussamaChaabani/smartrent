@@ -26,15 +26,21 @@ Redémarrer `npm run dev` après toute modification de `.env`.
 src/
 ├── pages/        Home, Login, NouveauMotDePasse, Profil, Recherche, Detail,
 │                 Comparer, Favoris, Dashboard, MesAnnonces, NotFound  (+ un .css par page)
-├── components/   PageLayout, Navbar, Footer, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── components/   mise en page, cartes, badges, filtres, états (chargement, erreur, vide)
 ├── constants/    options.js (listes communes, alignées sur le schéma Supabase)
 ├── context/      AuthContext (session, profil, connexion, mot de passe)
-├── lib/          supabase.js, authErrors.js (erreurs), format.js (prix, distances), redirect.js
+├── hooks/        useAsync (chargement, erreur, nouvel essai)
+├── lib/          supabase.js, authErrors.js, format.js, listing.js, validation.js, redirect.js
+├── services/     accès aux données (fictives pour l'instant, API Express en phase 4)
 ├── styles/       tokens.css (variables), base.css (classes communes « ui- »)
-├── data/         listings.js (données fictives)
+├── data/         listings.js (données fictives, lues par services/ uniquement)
 ├── App.jsx       routes
 └── main.jsx
 ```
+
+## Tester les états d'affichage (développement seulement)
+Ajouter `?etat=chargement`, `?etat=erreur` ou `?etat=vide` à l'adresse de la recherche, d'une fiche
+logement, des favoris ou de la comparaison. Ce paramètre n'existe pas dans la version de production.
 
 ## Routes
 | Route | Accès |

@@ -11,6 +11,7 @@ import Favoris from './pages/Favoris'
 import Dashboard from './pages/Dashboard'
 import MesAnnonces from './pages/MesAnnonces'
 import NotFound from './pages/NotFound'
+import ErrorBoundary from './components/ErrorBoundary'
 import ProtectedRoute from './components/ProtectedRoute'
 import SplashScreen from './components/SplashScreen'
 import { AuthProvider, useAuth } from './context/AuthContext'
@@ -35,25 +36,27 @@ function AppRoutes() {
   if (recovery && pathname !== NEW_PASSWORD_PATH) return <Navigate to={NEW_PASSWORD_PATH} replace />
 
   return (
-    <Routes>
-      {/* Pages publiques */}
-      <Route path="/login" element={<Login />} />
-      <Route path={NEW_PASSWORD_PATH} element={<NouveauMotDePasse />} />
+    <ErrorBoundary resetKey={pathname}>
+      <Routes>
+        {/* Pages publiques */}
+        <Route path="/login" element={<Login />} />
+        <Route path={NEW_PASSWORD_PATH} element={<NouveauMotDePasse />} />
 
-      {/* Pages privées */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/profil" element={<Profil />} />
-        <Route path="/recherche" element={<Recherche />} />
-        <Route path="/logement" element={<Detail />} />
-        <Route path="/logement/:id" element={<Detail />} />
-        <Route path="/comparer" element={<Comparer />} />
-        <Route path="/favoris" element={<Favoris />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/mes-annonces" element={<MesAnnonces />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+        {/* Pages privées */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/profil" element={<Profil />} />
+          <Route path="/recherche" element={<Recherche />} />
+          <Route path="/logement" element={<Detail />} />
+          <Route path="/logement/:id" element={<Detail />} />
+          <Route path="/comparer" element={<Comparer />} />
+          <Route path="/favoris" element={<Favoris />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/mes-annonces" element={<MesAnnonces />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </ErrorBoundary>
   )
 }
 

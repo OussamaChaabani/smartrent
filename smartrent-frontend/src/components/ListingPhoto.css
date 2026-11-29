@@ -1,0 +1,23 @@
+.listing-photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--color-primary-strong);
+  font-size: 15px;
+}
+.listing-photo--0 {
+  background: linear-gradient(135deg, #cfe8e4, #e6eef5);
+}
+.listing-photo--1 {
+  background: linear-gradient(135deg, #dce8ee, #e8eedb);
+}
+.listing-photo--2 {
+  background: linear-gradient(135deg, #e3e8d8, #e6eef5);
+}
+.listing-photo__badge {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+}

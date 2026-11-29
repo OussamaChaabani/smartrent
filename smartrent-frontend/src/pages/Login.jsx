@@ -5,6 +5,7 @@ import { MIN_PASSWORD_LENGTH, PROFILE_DEFAULTS, USER_STATUSES } from '../constan
 import { useAuth } from '../context/AuthContext'
 import { translateAuthError } from '../lib/authErrors'
 import { safeReturnPath } from '../lib/redirect'
+import { emailError } from '../lib/validation'
 import './Login.css'
 
 const BENEFITS = [
@@ -48,6 +49,8 @@ export default function Login() {
     setError('')
     setInfo('')
     if (isSignup && !form.fullName.trim()) return setError('Indiquez votre nom complet.')
+    const invalidEmail = emailError(form.email)
+    if (invalidEmail) return setError(invalidEmail)
     setBusy(true)
     try {
       if (isLogin) {
@@ -73,7 +76,8 @@ export default function Login() {
   const onReset = async () => {
     setError('')
     setInfo('')
-    if (!form.email.trim()) return setError('Saisissez votre e-mail, puis cliquez sur « Réinitialiser ».')
+    const invalidEmail = emailError(form.email)
+    if (invalidEmail) return setError(invalidEmail)
     const { error } = await resetPassword(form.email.trim())
     if (error) setError(translateAuthError(error.message))
     else setInfo('Un e-mail de réinitialisation vous a été envoyé.')

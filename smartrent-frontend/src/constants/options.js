@@ -43,6 +43,14 @@ export const PREFERRED_ROOMS = [
   { value: NO_PREFERENCE, label: 'Peu importe' },
 ]
 
+// Filtre de recherche sur listings.bedrooms
+export const BEDROOM_FILTERS = [
+  { value: 'toutes', label: 'Toutes' },
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3 et plus' },
+]
+
 // profiles.furnished
 export const FURNISHED_PREFERENCES = [
   { value: 'oui', label: 'Meublé' },

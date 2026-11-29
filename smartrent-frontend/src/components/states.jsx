@@ -1,0 +1,37 @@
+import './states.css'
+
+export function Loader({ label = 'Chargement…' }) {
+  return (
+    <div className="state" role="status">
+      <span className="state__spinner" aria-hidden="true" />
+      <span>{label}</span>
+    </div>
+  )
+}
+
+export function ErrorMessage({ message = 'Impossible de charger les données.', onRetry }) {
+  return (
+    <div className="state" role="alert">
+      <p className="ui-alert ui-alert--error">{message}</p>
+      {onRetry && <button type="button" className="ui-btn ui-btn--primary" onClick={onRetry}>Réessayer</button>}
+    </div>
+  )
+}
+
+export function EmptyState({ title, text, children }) {
+  return (
+    <div className="state">
+      <h2 className="state__title">{title}</h2>
+      {text && <p className="ui-text">{text}</p>}
+      {children}
+    </div>
+  )
+}
+
+// Affiche l'état correspondant au résultat de useAsync, puis le contenu
+export function AsyncContent({ state, isEmpty, empty, children }) {
+  if (state.loading) return <Loader />
+  if (state.error) return <ErrorMessage onRetry={state.retry} />
+  if (isEmpty?.(state.data)) return empty
+  return children(state.data)
+}

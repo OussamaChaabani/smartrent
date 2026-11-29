@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { formatArea, formatDistance, formatGap, formatPercent, formatPrice } from './format'
+import {
+  formatArea, formatBedrooms, formatDistance, formatFloor, formatFurnished,
+  formatGap, formatPercent, formatPrice,
+} from './format'
 
 // Les séparateurs de milliers français sont des espaces insécables : on les normalise
 const plain = (text) => text.replace(/\s/g, ' ')
@@ -20,6 +23,17 @@ describe('format', () => {
   it('affiche les surfaces et les pourcentages', () => {
     expect(formatArea(52)).toBe('52 m²')
     expect(formatPercent(94)).toBe('94 %')
+  })
+
+  it('accorde les chambres, les étages et l’ameublement', () => {
+    expect(formatBedrooms(1)).toBe('1 chambre')
+    expect(formatBedrooms(2)).toBe('2 chambres')
+    expect(formatFloor(0)).toBe('Rez-de-chaussée')
+    expect(formatFloor(1)).toBe('1er étage')
+    expect(formatFloor(3)).toBe('3e étage')
+    expect(formatFloor(null)).toBe('—')
+    expect(formatFurnished(true)).toBe('Meublé')
+    expect(formatFurnished(false)).toBe('Non meublé')
   })
 
   it('affiche le signe de l’écart avec l’estimation', () => {

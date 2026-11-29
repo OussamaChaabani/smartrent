@@ -22,6 +22,21 @@ export const formatDistance = (value) => withUnit(value, 'km', { maximumFraction
 export const formatArea = (value) => withUnit(value, 'm²', { maximumFractionDigits: 0 })
 export const formatPercent = (value) => withUnit(value, '%', { maximumFractionDigits: 0 })
 
+export function formatBedrooms(value) {
+  const n = toNumber(value)
+  if (n === null) return EMPTY
+  return `${n} ${n > 1 ? 'chambres' : 'chambre'}`
+}
+
+export function formatFloor(value) {
+  const n = toNumber(value)
+  if (n === null) return EMPTY
+  if (n === 0) return 'Rez-de-chaussée'
+  return n === 1 ? '1er étage' : `${n}e étage`
+}
+
+export const formatFurnished = (furnished) => (furnished ? 'Meublé' : 'Non meublé')
+
 // Écart avec l'estimation : « +38 % », « −6 % », « 0 % »
 export function formatGap(value) {
   const n = toNumber(value)

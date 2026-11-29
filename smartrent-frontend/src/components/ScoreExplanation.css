@@ -1,0 +1,17 @@
+.score-explanation {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.score-explanation__bar {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--color-surface-muted);
+}
+.score-explanation__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--color-primary);
+}

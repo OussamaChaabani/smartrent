@@ -1,0 +1,9 @@
+.map {
+  display: block;
+  background: #e9eef2;
+}
+.map__labels {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}

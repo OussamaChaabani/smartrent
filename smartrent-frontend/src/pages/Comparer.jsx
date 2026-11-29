@@ -1,9 +1,116 @@
 import { Link } from 'react-router-dom'
-import Navbar from '../components/Navbar'
+import ListingPhoto from '../components/ListingPhoto'
+import PageLayout from '../components/PageLayout'
+import { AsyncContent, EmptyState } from '../components/states'
+import { useAsync } from '../hooks/useAsync'
+import {
+  formatArea, formatDistance, formatFurnished, formatGap, formatPercent, formatPrice,
+} from '../lib/format'
+import { amenitiesOf, bestIndexes } from '../lib/listing'
+import { getComparison } from '../services/listings'
 import './Comparer.css'
 
-export default function Comparer() {
+// best : 'min' ou 'max' met en avant la meilleure valeur de la ligne
+const ROWS = [
+  { label: 'Compatibilité', value: (l) => l.compatibility.score, format: formatPercent, best: 'max' },
+  { label: 'Loyer', value: (l) => l.price, format: formatPrice, best: 'min' },
+  { label: 'Prix estimé par l’IA', value: (l) => l.estimated_price, format: formatPrice },
+  { label: 'Écart avec l’estimation', value: (l) => l.price_gap_pct, format: formatGap, best: 'min' },
+  { label: 'Superficie', value: (l) => l.surface, format: formatArea, best: 'max' },
+  { label: 'Chambres', value: (l) => l.bedrooms, format: String, best: 'max' },
+  { label: 'Distance de l’université', value: (l) => l.distance_km, format: formatDistance, best: 'min' },
+  { label: 'Ameublement', value: (l) => l.furnished, format: formatFurnished, warn: (furnished) => !furnished },
+  { label: 'Équipements', value: (l) => amenitiesOf(l).join(', '), format: (text) => text || '—' },
+  { label: 'Transport estimé', value: (l) => l.transport_cost_est, format: formatPrice, best: 'min' },
+  { label: 'Charges estimées', value: (l) => l.charges_est, format: formatPrice },
+  { label: 'Coût mensuel global', value: (l) => l.total_cost, format: formatPrice, best: 'min', total: true },
+]
+
+function ComparisonRow({ row, listings }) {
+  const values = listings.map(row.value)
+  const best = row.best ? bestIndexes(values, row.best) : []
   return (
-<div className="pg-comparer" style={{ minHeight: "100%", background: "#F6F7F9", fontFamily: "Inter,system-ui,sans-serif", color: "#0F172A" }}><Navbar active="compare" /><main style={{ maxWidth: "1240px", margin: "0 auto", padding: "36px 32px 64px", boxSizing: "border-box" }}><div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "24px" }}><div><h1 style={{ margin: "0 0 4px", fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "34px", letterSpacing: "-0.02em" }}>Comparer 3 logements</h1><p style={{ margin: "0", fontSize: "16px", color: "#475569" }}>Les meilleures valeurs de chaque ligne sont surlignées en vert.</p></div><Link to="/recherche" className="out" style={{ padding: "0 18px" }}>+ Ajouter un logement</Link></div><div style={{ background: "#fff", border: "1px solid #E3E7EC", borderRadius: "16px", overflowX: "auto" }}><table><thead><tr><td style={{ borderBottom: "1px solid #E9EDF2" }}></td><th scope="col" style={{ padding: "20px 16px" }}><div style={{ height: "110px", borderRadius: "12px", background: "linear-gradient(135deg,#CFE8E4,#E6EEF5)", marginBottom: "12px" }}></div><Link to="/logement" style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "19px", color: "#0F172A", textDecoration: "none" }}>S+1 meublé</Link><div style={{ fontWeight: "400", color: "#475569", fontSize: "14px" }}>Le Bardo</div></th><th scope="col" style={{ padding: "20px 16px" }}><div style={{ height: "110px", borderRadius: "12px", background: "linear-gradient(135deg,#DCE8EE,#E8EEDB)", marginBottom: "12px" }}></div><Link to="/logement" style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "19px", color: "#0F172A", textDecoration: "none" }}>S+2 meublé</Link><div style={{ fontWeight: "400", color: "#475569", fontSize: "14px" }}>Ariana Ville</div></th><th scope="col" style={{ padding: "20px 16px" }}><div style={{ height: "110px", borderRadius: "12px", background: "linear-gradient(135deg,#E3E8D8,#E6EEF5)", marginBottom: "12px" }}></div><Link to="/logement" style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "19px", color: "#0F172A", textDecoration: "none" }}>S+1 non meublé</Link><div style={{ fontWeight: "400", color: "#475569", fontSize: "14px" }}>Manouba</div></th></tr></thead><tbody><tr><th scope="row">Compatibilité</th><td className="best">94 %<span className="tag">Meilleur</span></td><td>88 %</td><td>84 %</td></tr><tr><th scope="row">Loyer</th><td>480 DT</td><td>590 DT</td><td className="best">420 DT<span className="tag">Meilleur</span></td></tr><tr><th scope="row">Prix estimé par l’IA</th><td>500 DT</td><td>630 DT</td><td>410 DT</td></tr><tr><th scope="row">Écart avec l’estimation</th><td>−4 %</td><td className="best">−6 %<span className="tag">Meilleur</span></td><td>+2 %</td></tr><tr><th scope="row">Superficie</th><td>52 m²</td><td className="best">78 m²<span className="tag">Meilleur</span></td><td>45 m²</td></tr><tr><th scope="row">Chambres</th><td>1</td><td className="best">2<span className="tag">Meilleur</span></td><td>1</td></tr><tr><th scope="row">Distance de l’université</th><td>1,8 km</td><td>4,2 km</td><td className="best">0,9 km<span className="tag">Meilleur</span></td></tr><tr><th scope="row">Ameublement</th><td>Meublé</td><td>Meublé</td><td className="warn">Non meublé</td></tr><tr><th scope="row">Équipements</th><td>Climatisation, ascenseur</td><td>Parking, ascenseur</td><td>Transport à 2 min</td></tr><tr><th scope="row">Transport estimé</th><td>25 DT</td><td>60 DT</td><td className="best">10 DT<span className="tag">Meilleur</span></td></tr><tr><th scope="row">Charges estimées</th><td>40 DT</td><td>55 DT</td><td>35 DT</td></tr><tr><th scope="row" style={{ color: "#0F172A", fontWeight: "600" }}>Coût mensuel global</th><td style={{ fontWeight: "700", fontSize: "18px" }}>545 DT</td><td style={{ fontWeight: "700", fontSize: "18px" }}>705 DT</td><td className="best" style={{ fontSize: "18px", fontWeight: "700" }}>465 DT<span className="tag">Meilleur</span></td></tr><tr><th scope="row"></th><td><Link to="/logement" className="out">Voir la fiche</Link></td><td><Link to="/logement" className="out">Voir la fiche</Link></td><td><Link to="/logement" className="out">Voir la fiche</Link></td></tr></tbody></table></div><section style={{ marginTop: "24px", background: "#fff", border: "1px solid #E3E7EC", borderRadius: "16px", padding: "26px", display: "flex", flexDirection: "column", gap: "10px" }}><h2 style={{ margin: "0", fontSize: "20px" }}>Notre lecture</h2><p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#334155" }}>Le logement de Manouba a le coût global le plus bas et se trouve à 900 m de l’université, mais il n’est pas meublé. Le S+1 du Bardo obtient la meilleure compatibilité avec votre profil. Le S+2 d’Ariana offre plus d’espace, au prix d’un transport plus élevé.</p><p style={{ margin: "0", fontSize: "13px", color: "#475569" }}>Aide à la décision basée sur vos critères, les estimations restent indicatives.</p></section></main></div>
+    <tr className={row.total ? 'compare__total' : undefined}>
+      <th scope="row">{row.label}</th>
+      {values.map((value, i) => {
+        const isBest = best.includes(i)
+        const className = isBest ? 'compare__best' : row.warn?.(value) ? 'compare__warn' : undefined
+        return (
+          <td key={listings[i].id} className={className}>
+            {row.format(value)}
+            {isBest && <span className="compare__tag">Meilleur</span>}
+          </td>
+        )
+      })}
+    </tr>
+  )
+}
+
+function Comparison({ listings, summary }) {
+  return (
+    <>
+      <div className="compare__table">
+        <table>
+          <thead>
+            <tr>
+              <td />
+              {listings.map((listing, i) => (
+                <th key={listing.id} scope="col">
+                  <ListingPhoto tone={i} className="compare__photo" />
+                  <Link to={`/logement/${listing.id}`} className="compare__name">{listing.title}</Link>
+                  <div className="compare__place">{listing.district}</div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((row) => <ComparisonRow key={row.label} row={row} listings={listings} />)}
+            <tr>
+              <th scope="row" />
+              {listings.map((listing) => (
+                <td key={listing.id}>
+                  <Link to={`/logement/${listing.id}`} className="ui-btn ui-btn--secondary ui-btn--sm compare__view">Voir la fiche</Link>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section className="ui-card compare__summary">
+        <h2 className="ui-card__title">Notre lecture</h2>
+        <p>{summary}</p>
+        <p className="ui-note">Aide à la décision basée sur vos critères, les estimations restent indicatives.</p>
+      </section>
+    </>
+  )
+}
+
+export default function Comparer() {
+  const state = useAsync(getComparison)
+  const count = state.data?.listings.length
+
+  return (
+    <PageLayout active="compare" className="pg-comparer">
+      <div className="compare__header">
+        <div>
+          <h1 className="ui-title compare__title">{count ? `Comparer ${count} logements` : 'Comparer des logements'}</h1>
+          <p className="ui-text">Les meilleures valeurs de chaque ligne sont surlignées en vert.</p>
+        </div>
+        <Link to="/recherche" className="ui-btn ui-btn--secondary ui-btn--sm">+ Ajouter un logement</Link>
+      </div>
+
+      <AsyncContent
+        state={state}
+        isEmpty={(data) => data.listings.length === 0}
+        empty={
+          <EmptyState title="Aucun logement à comparer" text="Choisissez des logements dans les résultats de recherche.">
+            <Link to="/recherche" className="ui-btn ui-btn--primary">Trouver des logements</Link>
+          </EmptyState>
+        }
+      >
+        {(data) => <Comparison {...data} />}
+      </AsyncContent>
+    </PageLayout>
   )
 }

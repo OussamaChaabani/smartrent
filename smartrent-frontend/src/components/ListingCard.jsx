@@ -1,7 +1,47 @@
 import { Link } from 'react-router-dom'
+import ListingPhoto from './ListingPhoto'
+import PriceBadge from './PriceBadge'
+import ScoreBadge from './ScoreBadge'
+import { formatArea, formatBedrooms, formatDistance, formatFurnished, formatPrice } from '../lib/format'
+import { amenitiesOf } from '../lib/listing'
+import './ListingCard.css'
 
-export default function ListingCard({ a }) {
+export default function ListingCard({ listing, favorite, onToggleFavorite }) {
+  const url = `/logement/${listing.id}`
   return (
-<article className="ad"><Link to={`/logement/${a.id}`} aria-label={`Voir ${a.title}`} style={{ flex: "0 0 200px", minHeight: "190px", background: "linear-gradient(135deg,#CFE8E4,#E6EEF5)", display: "flex", alignItems: "center", justifyContent: "center", color: "#0B5F58", position: "relative", textDecoration: "none" }}><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"></path></svg><span style={{ position: "absolute", top: "12px", left: "12px", padding: "4px 10px", borderRadius: "999px", background: "#0F766E", color: "#fff", fontWeight: "600", fontSize: "14px" }}>{a.score}{" %"}</span></Link><div style={{ flex: "1 1 280px", minWidth: "0", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "10px" }}><div style={{ display: "flex", justifyContent: "space-between", gap: "12px", alignItems: "flex-start" }}><div style={{ minWidth: "0" }}><Link to={`/logement/${a.id}`} className="ttl" style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "20px", fontWeight: "600" }}>{a.title}</Link><div style={{ fontSize: "14px", color: "#475569", marginTop: "2px" }}>{a.place}{" · "}{a.facts}</div></div><button className="heart" onClick={a.toggle} aria-label="Ajouter aux favoris" aria-pressed={a.fav}><svg width="22" height="22" viewBox="0 0 24 24" fill={a.heartFill} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5S3 15 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 6-9 11.5-9 11.5Z"></path></svg></button></div><div style={{ display: "flex", flexWrap: "wrap", gap: "6px 16px", fontSize: "14px", color: "#334155" }}><span>{a.dist}{" de l’université"}</span><span>{a.furn}</span><span>{a.extra}</span></div><div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center", justifyContent: "space-between", marginTop: "auto" }}><div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}><span style={{ fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "24px", fontWeight: "700" }}>{a.price}{" DT"}</span><span style={{ fontSize: "13px", color: "#475569" }}>{"≈ "}{a.total}{" DT / mois tout compris"}</span></div><span style={{ padding: "6px 12px", borderRadius: "8px", fontSize: "13px", fontWeight: "600", background: a.badgeBg, color: a.badgeFg }}>{a.badge}</span></div></div></article>
+    <article className="listing-card">
+      <Link to={url} className="listing-card__media" aria-label={`Voir ${listing.title} à ${listing.district}`}>
+        <ListingPhoto icon={44} className="listing-card__photo">
+          <ScoreBadge score={listing.compatibility.score} className="listing-photo__badge" />
+        </ListingPhoto>
+      </Link>
+      <div className="listing-card__body">
+        <div className="listing-card__header">
+          <div className="listing-card__heading">
+            <Link to={url} className="listing-card__title">{listing.title}</Link>
+            <div className="listing-card__facts">
+              {listing.district} · {formatArea(listing.surface)} · {formatBedrooms(listing.bedrooms)}
+            </div>
+          </div>
+          <button type="button" className="listing-card__heart" onClick={onToggleFavorite} aria-label="Ajouter aux favoris" aria-pressed={favorite}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill={favorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20.5S3 15 3 9a4.8 4.8 0 0 1 9-2.3A4.8 4.8 0 0 1 21 9c0 6-9 11.5-9 11.5Z" />
+            </svg>
+          </button>
+        </div>
+        <div className="listing-card__details">
+          <span>{formatDistance(listing.distance_km)} de l’université</span>
+          <span>{formatFurnished(listing.furnished)}</span>
+          <span>{amenitiesOf(listing).join(' · ')}</span>
+        </div>
+        <div className="listing-card__footer">
+          <div className="listing-card__prices">
+            <span className="listing-card__price">{formatPrice(listing.price)}</span>
+            <span className="listing-card__total">≈ {formatPrice(listing.total_cost)} / mois tout compris</span>
+          </div>
+          <PriceBadge flag={listing.price_flag} gap={listing.price_gap_pct} />
+        </div>
+      </div>
+    </article>
   )
 }

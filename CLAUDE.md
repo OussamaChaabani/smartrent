@@ -35,13 +35,16 @@ Racine Git : `smartrent/` (branche `main`). Le frontend est dans `smartrent-fron
 smartrent-frontend/src/
 ├── pages/        Home, Login, NouveauMotDePasse, Profil, Recherche, Detail, Comparer, Favoris,
 │                 Dashboard, MesAnnonces, NotFound (un fichier .css par page, scopé par .pg-<page>)
-├── components/   PageLayout, Navbar, Footer, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── components/   PageLayout, Navbar, Footer, ListingCard, FavoriteCard, ScoreBadge, PriceBadge,
+│                 FilterSidebar, états (states.jsx), ErrorBoundary, etc. (un .css par composant)
+├── hooks/        useAsync.js
+├── services/     accès aux données ; seul endroit à modifier pour brancher l'API (phase 4)
 ├── constants/    options.js (listes communes, alignées sur supabase/schema.sql, vérifiées par un test)
 ├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
 ├── lib/          supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
 │                 redirect.js (retour sûr après connexion) ; tests Vitest dans les fichiers *.test.js
 ├── styles/       tokens.css (variables), base.css (classes « ui- », propriétés CSS logiques)
-├── data/         listings.js (DONNÉES FICTIVES, à remplacer par l'API)
+├── data/         listings.js (DONNÉES FICTIVES aux noms de colonnes de la base, lues par services/)
 ├── App.jsx       routes
 └── main.jsx
 ```

@@ -1,0 +1,68 @@
+.price-analysis__figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+.price-analysis__label {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.price-analysis__value {
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: 700;
+}
+.price-analysis__value--success,
+.price-analysis__value--good {
+  color: var(--color-success-text);
+}
+.price-analysis__value--warning {
+  color: var(--color-warning-text);
+}
+.price-analysis__gauge {
+  position: relative;
+  height: 56px;
+  margin-block-start: var(--space-2);
+}
+.price-analysis__track {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  left: 0;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #bfe3c9 0%, #bfe3c9 60%, #fde7b0 80%, #f8c9a8 100%);
+}
+.price-analysis__marker {
+  position: absolute;
+  top: 12px;
+  width: 4px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--color-text);
+}
+.price-analysis__marker--listing {
+  background: var(--color-primary);
+}
+.price-analysis__caption {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.price-analysis__caption--top {
+  top: -18px;
+}
+.price-analysis__caption--bottom {
+  top: 34px;
+  color: var(--color-primary-strong);
+}
+.price-analysis__message {
+  margin: 0;
+  padding-block: var(--space-3);
+  padding-inline: 14px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+}
