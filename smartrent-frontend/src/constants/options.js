@@ -22,6 +22,7 @@ export const REGIONS = [
 // profiles.region : choix groupés, puis un gouvernorat. « Toute la Tunisie » est la valeur par défaut.
 export const GRAND_TUNIS = 'Grand Tunis'
 export const ALL_TUNISIA = 'Toute la Tunisie'
+export const GRAND_TUNIS_REGIONS = ['Tunis', 'Ariana', 'Ben Arous', 'Manouba']
 export const SEARCH_REGIONS = [sameLabel(ALL_TUNISIA), sameLabel(GRAND_TUNIS), ...REGIONS]
 
 // listings.property_type
@@ -110,6 +111,10 @@ export const BUDGET_RANGE = { min: 200, max: 1500, step: 10 }
 export const DISTANCE_RANGE = { min: 1, max: 30, step: 1 }
 
 export const MIN_PASSWORD_LENGTH = 6
+
+// Les estimations actuelles sont inventées pour les tests : à remplacer quand le modèle
+// de la phase 5 les calculera
+export const ESTIMATE_LABEL = 'Prix estimé (données de test)'
 
 export const findOption = (options, value) => options.find((o) => o.value === value)
 export const labelOf = (options, value) => findOption(options, value)?.label ?? ''

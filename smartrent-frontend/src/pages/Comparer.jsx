@@ -2,19 +2,20 @@ import { Link } from 'react-router-dom'
 import ListingPhoto from '../components/ListingPhoto'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
+import { ESTIMATE_LABEL } from '../constants/options'
 import { useAsync } from '../hooks/useAsync'
 import {
   formatArea, formatDistance, formatFurnished, formatGap, formatPercent, formatPrice,
 } from '../lib/format'
 import { amenitiesOf, bestIndexes } from '../lib/listing'
-import { getComparison } from '../services/listings'
+import { getComparison } from '../services/comparison'
 import './Comparer.css'
 
 // best : 'min' ou 'max' met en avant la meilleure valeur de la ligne
 const ROWS = [
   { label: 'Compatibilité', value: (l) => l.compatibility.score, format: formatPercent, best: 'max' },
   { label: 'Loyer', value: (l) => l.price, format: formatPrice, best: 'min' },
-  { label: 'Prix estimé par l’IA', value: (l) => l.estimated_price, format: formatPrice },
+  { label: ESTIMATE_LABEL, value: (l) => l.estimated_price, format: formatPrice },
   { label: 'Écart avec l’estimation', value: (l) => l.price_gap_pct, format: formatGap, best: 'min' },
   { label: 'Superficie', value: (l) => l.surface, format: formatArea, best: 'max' },
   { label: 'Chambres', value: (l) => l.bedrooms, format: String, best: 'max' },

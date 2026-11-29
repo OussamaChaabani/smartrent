@@ -67,6 +67,10 @@
   color: #b91c1c;
   cursor: pointer;
 }
+.listing-card__heart:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
 .listing-card__details {
   display: flex;
   flex-wrap: wrap;

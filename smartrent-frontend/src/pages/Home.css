@@ -79,7 +79,10 @@
 }
 .pg-home .home__submit {
   flex: 1 1 150px;
-  color: #fff;
+}
+.pg-home .home__search-note {
+  flex-basis: 100%;
+  margin: 0;
 }
 .pg-home .home__promises {
   display: flex;

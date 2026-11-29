@@ -1,21 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { amenitiesOf, bestIndexes, sortListings } from './listing'
-
-const listing = (id, score, price, distance_km) => ({ id, price, distance_km, compatibility: { score } })
-const ids = (list) => list.map((l) => l.id)
+import { amenitiesOf, bestIndexes } from './listing'
 
 describe('listing', () => {
   it('liste les équipements présents', () => {
     expect(amenitiesOf({ parking: true, garden: true, heating: false })).toEqual(['Parking', 'Jardin / terrasse'])
     expect(amenitiesOf({})).toEqual([])
-  })
-
-  it('trie par compatibilité, prix ou distance sans modifier la liste', () => {
-    const list = [listing('a', 80, 500, 3), listing('b', 90, 600, 5), listing('c', 70, 400, 1)]
-    expect(ids(sortListings(list, 'score'))).toEqual(['b', 'a', 'c'])
-    expect(ids(sortListings(list, 'price'))).toEqual(['c', 'a', 'b'])
-    expect(ids(sortListings(list, 'distance'))).toEqual(['c', 'a', 'b'])
-    expect(ids(list)).toEqual(['a', 'b', 'c'])
   })
 
   it('repère les meilleures valeurs d’une ligne', () => {

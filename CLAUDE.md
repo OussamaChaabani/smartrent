@@ -39,8 +39,8 @@ smartrent-frontend/src/
 │                 Dashboard, MesAnnonces, NotFound (un fichier .css par page, scopé par .pg-<page>)
 ├── components/   PageLayout, Navbar, Footer, ListingCard, FavoriteCard, ScoreBadge, PriceBadge,
 │                 FilterSidebar, états (states.jsx), ErrorBoundary, etc. (un .css par composant)
-├── hooks/        useAsync.js
-├── services/     accès aux données : appels à l'API (profil, lieux) ; le reste est encore fictif (phase 4)
+├── hooks/        useAsync.js, useFavorites.js, useCompareSelection.js
+├── services/     accès aux données : appels à l'API (profil, lieux, annonces, favoris) ; comparaison, dashboard et mes annonces encore fictifs (4C)
 ├── constants/    options.js (listes communes, alignées sur supabase/schema.sql, vérifiées par un test)
 ├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
 ├── lib/          api.js et apiClient.js (appels à l'API), supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
@@ -54,10 +54,9 @@ Routes publiques : `/login`, `/nouveau-mot-de-passe`. Toutes les autres exigent 
 `/`, `/profil`, `/recherche`, `/logement/:id`, `/comparer`, `/favoris`, `/dashboard`, `/mes-annonces`, et la page 404.
 
 Ce qui fonctionne : navigation, design des écrans, inscription / connexion / déconnexion / mot de passe oublié
-(Supabase), tri et favoris locaux dans Recherche.
+(Supabase) ; profil, accueil, recherche (filtres, tri, « Voir plus »), fiche et favoris par l’API.
 
-Le profil est lu et enregistré par l’API. Les autres données (annonces, scores, prix, dashboard, comparaison,
-favoris) sont encore fictives.
+La comparaison, le dashboard et « mes annonces » affichent encore des données fictives (étape 4C).
 
 ## Supabase
 Le SQL exécuté dans Supabase est dans `supabase/schema.sql`, `supabase/functions.sql` puis `supabase/phase3.sql`
@@ -111,7 +110,12 @@ Décisions de la phase 4 :
 - Comparaison de 2 à 4 logements, sélection gardée dans le navigateur.
 - Bouton « Contacter l'annonceur » retiré (aucune information de contact en base).
 - Prix conseillé par l'IA masqué jusqu'à la phase 5, photos jusqu'à la phase 6.
+- Jusqu'au modèle de la phase 5, les estimations s'affichent « Prix estimé (données de test) »
+  (`ESTIMATE_LABEL` dans `constants/options.js`) : ne rien attribuer à l'IA avant.
 - Graphique du dashboard renommé « Loyers moyens par quartier ».
+- Filtres de recherche conservés dans l’adresse de la page ; seuls les filtres choisis excluent des annonces.
+- Le lieu et le budget saisis sur l’accueil sont enregistrés dans le profil.
+- La sélection à comparer est gardée dans le navigateur, un choix par compte (`lib/compareSelection.js`).
 
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.

@@ -4,14 +4,6 @@ import { EQUIPMENTS } from '../constants/options'
 export const amenitiesOf = (listing) =>
   EQUIPMENTS.filter(({ column }) => listing[column]).map(({ label }) => label)
 
-const SORTERS = {
-  score: (a, b) => b.compatibility.score - a.compatibility.score,
-  price: (a, b) => a.price - b.price,
-  distance: (a, b) => a.distance_km - b.distance_km,
-}
-
-export const sortListings = (listings, key) => [...listings].sort(SORTERS[key] ?? SORTERS.score)
-
 // Positions des meilleures valeurs d'une ligne de comparaison ('min' ou 'max').
 // Rien n'est mis en avant quand toutes les valeurs sont égales.
 export function bestIndexes(values, direction) {

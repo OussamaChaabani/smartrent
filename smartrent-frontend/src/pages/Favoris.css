@@ -12,6 +12,14 @@
 .pg-favoris .favorites__title {
   margin-block-end: var(--space-1);
 }
+.pg-favoris .favorites__messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pg-favoris .favorites__messages:not(:empty) {
+  margin-block-end: var(--space-4);
+}
 .pg-favoris .favorites__grid {
   display: flex;
   flex-wrap: wrap;

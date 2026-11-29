@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import HomeSearch from '../components/HomeSearch'
 import ListingPhoto from '../components/ListingPhoto'
 import PageLayout from '../components/PageLayout'
 import ScoreBadge from '../components/ScoreBadge'
+import { ESTIMATE_LABEL } from '../constants/options'
 import './Home.css'
 
 // Les montants et le logement présentés ici sont des exemples illustratifs
@@ -13,8 +15,8 @@ const FEATURES = [
     icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></>,
   },
   {
-    title: 'Prix estimé par l’IA',
-    text: 'Un modèle de Machine Learning estime le loyer attendu et le compare au prix de l’annonce.',
+    title: ESTIMATE_LABEL,
+    text: 'Le loyer attendu est comparé au prix de l’annonce. L’estimation par un modèle de Machine Learning arrive prochainement.',
     icon: <><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="8.5" r="1.3" /></>,
   },
   {
@@ -47,20 +49,10 @@ function Hero() {
         <span className="home__tag">Location immobilière · Tunisie</span>
         <h1>Trouvez le logement qui vous correspond, au juste prix.</h1>
         <p className="home__lead">SmartRent compare les annonces, estime le prix d’un logement et calcule son coût réel avec le transport, pour décider plus vite et mieux.</p>
-        <form className="home__search" onSubmit={(e) => e.preventDefault()}>
-          <div className="ui-field home__place">
-            <label className="ui-label" htmlFor="lieu">Lieu d’étude ou de travail</label>
-            <input id="lieu" className="ui-input" type="text" placeholder="Université, entreprise, quartier" />
-          </div>
-          <div className="ui-field home__budget">
-            <label className="ui-label" htmlFor="budget">Budget max (DT)</label>
-            <input id="budget" className="ui-input" type="number" min="0" placeholder="600" />
-          </div>
-          <Link to="/recherche" className="ui-btn ui-btn--primary home__submit">Rechercher</Link>
-        </form>
+        <HomeSearch />
         <div className="home__promises">
           <span>Recommandations personnalisées</span>
-          <span>Prix estimé par IA</span>
+          <span>{ESTIMATE_LABEL}</span>
           <span>Coût global transparent</span>
         </div>
       </div>

@@ -1,11 +1,12 @@
 import { formatPercent } from '../lib/format'
+import { ignoredText } from '../lib/listingText'
 import './ScoreExplanation.css'
 
 // Détail du score tel que fourni par le backend (aucun calcul ici)
-export default function ScoreExplanation({ details }) {
+export default function ScoreExplanation({ details, ignored, context }) {
   return (
     <section className="ui-card">
-      <h2 className="ui-card__title">Pourquoi ce logement vous est recommandé</h2>
+      <h2 className="ui-card__title">Comment ce score est obtenu</h2>
       <div className="score-explanation">
         {details.map((criterion) => (
           <div key={criterion.key}>
@@ -14,7 +15,15 @@ export default function ScoreExplanation({ details }) {
           </div>
         ))}
       </div>
-      <p className="ui-note">Le score pondère ces critères selon les priorités de votre profil.</p>
+      {ignored.length > 0 && (
+        <div className="score-explanation__ignored">
+          <p className="ui-note">Critères non notés, sans effet sur le score :</p>
+          <ul>
+            {ignored.map((criterion) => <li key={criterion.key}>{ignoredText(criterion, context)}</li>)}
+          </ul>
+        </div>
+      )}
+      <p className="ui-note">Le score pondère les critères notés selon les priorités de votre profil.</p>
     </section>
   )
 }

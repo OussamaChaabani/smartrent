@@ -1,24 +1,34 @@
-// Accès aux annonces. En phase 4, seules ces fonctions changeront pour appeler l'API Express.
-import { COMPARISON, FAVORITE_IDS, LISTINGS, MAP_PINS, SEARCH_CONTEXT } from '../data/listings'
-import { respond } from './respond'
+// Annonces et favoris, par l'API Express
+import { api } from '../lib/api'
 
-const byIds = (ids) => ids.map((id) => LISTINGS.find((l) => l.id === id)).filter(Boolean)
-
-export function searchListings() {
-  const result = { listings: LISTINGS, favoriteIds: FAVORITE_IDS, context: SEARCH_CONTEXT, pins: MAP_PINS }
-  return respond(result, { ...result, listings: [] })
+// query : paramètres de la recherche (voir lib/searchFilters.js)
+export function searchListings(query = '', page = 1) {
+  const params = new URLSearchParams(query)
+  if (page > 1) params.set('page', String(page))
+  const search = params.toString()
+  return api.get(search ? `/listings?${search}` : '/listings')
 }
 
-// null : aucune annonce avec cet identifiant
+// Demandes de fiche en cours : une fiche ouverte ne compte qu'une consultation,
+// même si React lance deux fois son chargement en développement
+const opening = new Map()
+
+// { listing, context }, ou null si l'annonce n'existe pas
 export function getListing(id) {
-  const listing = LISTINGS.find((l) => l.id === id)
-  return respond(listing ? { ...listing, context: SEARCH_CONTEXT } : null, null)
+  if (!id) return Promise.resolve(null)
+  if (!opening.has(id)) {
+    const request = api
+      .get(`/listings/${encodeURIComponent(id)}`)
+      .catch((error) => {
+        if (error.code === 'listing_not_found') return null
+        throw error
+      })
+      .finally(() => opening.delete(id))
+    opening.set(id, request)
+  }
+  return opening.get(id)
 }
 
-export function getFavorites() {
-  return respond(byIds(FAVORITE_IDS), [])
-}
-
-export function getComparison() {
-  return respond({ listings: byIds(COMPARISON.ids), summary: COMPARISON.summary }, { listings: [], summary: '' })
-}
+export const getFavorites = () => api.get('/favorites')
+export const addFavorite = (id) => api.put(`/favorites/${encodeURIComponent(id)}`)
+export const removeFavorite = (id) => api.delete(`/favorites/${encodeURIComponent(id)}`)

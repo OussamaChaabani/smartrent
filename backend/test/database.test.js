@@ -6,7 +6,7 @@ import { EQUIPMENT_COLUMNS, LISTING_STATUSES, PROPERTY_TYPES } from '../src/cons
 import { listingCreateSchema } from '../src/schemas/listing.schema.js'
 import { findDistrict } from '../src/constants/places.js'
 import * as profile from '../src/constants/profile.js'
-import { ALL_TUNISIA, GOVERNORATES, SEARCH_REGIONS } from '../src/constants/regions.js'
+import { ALL_TUNISIA, GOVERNORATES, GRAND_TUNIS, SEARCH_REGIONS, governoratesFor } from '../src/constants/regions.js'
 import { profileUpdateSchema } from '../src/schemas/profile.schema.js'
 
 const sql = (name) => readFileSync(new URL(`../../supabase/${name}`, import.meta.url), 'utf8')
@@ -105,5 +105,11 @@ describe('droits sur les annonces (phase3.sql)', () => {
 
   it('interdit en plus de changer le propriétaire', () => {
     expect(granted('update').sort()).toEqual(granted('insert').filter((c) => c !== 'owner_id').sort())
+  })
+})
+
+describe('Grand Tunis', () => {
+  it('couvre les mêmes gouvernorats dans le frontend et le backend', () => {
+    expect(frontend.GRAND_TUNIS_REGIONS).toEqual(governoratesFor(GRAND_TUNIS))
   })
 })

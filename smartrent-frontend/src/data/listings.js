@@ -89,20 +89,7 @@ export const LISTINGS = [
   },
 ]
 
-export const FAVORITE_IDS = ['a', 'b', 'c']
-
 export const COMPARISON = {
   ids: ['a', 'b', 'c'],
   summary: 'Le logement de Manouba a le coût global le plus bas et se trouve à 900 m de l’université, mais il n’est pas meublé. Le S+1 du Bardo obtient la meilleure compatibilité avec votre profil. Le S+2 d’Ariana offre plus d’espace, au prix d’un transport plus élevé.',
-}
-
-export const SEARCH_CONTEXT = { place: 'Université de la Manouba', budget_max: 600, distance_max_km: 5, surface_min: 40 }
-
-// Positions sur la carte schématique (la vraie carte arrive en phase 6)
-export const MAP_PINS = {
-  a: { x: 150, y: 190, color: '#0F766E' },
-  c: { x: 235, y: 275, color: '#0F766E' },
-  b: { x: 95, y: 360, color: '#115E59' },
-  e: { x: 320, y: 440, color: '#64748B' },
-  d: { x: 330, y: 70, color: '#B45309' },
 }
