@@ -1,0 +1,102 @@
+# SmartRent – contexte du projet
+
+## Le projet
+SmartRent est une plateforme web (projet académique, Tunisie, 2026) d'aide à la location immobilière.
+Elle recommande des logements selon le profil de l'utilisateur, estime le prix d'un logement par IA,
+détecte les prix atypiques et calcule le coût mensuel global (loyer + transport + charges).
+Utilisateurs cibles : étudiants, jeunes travailleurs, particuliers. Zone pilote : Grand Tunis.
+Langues de l'interface : français (par défaut), arabe et anglais (à partir de la phase 3).
+Périmètre : application web uniquement (pas d'application mobile), avec un affichage adapté au mobile.
+Date de rendu : indiquée « 2026/11/31 », date inexistante, à confirmer.
+
+Le cahier des charges complet est dans `SmartRent_Cahier_des_Charges.pdf` (s'il est présent à la racine).
+
+## Stack
+- Frontend : React 18 + Vite 5 + React Router 6 (`smartrent-frontend/`)
+- Backend (à créer) : Node.js + Express, architecture en couches : routes → controllers → services → data
+- Base de données / Auth / Storage : Supabase (PostgreSQL, RLS activé)
+- IA (à créer) : Python + FastAPI + scikit-learn / XGBoost, service séparé appelé par Express uniquement
+
+Architecture : monolithe Express en couches + service IA indépendant.
+```
+React ──► Express (API REST) ──► FastAPI (IA)
+  │            │
+  └─ Auth ─────┴──► Supabase (DB + Auth + Storage)
+```
+Le frontend parle à Supabase uniquement pour l'authentification ; le reste passe par Express.
+Le prix estimé et le drapeau d'anomalie sont calculés une fois à la publication d'une annonce et
+stockés en base (pas d'appel IA à chaque recherche).
+
+## Dépôt
+Racine Git : `smartrent/` (branche `main`). Le frontend est dans `smartrent-frontend/`.
+
+## Frontend : état actuel
+```
+smartrent-frontend/src/
+├── pages/        Home, Login, Profil, Recherche, Detail, Comparer, Favoris, Dashboard, MesAnnonces
+│                 (un fichier .css par page, styles scopés par une classe .pg-<page>)
+├── components/   Navbar, ListingCard, ProtectedRoute
+├── context/      AuthContext.jsx (session Supabase, profil, signIn, signUp, signOut, resetPassword)
+├── lib/          supabase.js (client Supabase)
+├── data/         listings.js (DONNÉES FICTIVES, à remplacer par l'API)
+├── App.jsx       routes
+└── main.jsx
+```
+Routes : `/`, `/login`, `/profil`, `/recherche`, `/logement/:id`, `/comparer`, `/favoris`, `/dashboard`, `/mes-annonces`.
+
+Ce qui fonctionne : navigation, design des 9 écrans, inscription / connexion / déconnexion Supabase,
+routes protégées (profil, favoris, dashboard, mes-annonces), tri et favoris locaux dans Recherche.
+
+Les pages ont été générées depuis une maquette : beaucoup de styles inline et de contenu statique.
+Les données affichées (annonces, scores, prix, stats du dashboard, comparaison, favoris) sont fictives.
+
+## Supabase
+Tables (schéma `public`) : `profiles` (préférences + poids du score, lié à `auth.users`),
+`listings` (annonces, `estimated_price`, `price_gap_pct`, `price_flag`, `lat`, `lng`, `source`),
+`favorites`, `listing_views`, `comparisons`. RLS activé sur toutes les tables.
+Fonctions : `distance_km(lat1, lng1, lat2, lng2)`, triggers `updated_at` et `handle_new_user`
+(création automatique du profil à l'inscription). Bucket storage : `listing-photos`.
+16 annonces de test avec `source = 'seed'`.
+Point de référence : Université de la Manouba (lat 36.8110, lng 10.0610).
+
+Variables d'environnement du frontend (`smartrent-frontend/.env`) :
+```
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_PUBLISHABLE_KEY=...
+```
+
+## Règles
+- Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
+- Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
+- Ne pas lancer `npm audit fix --force` (casse les versions de Vite/esbuild).
+- Garder le design actuel (couleur principale #0F766E, polices Space Grotesk pour les titres et Inter pour le texte).
+- Textes de l'interface en français jusqu'à la phase 3. À partir de la phase 3, tout nouveau texte passe par les fichiers de traduction (fr, ar, en).
+- Le score de compatibilité et le coût global sont calculés côté backend, pas dans React.
+- Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
+- La détection de prix atypique est présentée comme une aide à la décision, jamais comme une accusation de fraude.
+- Avant une modification importante, présenter le plan et attendre validation.
+- Après chaque modification, vérifier que `npm run build` passe.
+
+## Méthode de travail
+Une seule phase à la fois. Pour chaque phase :
+plan → validation de l'utilisateur → code → `npm run build` → test dans le navigateur par l'utilisateur → commit Git avec un message clair → phase suivante.
+Ne jamais commencer une phase sans l'accord de l'utilisateur.
+
+## Feuille de route
+0. Organisation : `git init` et commit de l'état initial, correction du dossier en double, suppression des `package.json` / `node_modules` inutiles à la racine, vérification que `.env` n'est pas versionné, README à jour.
+1. Authentification obligatoire :
+   - seuls `/login` et `/nouveau-mot-de-passe` sont publics (l'accueil est réservé aux personnes connectées) ;
+   - retour à la page demandée après connexion (`/` mène à `/recherche`) ; inscription vers `/profil` sauf page précise demandée ;
+   - écran d'attente unique tant que la session n'est pas connue (pas de flash), erreurs de lecture de session gérées ;
+   - session gardée jusqu'à la déconnexion, déconnexion sur cet appareil seulement, sans mémoriser la page quittée ;
+   - page de nouveau mot de passe, page 404 pour les adresses inconnues ;
+   - onglet de `/login` lu depuis l'URL, barre de navigation réduite pour les visiteurs, appel à l'action de l'accueil adapté aux personnes connectées.
+2. Nettoyage du frontend : composants réutilisables, CSS organisé, responsive mobile, états de chargement et d'erreur, listes (régions, etc.) centralisées.
+3. Multilingue : français (par défaut), arabe, anglais ; sélecteur de langue dans la barre de navigation ; langue mémorisée ; mise en page de droite à gauche (RTL) pour l'arabe ; bibliothèque recommandée : react-i18next.
+4. Backend Express : routes, vérification du JWT Supabase, annonces et filtres, score de compatibilité avec explication, coût global, favoris, profil, CRUD annonces, dashboard.
+5. Raccordement du frontend à l'API (fin des données fictives).
+6. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.
+7. V2 : carte Leaflet + OpenStreetMap, photos, comparaison réelle, dashboard réel.
+8. Finalisation : tests (fonctionnels, API, frontend, modèle IA), déploiement, documentation technique, rapport, présentation et démonstration.
+
+La collecte de données pour l'IA commence dès maintenant, en parallèle, à partir de sources dont les conditions d'utilisation l'autorisent.
