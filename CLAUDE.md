@@ -13,7 +13,7 @@ Le cahier des charges complet est dans `SmartRent_Cahier_des_Charges.pdf` (s'il 
 
 ## Stack
 - Frontend : React 18 + Vite 5 + React Router 6 (`smartrent-frontend/`)
-- Backend (à créer) : Node.js + Express, architecture en couches : routes → controllers → services → data
+- Backend (en cours, `backend/`) : Node.js + Express, architecture en couches : routes → controllers → services → data
 - Base de données / Auth / Storage : Supabase (PostgreSQL, RLS activé)
 - IA (à créer) : Python + FastAPI + scikit-learn / XGBoost, service séparé appelé par Express uniquement
 
@@ -28,7 +28,7 @@ Le prix estimé et le drapeau d'anomalie sont calculés une fois à la publicati
 stockés en base (pas d'appel IA à chaque recherche).
 
 ## Dépôt
-Racine Git : `smartrent/` (branche `main`). Le frontend est dans `smartrent-frontend/`.
+Racine Git : `smartrent/` (branche `main`). Le frontend est dans `smartrent-frontend/`, l'API dans `backend/`.
 
 ## Frontend : état actuel
 ```
@@ -58,7 +58,8 @@ Les pages ont été générées depuis une maquette : beaucoup de styles inline 
 Les données affichées (annonces, scores, prix, stats du dashboard, comparaison, favoris) sont fictives.
 
 ## Supabase
-Le SQL exécuté dans Supabase est dans `supabase/schema.sql` puis `supabase/functions.sql`.
+Le SQL exécuté dans Supabase est dans `supabase/schema.sql`, `supabase/functions.sql` puis `supabase/phase3.sql`
+(droits sur les annonces ; à relancer si l'un des deux premiers est relancé).
 Ces fichiers font référence : ne pas relancer `schema.sql` sans prévenir (il supprime et recrée les annonces `seed`).
 
 Tables (schéma `public`) : `profiles` (préférences + poids du score, lié à `auth.users`),
@@ -75,6 +76,20 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_PUBLISHABLE_KEY=...
 ```
 
+## Backend
+Voir `backend/README.md`. Tests : `npm test` dans `backend/` ; essai réel : `npm run essai`.
+Les requêtes à la base sont faites avec le jeton de la personne connectée (RLS appliqué) ; la clé secrète
+n'est pas utilisée avant la phase 5. Variables : voir `backend/.env.example`.
+
+Décisions de la phase 3 :
+- Étapes 3A (fondations, profil, SQL), 3B (recherche, score, coût global, lieux), 3C (favoris, comparaisons, annonces, dashboard).
+- Coordonnées : liste fixe sans service externe (chefs-lieux des 24 gouvernorats, principales universités du pays,
+  quartiers du Grand Tunis) ; la collecte par Google Form couvre toute la Tunisie. Une annonce prend la position de son quartier.
+- Transport mensuel selon la distance au lieu de la personne : 0 sous 500 m, sinon 10 DT + 7 DT par km, plafond 120 DT ;
+  sans coordonnées, valeur de l'annonce. Charges par défaut : 40 DT. Ces valeurs vont dans un fichier de configuration.
+- Lecture des annonces réservée aux personnes connectées.
+- Les temps de trajet fictifs sont retirés en phase 4.
+
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
 - Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
@@ -86,7 +101,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 - Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
 - La détection de prix atypique est présentée comme une aide à la décision, jamais comme une accusation de fraude.
 - Avant une modification importante, présenter le plan et attendre validation.
-- Après chaque modification, vérifier que `npm run build` et `npm test` passent.
+- Après chaque modification, vérifier que `npm run build` et `npm test` passent (`npm test` aussi dans `backend/`).
 
 ## Méthode de travail
 Une seule phase à la fois. Pour chaque phase :

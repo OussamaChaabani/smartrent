@@ -59,7 +59,8 @@ export function AuthProvider({ children }) {
     const res = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName } },
+      // Lues par le trigger handle_new_user, même si l'e-mail reste à confirmer
+      options: { data: { full_name: fullName, status } },
     })
     // Crée / complète le profil (utile si le trigger handle_new_user n'est pas installé)
     if (!res.error && res.data.session) {

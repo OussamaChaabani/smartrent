@@ -1,0 +1,49 @@
+// Cohérence entre le backend et les fichiers SQL
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import * as profile from '../src/constants/profile.js'
+import { profileUpdateSchema } from '../src/schemas/profile.schema.js'
+
+const sql = (name) => readFileSync(new URL(`../../supabase/${name}`, import.meta.url), 'utf8')
+const schema = sql('schema.sql')
+const phase3 = sql('phase3.sql')
+const table = (name) => schema.match(new RegExp(`create table if not exists public\\.${name} \\(([\\s\\S]*?)\\n\\);`))[1]
+const columnsOf = (name) => [...table(name).matchAll(/^\s{2}([a-z_]+)\s+[a-z]/gm)].map((m) => m[1])
+const list = (values) => values.map((v) => `'${v}'`).join(',')
+
+describe('profil et schema.sql', () => {
+  it('reprend les valeurs autorisées', () => {
+    expect(schema).toContain(`status in (${list(profile.USER_STATUSES)})`)
+    expect(schema).toContain(`furnished in (${list(profile.FURNISHED_PREFERENCES)})`)
+    for (const column of profile.WEIGHT_COLUMNS) {
+      expect(schema).toMatch(new RegExp(`check \\(${column}\\s+between 0 and 10\\)`))
+    }
+  })
+
+  it('accepte toutes les colonnes modifiables, et elles seules', () => {
+    const editable = columnsOf('profiles').filter((c) => !['id', 'created_at', 'updated_at'].includes(c))
+    expect(Object.keys(profileUpdateSchema.shape).sort()).toEqual(editable.sort())
+  })
+
+  it('enregistre à l’inscription les mêmes statuts', () => {
+    expect(phase3).toContain(`in (${profile.USER_STATUSES.map((v) => `'${v}'`).join(', ')})`)
+  })
+})
+
+describe('droits sur les annonces (phase3.sql)', () => {
+  const granted = (action) =>
+    phase3
+      .match(new RegExp(`grant ${action} \\(([\\s\\S]*?)\\) on public\\.listings`))[1]
+      .split(',')
+      .map((c) => c.trim())
+  const serverOnly = ['id', 'estimated_price', 'price_gap_pct', 'price_flag', 'source', 'source_url', 'created_at', 'updated_at']
+
+  it('réserve au serveur l’estimation, la source et les dates', () => {
+    const writable = columnsOf('listings').filter((c) => !serverOnly.includes(c))
+    expect(granted('insert').sort()).toEqual(writable.sort())
+  })
+
+  it('interdit en plus de changer le propriétaire', () => {
+    expect(granted('update').sort()).toEqual(granted('insert').filter((c) => c !== 'owner_id').sort())
+  })
+})
