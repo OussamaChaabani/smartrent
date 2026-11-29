@@ -8,6 +8,27 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
+.my-listing--editing {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+.my-listing__view {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  font-size: 14px;
+}
+.my-listing__question {
+  font-size: 14px;
+  font-weight: 600;
+}
+.my-listing .my-listing__danger {
+  border-color: var(--color-error-text);
+  color: var(--color-error-text);
+}
+.my-listing > .my-listing__error {
+  flex-basis: 100%;
+}
 .my-listing__title {
   font-weight: 600;
 }
@@ -31,6 +52,10 @@
   .my-listing > div,
   .my-listing__actions {
     flex: 1 1 100%;
+  }
+  .my-listing__question {
+    order: 2;
+    flex-basis: 100%;
   }
   .my-listing__actions::before {
     content: '';

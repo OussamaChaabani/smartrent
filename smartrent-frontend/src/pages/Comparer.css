@@ -20,7 +20,11 @@
 }
 .pg-comparer table {
   width: 100%;
-  min-width: 760px;
+  /* Colonnes de même largeur, quelle que soit la longueur des titres */
+  table-layout: fixed;
+  overflow-wrap: break-word;
+  /* Chaque logement garde une colonne lisible ; au besoin le tableau défile */
+  min-width: calc(200px + var(--columns) * 180px);
   border-collapse: separate;
   border-spacing: 0;
   font-size: 15px;
@@ -35,6 +39,10 @@
 }
 .pg-comparer thead th {
   padding-block: 20px;
+  vertical-align: top;
+}
+.pg-comparer thead td {
+  width: 200px;
 }
 .pg-comparer th[scope='row'] {
   width: 200px;
@@ -47,6 +55,9 @@
   border-radius: var(--radius-lg);
 }
 .pg-comparer .compare__name {
+  /* Un mot trop long est coupé plutôt que de déborder sur la colonne voisine */
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--color-text);
   font-family: var(--font-title);
   font-size: 19px;
@@ -60,11 +71,6 @@
 .pg-comparer td.compare__best {
   background: var(--color-success-bg);
   color: var(--color-good-text);
-  font-weight: 600;
-}
-.pg-comparer td.compare__warn {
-  background: var(--color-warning-bg);
-  color: var(--color-warning-text);
   font-weight: 600;
 }
 .pg-comparer .compare__tag {
@@ -82,9 +88,19 @@
   font-size: 18px;
   font-weight: 700;
 }
-.pg-comparer .compare__view {
+.pg-comparer .compare__remove {
   width: 100%;
   color: var(--color-text);
+}
+.pg-comparer .compare__notice {
+  margin-block-end: var(--space-4);
+}
+.pg-comparer .compare__save {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
 }
 .pg-comparer .compare__summary {
   gap: 10px;
@@ -99,8 +115,7 @@
 
 @media (max-width: 959.98px) {
   .pg-comparer table {
-    min-width: 660px;
-    table-layout: fixed;
+    min-width: calc(150px + var(--columns) * 180px);
   }
   .pg-comparer thead td {
     width: 150px;
@@ -121,8 +136,7 @@
 }
 @media (max-width: 639.98px) {
   .pg-comparer table {
-    min-width: 540px;
-    table-layout: fixed;
+    min-width: calc(96px + var(--columns) * 150px);
     font-size: 14px;
   }
   .pg-comparer thead td {

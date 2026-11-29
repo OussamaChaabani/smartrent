@@ -7,6 +7,9 @@
 .pg-mesannonces .my__subtitle {
   margin-block-end: var(--space-5);
 }
+.pg-mesannonces .my__message:not(:empty) {
+  margin-block-end: var(--space-4);
+}
 .pg-mesannonces .my__columns {
   display: flex;
   flex-wrap: wrap;

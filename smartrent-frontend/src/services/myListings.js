@@ -1,7 +1,9 @@
-import { MY_LISTINGS, NEW_LISTING, PRICE_SUGGESTION } from '../data/myListings'
-import { respond } from './respond'
+// Annonces de la personne connectée, par l'API Express
+import { api } from '../lib/api'
 
-export function getMyListings() {
-  const result = { listings: MY_LISTINGS, draft: NEW_LISTING, suggestion: PRICE_SUGGESTION }
-  return respond(result, { ...result, listings: [] })
-}
+const one = (id) => `/listings/${encodeURIComponent(id)}`
+
+export const getMyListings = () => api.get('/me/listings')
+export const createListing = async (values) => (await api.post('/listings', values)).listing
+export const updateListing = async (id, changes) => (await api.patch(one(id), changes)).listing
+export const deleteListing = (id) => api.delete(one(id))

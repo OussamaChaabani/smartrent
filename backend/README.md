@@ -50,7 +50,7 @@ Les requêtes à la base sont faites au nom de la personne connectée : les règ
 | GET | `/api/places` | Régions de recherche et lieux de référence |
 | GET | `/api/listings` | Recherche d'annonces actives, avec score et coût global |
 | GET | `/api/listings/:id` | Fiche d'une annonce ; enregistre la consultation |
-| GET | `/api/listings/compare?ids=a,b,c` | Comparaison de 2 à 4 annonces, avec les points forts |
+| GET | `/api/listings/compare?ids=a,b,c` | Comparaison de 2 à 4 annonces, avec les points forts (un coût sans transport n’est pas classé) |
 | POST | `/api/listings` | Publication d'une annonce (brouillon par défaut) |
 | PATCH | `/api/listings/:id` | Modification de sa propre annonce |
 | DELETE | `/api/listings/:id` | Suppression de sa propre annonce |

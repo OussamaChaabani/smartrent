@@ -10,11 +10,12 @@ export function Loader({ label = 'Chargement…' }) {
   )
 }
 
-export function ErrorMessage({ message = 'Impossible de charger les données.', onRetry }) {
+export function ErrorMessage({ message = 'Impossible de charger les données.', onRetry, children }) {
   return (
     <div className="state" role="alert">
       <p className="ui-alert ui-alert--error">{message}</p>
       {onRetry && <button type="button" className="ui-btn ui-btn--primary" onClick={onRetry}>Réessayer</button>}
+      {children}
     </div>
   )
 }

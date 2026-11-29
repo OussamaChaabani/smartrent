@@ -1,8 +1,5 @@
-// Comparaison encore fictive, raccordée à l'API à l'étape 4C
-import { COMPARISON, LISTINGS } from '../data/listings'
-import { respond } from './respond'
+// Comparaisons, par l'API Express
+import { api } from '../lib/api'
 
-export function getComparison() {
-  const listings = COMPARISON.ids.map((id) => LISTINGS.find((l) => l.id === id)).filter(Boolean)
-  return respond({ listings, summary: COMPARISON.summary }, { listings: [], summary: '' })
-}
+export const compareListings = (ids) => api.get(`/listings/compare?ids=${ids.map(encodeURIComponent).join(',')}`)
+export const saveComparison = (ids) => api.post('/comparisons', { listing_ids: ids })

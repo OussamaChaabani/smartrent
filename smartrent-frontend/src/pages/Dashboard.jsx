@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom'
 import PageLayout from '../components/PageLayout'
 import RentChart from '../components/RentChart'
 import ScoreBadge from '../components/ScoreBadge'
-import { AsyncContent, EmptyState } from '../components/states'
+import { AsyncContent } from '../components/states'
 import { useAuth } from '../context/AuthContext'
 import { useAsync } from '../hooks/useAsync'
 import { barPercent } from '../lib/chart'
-import { formatDistance, formatPrice } from '../lib/format'
+import { formatDay, formatDistance, formatPrice } from '../lib/format'
+import { joinFacts } from '../lib/listingText'
 import { getDashboard } from '../services/dashboard'
 import './Dashboard.css'
 
@@ -14,7 +15,7 @@ function Indicators({ stats, budget }) {
   const items = [
     { to: '/recherche', value: stats.views, label: 'Annonces consultées' },
     { to: '/favoris', value: stats.favorites, label: 'Logements favoris' },
-    { to: '/comparer', value: stats.comparisons, label: 'Comparaisons' },
+    { to: '/comparer', value: stats.comparisons, label: 'Comparaisons enregistrées' },
     { to: '/recherche', value: stats.recommendations, label: 'Recommandations actives' },
     { to: '/profil', value: formatPrice(budget), label: 'Budget maximum' },
   ]
@@ -32,6 +33,14 @@ function Indicators({ stats, budget }) {
 
 // La marge est fournie par le backend : positive sous le budget, négative au-dessus
 function BudgetSummary({ budget, max }) {
+  if (budget.margin === null) {
+    return (
+      <section className="ui-card">
+        <h2 className="ui-card__title">Mon budget</h2>
+        <p className="ui-text">Ajoutez des logements à vos favoris pour comparer leur coût à votre budget.</p>
+      </section>
+    )
+  }
   const over = budget.margin < 0
   return (
     <section className="ui-card">
@@ -68,33 +77,52 @@ function Overview({ data }) {
         <div className="dashboard__main">
           <section className="ui-card">
             <div>
-              <h2 className="ui-card__title">Loyers consultés par quartier</h2>
-              <p className="dashboard__hint">Loyer moyen des annonces que vous avez vues, comparé à votre budget de {formatPrice(data.budget_max)}.</p>
+              <h2 className="ui-card__title">Loyers moyens par quartier</h2>
+              <p className="dashboard__hint">Annonces en ligne ({data.region}), comparées à votre budget de {formatPrice(data.budget_max)}.</p>
             </div>
-            <RentChart rows={data.rents_by_district} budget={data.budget_max} />
+            {data.rents_by_district.length ? (
+              <RentChart rows={data.rents_by_district} budget={data.budget_max} />
+            ) : (
+              <p className="ui-text">Aucune annonce avec un quartier dans cette région pour le moment.</p>
+            )}
           </section>
           <BudgetSummary budget={data.budget} max={data.budget_max} />
         </div>
 
         <aside className="dashboard__aside">
           <section className="ui-card">
-            <h2 className="ui-card__title">Recommandations du jour</h2>
-            {data.recommendations.map((listing) => (
+            <h2 className="ui-card__title">Recommandations</h2>
+            {data.recommended.length === 0 && (
+              <p className="ui-text">Aucune annonce ne correspond encore fortement à votre profil.</p>
+            )}
+            {data.recommended.map((listing) => (
               <Link key={listing.id} to={`/logement/${listing.id}`} className="dashboard__recommendation">
                 <div>
-                  <div className="dashboard__recommendation-title">{listing.title} · {listing.district}</div>
-                  <div className="dashboard__label">{formatPrice(listing.price)} · {formatDistance(listing.distance_km)}</div>
+                  <div className="dashboard__recommendation-title">{joinFacts(listing.title, listing.district)}</div>
+                  <div className="dashboard__label">
+                    {joinFacts(formatPrice(listing.price), listing.distance_km == null ? listing.region : formatDistance(listing.distance_km))}
+                  </div>
                 </div>
                 <ScoreBadge score={listing.compatibility.score} />
               </Link>
             ))}
-            <Link to="/recherche" className="dashboard__all">Voir toutes les recommandations</Link>
+            <Link to="/recherche" className="dashboard__all">Voir tous les logements</Link>
           </section>
           <section className="ui-card">
             <h2 className="ui-card__title">Activité récente</h2>
-            <div className="dashboard__activity">
-              {data.activity.map((entry) => <span key={entry}>{entry}</span>)}
-            </div>
+            {data.activity.length === 0 ? (
+              <p className="ui-text">Vos consultations, favoris et comparaisons apparaîtront ici.</p>
+            ) : (
+              <ul className="dashboard__activity">
+                {/* Liste figée, sans identifiant propre : la position suffit */}
+                {data.activity.map((entry, i) => (
+                  <li key={i}>
+                    {entry.label}
+                    <span className="dashboard__date">{formatDay(entry.date)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         </aside>
       </div>
@@ -110,16 +138,8 @@ export default function Dashboard() {
   return (
     <PageLayout active="dash" className="pg-dashboard">
       <h1 className="ui-title dashboard__title">Bonjour {firstName}</h1>
-      <p className="ui-text dashboard__subtitle">Voici où en est votre recherche. Données d’exemple pour la maquette.</p>
-      <AsyncContent
-        state={state}
-        isEmpty={(data) => !data}
-        empty={
-          <EmptyState title="Votre tableau de bord est vide" text="Consultez des annonces pour voir ici l’avancement de votre recherche.">
-            <Link to="/recherche" className="ui-btn ui-btn--primary">Trouver des logements</Link>
-          </EmptyState>
-        }
-      >
+      <p className="ui-text dashboard__subtitle">Voici où en est votre recherche.</p>
+      <AsyncContent state={state}>
         {(data) => <Overview data={data} />}
       </AsyncContent>
     </PageLayout>

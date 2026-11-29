@@ -1,29 +1,36 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { LISTING_ROOMS, LISTING_STATUSES, PROPERTY_TYPES, REGIONS } from '../constants/options'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { api } from '../lib/api'
+import { compareListings, saveComparison } from './comparison'
 import { getDashboard } from './dashboard'
-import { getMyListings } from './myListings'
+import { createListing, deleteListing, getMyListings, updateListing } from './myListings'
 
-afterEach(() => vi.unstubAllGlobals())
-const values = (options) => options.map((o) => o.value)
+vi.mock('../lib/api', () => ({ api: { get: vi.fn(), post: vi.fn(), patch: vi.fn(), delete: vi.fn() } }))
 
 describe('services du compte', () => {
-  it('renvoie des annonces personnelles et un brouillon conformes', async () => {
-    const { listings, draft } = await getMyListings()
-    for (const listing of listings) expect(values(LISTING_STATUSES)).toContain(listing.status)
-    expect(values(PROPERTY_TYPES)).toContain(draft.property_type)
-    expect(values(REGIONS)).toContain(draft.region)
-    expect(values(LISTING_ROOMS)).toContain(draft.rooms)
+  beforeEach(() => vi.resetAllMocks())
+
+  it('compare et enregistre une sélection', async () => {
+    await compareListings(['a', 'b'])
+    await saveComparison(['a', 'b'])
+    expect(api.get).toHaveBeenCalledWith('/listings/compare?ids=a,b')
+    expect(api.post).toHaveBeenCalledWith('/comparisons', { listing_ids: ['a', 'b'] })
   })
 
-  it('renvoie un tableau de bord avec les annonces recommandées', async () => {
-    const dashboard = await getDashboard()
-    expect(dashboard.recommendations.map((l) => l.id)).toEqual(['a', 'b', 'c'])
-    expect(dashboard.rents_by_district.length).toBeGreaterThan(0)
+  it('lit le tableau de bord', async () => {
+    await getDashboard()
+    expect(api.get).toHaveBeenCalledWith('/dashboard')
   })
 
-  it('gère l’état vide', async () => {
-    vi.stubGlobal('window', { location: { search: '?etat=vide' } })
-    await expect(getDashboard()).resolves.toBeNull()
-    await expect(getMyListings()).resolves.toMatchObject({ listings: [] })
+  it('gère ses annonces', async () => {
+    api.post.mockResolvedValue({ listing: { id: 'n' } })
+    api.patch.mockResolvedValue({ listing: { id: 'n', price: 500 } })
+    await getMyListings()
+    await expect(createListing({ title: 'S+1' })).resolves.toEqual({ id: 'n' })
+    await expect(updateListing('n', { price: 500 })).resolves.toMatchObject({ price: 500 })
+    await deleteListing('n')
+    expect(api.get).toHaveBeenCalledWith('/me/listings')
+    expect(api.post).toHaveBeenCalledWith('/listings', { title: 'S+1' })
+    expect(api.patch).toHaveBeenCalledWith('/listings/n', { price: 500 })
+    expect(api.delete).toHaveBeenCalledWith('/listings/n')
   })
 })

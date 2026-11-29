@@ -35,6 +35,12 @@ export function formatFloor(value) {
   return n === 1 ? '1er étage' : `${n}e étage`
 }
 
+// Date courte d'un événement : « 29 nov. »
+export function formatDay(value) {
+  const date = new Date(value ?? '')
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })
+}
+
 export const formatFurnished = (furnished) => (furnished ? 'Meublé' : 'Non meublé')
 
 // Écart avec l'estimation : « +38 % », « −6 % », « 0 % »

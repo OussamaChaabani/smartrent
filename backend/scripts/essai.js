@@ -145,7 +145,7 @@ async function checkActions(call, user, userId) {
   if (stats) {
     console.log(`       consultées ${stats.views} · favoris ${stats.favorites} · comparaisons ${stats.comparisons} · recommandations ${stats.recommendations}`)
     console.log(`       loyers moyens : ${rents.map((r) => `${r.district} : ${r.average} DT`).join(' · ')}`)
-    console.log(`       marge sur le budget avec les favoris : ${budget.margin ?? 'aucun favori'}`)
+    console.log(`       marge sur le budget avec les favoris : ${budget.margin === null ? 'aucun favori' : `${budget.margin} DT`}`)
     for (const event of activity) console.log(`       - ${event.label}`)
   }
 }

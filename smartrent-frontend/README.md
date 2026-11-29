@@ -35,16 +35,15 @@ src/
 ├── context/      AuthContext (session, profil, connexion, mot de passe)
 ├── hooks/        useAsync (chargement, erreur, nouvel essai)
 ├── lib/          api.js et apiClient.js (appels à l’API), supabase.js, authErrors.js, format.js, listing.js, validation.js, redirect.js
-├── services/     accès aux données (API : profil, lieux, annonces et favoris ; le reste est encore fictif)
+├── services/     accès aux données (tous les appels à l’API Express)
 ├── styles/       tokens.css (variables), base.css (classes communes « ui- »)
-├── data/         données fictives, lues par services/ uniquement
 ├── App.jsx       routes
 └── main.jsx
 ```
 
 ## Tester les états d'affichage (développement seulement)
 Ajouter `?etat=chargement` ou `?etat=erreur` à l'adresse d'une page qui affiche des données (sauf la
-connexion). `?etat=vide` ne concerne que les pages encore fictives (comparaison, dashboard, mes annonces).
+connexion).
 Ce paramètre n'existe pas dans la version de production.
 
 ## Routes
@@ -62,5 +61,5 @@ Dans *Authentication → URL Configuration → Redirect URLs*, ajouter
 
 ## État actuel
 - Fonctionnel : navigation, inscription, connexion, déconnexion, mot de passe oublié, tri dans la recherche.
-- Réel, par l’API : profil, accueil, recherche, fiche d’un logement (score, coût global) et favoris.
-- Fictif : comparaison, dashboard et « mes annonces ».
+- Réel, par l’API : profil, accueil, recherche, fiche, favoris, comparaison, dashboard et « mes annonces ».
+- À venir : estimation des prix par l’IA (phase 5), carte et photos (phase 6), arabe et anglais (phase 7).

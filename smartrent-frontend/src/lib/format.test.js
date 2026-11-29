@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  formatArea, formatBedrooms, formatDistance, formatFloor, formatFurnished,
+  formatArea, formatBedrooms, formatDay, formatDistance, formatFloor, formatFurnished,
   formatGap, formatPercent, formatPrice,
 } from './format'
 
@@ -18,6 +18,12 @@ describe('format', () => {
     expect(formatDistance(1.8)).toBe('1,8 km')
     expect(formatDistance('4.2')).toBe('4,2 km')
     expect(formatDistance(5)).toBe('5 km')
+  })
+
+  it('affiche la date d’un événement', () => {
+    expect(formatDay('2026-11-29T12:00:00Z')).toBe('29 nov.')
+    expect(formatDay('pas une date')).toBe('')
+    expect(formatDay(null)).toBe('')
   })
 
   it('affiche les surfaces et les pourcentages', () => {

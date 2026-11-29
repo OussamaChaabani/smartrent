@@ -2,7 +2,8 @@
 const HIGHLIGHTS = [
   {
     key: 'lowest_total',
-    value: (l) => l.total_cost,
+    // Un total sans transport n'est pas comparable aux autres
+    value: (l) => (l.transport_source === 'unknown' ? null : l.total_cost),
     direction: Math.min,
     sentence: (name, l) => `« ${name} » a le coût mensuel global le plus bas (${l.total_cost} DT).`,
   },

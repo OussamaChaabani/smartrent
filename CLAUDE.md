@@ -40,13 +40,12 @@ smartrent-frontend/src/
 ├── components/   PageLayout, Navbar, Footer, ListingCard, FavoriteCard, ScoreBadge, PriceBadge,
 │                 FilterSidebar, états (states.jsx), ErrorBoundary, etc. (un .css par composant)
 ├── hooks/        useAsync.js, useFavorites.js, useCompareSelection.js
-├── services/     accès aux données : appels à l'API (profil, lieux, annonces, favoris) ; comparaison, dashboard et mes annonces encore fictifs (4C)
+├── services/     accès aux données : tous les appels à l'API Express
 ├── constants/    options.js (listes communes, alignées sur supabase/schema.sql, vérifiées par un test)
 ├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
 ├── lib/          api.js et apiClient.js (appels à l'API), supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
 │                 redirect.js (retour sûr après connexion) ; tests Vitest dans les fichiers *.test.js
 ├── styles/       tokens.css (variables), base.css (classes « ui- », propriétés CSS logiques)
-├── data/         DONNÉES FICTIVES aux noms de colonnes de la base, lues par services/ uniquement
 ├── App.jsx       routes
 └── main.jsx
 ```
@@ -56,7 +55,8 @@ Routes publiques : `/login`, `/nouveau-mot-de-passe`. Toutes les autres exigent 
 Ce qui fonctionne : navigation, design des écrans, inscription / connexion / déconnexion / mot de passe oublié
 (Supabase) ; profil, accueil, recherche (filtres, tri, « Voir plus »), fiche et favoris par l’API.
 
-La comparaison, le dashboard et « mes annonces » affichent encore des données fictives (étape 4C).
+La comparaison, le dashboard et « mes annonces » passent aussi par l’API : plus aucune donnée fictive dans le
+frontend (seul l’exemple de la page d’accueil est illustratif). Les annonces `seed` et leurs estimations sont des données de test.
 
 ## Supabase
 Le SQL exécuté dans Supabase est dans `supabase/schema.sql`, `supabase/functions.sql` puis `supabase/phase3.sql`
@@ -99,9 +99,7 @@ Décisions de la phase 3 :
 - Régions : les 24 gouvernorats, plus les choix groupés « Toute la Tunisie » (défaut) et « Grand Tunis ».
   Listes dans `backend/src/constants/regions.js` et `smartrent-frontend/src/constants/options.js` (test de cohérence).
 
-À prévoir en phase 4 : `details` du score ne contient que les critères notés (les autres sont dans `ignored`) ;
-`distance_km` et `transport_cost_est` peuvent être `null` ; le lieu du profil se choisit dans `/api/places` ;
-`views` de « mes annonces » est `null` sans `phase3c.sql`. Routes décrites dans `backend/README.md`.
+Les routes de l’API sont décrites dans `backend/README.md`.
 
 Décisions de la phase 4 :
 - Étapes 4A (client API, profil), 4B (recherche, fiche, favoris, accueil), 4C (comparaison, annonces, dashboard).
@@ -116,6 +114,8 @@ Décisions de la phase 4 :
 - Filtres de recherche conservés dans l’adresse de la page ; seuls les filtres choisis excluent des annonces.
 - Le lieu et le budget saisis sur l’accueil sont enregistrés dans le profil.
 - La sélection à comparer est gardée dans le navigateur, un choix par compte (`lib/compareSelection.js`).
+- Une comparaison n'est enregistrée (historique, dashboard) qu'à la demande de la personne.
+- Un coût sans transport connu n'est jamais présenté comme le plus bas.
 
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
@@ -142,7 +142,7 @@ Ne jamais commencer une phase sans l'accord de l'utilisateur.
 | 1 | Authentification obligatoire | fait (29 nov.) |
 | 2 | Nettoyage du frontend | fait (29 nov.) |
 | 3 | Backend Express | fait (29 nov.) |
-| 4 | Raccordement à l'API | 13 – 15 déc. |
+| 4 | Raccordement à l'API | fait (29 nov.) |
 | 5 | IA | 16 – 20 déc. |
 | 6 | V2 (carte, photos, dashboard) | 21 – 23 déc. |
 | 7 | Multilingue | 24 – 25 déc. |
@@ -165,7 +165,6 @@ Les tests de chaque partie sont écrits avec elle ; le rapport et la documentati
    - À traiter : la politique RLS `listings_update_owner` (et l'insertion) laisse un propriétaire écrire `estimated_price`, `price_gap_pct`, `price_flag` et `source` directement via Supabase.
    - À traiter : `handle_new_user` n'enregistre pas le statut choisi à l'inscription (perdu si la confirmation par e-mail est activée).
 4. Raccordement du frontend à l'API (fin des données fictives).
-   - La page Profil affiche encore « Sarra Ben Ali » et des valeurs fictives : elle doit lire et enregistrer le vrai profil Supabase (préférences et poids du score), via l'API.
 5. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.
    - Le gouvernorat est une variable du modèle de prix (données de toute la Tunisie).
 6. V2 : carte Leaflet + OpenStreetMap, photos, comparaison réelle, dashboard réel.

@@ -4,6 +4,7 @@ import { GOVERNORATES, governoratesFor } from '../src/constants/regions.js'
 import { monthlyCost, transportCost } from '../src/domain/cost.js'
 import { distanceKm } from '../src/domain/geo.js'
 import { evaluateListing, sortListings } from '../src/domain/listing.js'
+import { compareListings } from '../src/domain/comparison.js'
 import { compatibility } from '../src/domain/score.js'
 import { PROFILE, ROW } from './fixtures.js'
 
@@ -184,5 +185,20 @@ describe('annonce évaluée et tri', () => {
     ['total', ['c', 'a', 'b']],
   ])('trie par %s', (key, expected) => {
     expect(sortListings(items, key).map((l) => l.id)).toEqual(expected)
+  })
+})
+
+describe('points forts d’une comparaison', () => {
+  const listing = (id, total_cost, transport_source) => ({
+    id, title: id, district: null, total_cost, transport_source, distance_km: null, surface: null, compatibility: { score: 80 },
+  })
+
+  it('ne déclare pas le moins coûteux un total sans transport', () => {
+    const { highlights } = compareListings([listing('a', 300, 'unknown'), listing('b', 500, 'distance'), listing('c', 600, 'listing')])
+    expect(highlights.lowest_total).toBe('b')
+  })
+
+  it('ne désigne rien s’il ne reste qu’un total connu', () => {
+    expect(compareListings([listing('a', 300, 'unknown'), listing('b', 500, 'distance')]).highlights).toEqual({})
   })
 })
