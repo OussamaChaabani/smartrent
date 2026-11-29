@@ -7,7 +7,7 @@
 }
 .pg-profil .profile__title {
   margin-block-end: 6px;
-  font-size: 36px;
+  font-size: var(--title-size-lg);
 }
 .pg-profil .profile__subtitle {
   margin-block-end: 28px;
@@ -78,4 +78,10 @@
 }
 .pg-profil .profile__summary .ui-note {
   text-align: center;
+}
+
+@media (max-width: 639.98px) {
+  .pg-profil .profile {
+    padding-block: var(--space-5) var(--space-7);
+  }
 }

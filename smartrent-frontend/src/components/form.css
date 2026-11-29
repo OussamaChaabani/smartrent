@@ -3,6 +3,7 @@
   accent-color: var(--color-primary);
 }
 .checkbox-pills {
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -30,4 +31,11 @@
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   font-size: 15px;
+}
+
+@media (max-width: 959.98px) {
+  .range-field input[type='range'] {
+    min-height: var(--control-height);
+    margin: 0;
+  }
 }

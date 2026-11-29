@@ -10,7 +10,7 @@
   justify-content: center;
   box-sizing: border-box;
   padding-block: var(--space-7);
-  padding-inline: var(--space-6);
+  padding-inline: var(--page-gutter);
 }
 .pg-login .login__content {
   display: flex;
@@ -21,7 +21,7 @@
 }
 .pg-login .login__title {
   margin-block-end: 6px;
-  font-size: 36px;
+  font-size: var(--title-size-lg);
 }
 .pg-login .login__tabs {
   display: flex;
@@ -80,4 +80,35 @@
   gap: 14px;
   color: var(--color-on-dark);
   font-size: 17px;
+}
+
+/* Tablette et téléphone : le formulaire commence sous la barre, sans centrage vertical */
+@media (max-width: 959.98px) {
+  .pg-login .login {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    min-height: 0;
+  }
+  .pg-login .login__form-side {
+    flex: none;
+    align-items: flex-start;
+    padding-block: var(--space-6);
+  }
+  .pg-login .login__aside {
+    flex: 1 0 auto;
+    align-items: flex-start;
+    justify-content: center;
+  }
+}
+@media (max-width: 639.98px) {
+  /* Annule la marge que .ui-main ajoute sur téléphone (base.css) */
+  .pg-login .login {
+    padding-block: 0;
+  }
+  .pg-login .login__form-side {
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .pg-login .login__aside {
+    display: none;
+  }
 }

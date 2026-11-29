@@ -63,3 +63,13 @@
   justify-content: flex-end;
   gap: var(--space-3);
 }
+
+@media (max-width: 639.98px) {
+  .listing-form__actions > * {
+    flex: 1 1 100%;
+  }
+  .listing-form__photos {
+    padding-inline: var(--space-3);
+    text-align: center;
+  }
+}

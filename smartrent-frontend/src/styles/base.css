@@ -19,12 +19,12 @@
   max-width: 1240px;
   margin-inline: auto;
   padding-block: 36px var(--space-8);
-  padding-inline: var(--space-6);
+  padding-inline: var(--page-gutter);
 }
 .ui-main--narrow {
   max-width: 488px;
   padding-block: var(--space-7);
-  padding-inline: var(--space-5);
+  padding-inline: var(--page-gutter);
 }
 .ui-main--full {
   max-width: none;
@@ -36,7 +36,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-block: var(--space-5);
-  padding-inline: var(--space-6);
+  padding-inline: var(--page-gutter);
   border-block-start: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text-muted);
@@ -52,7 +52,7 @@
 .ui-title {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 34px;
+  font-size: var(--title-size);
   letter-spacing: -0.02em;
 }
 .ui-text {
@@ -114,6 +114,7 @@
 
 /* Formulaires */
 .ui-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -166,6 +167,9 @@
   gap: var(--space-3);
   font-size: 15px;
 }
+.ui-row > strong {
+  white-space: nowrap;
+}
 .ui-note {
   margin: 0;
   color: var(--color-text-muted);
@@ -209,4 +213,24 @@
 .ui-alert--success {
   background: var(--color-success-bg);
   color: var(--color-success-text);
+}
+
+/* Téléphone */
+@media (max-width: 639.98px) {
+  .ui-main {
+    padding-block: var(--space-5) var(--space-7);
+  }
+  .ui-page .ui-card:not(.detail__location) {
+    padding: 18px;
+  }
+  /* 16 px minimum : évite le zoom automatique sur iPhone */
+  .ui-page .ui-input {
+    font-size: 16px;
+  }
+}
+/* Zones tactiles sur tablette et téléphone */
+@media (max-width: 959.98px) {
+  .ui-link-button {
+    min-height: var(--control-height);
+  }
 }

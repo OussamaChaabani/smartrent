@@ -48,4 +48,23 @@
   /* Hauteur minimale des éléments cliquables */
   --control-height: 44px;
   --control-height-lg: 48px;
+
+  /* Marges latérales et titres de page, réduits sur téléphone (voir ci-dessous) */
+  --page-gutter: 32px;
+  --title-size: 34px;
+  --title-size-lg: 36px;
+  --section-title-size: 34px;
+}
+
+/*
+  Seuils de l'interface : 640 px (téléphone), 960 px (tablette), 1100 px (menu repliable).
+  Les variables CSS ne sont pas utilisables dans @media : reprendre ces valeurs telles quelles.
+*/
+@media (max-width: 639.98px) {
+  :root {
+    --page-gutter: 16px;
+    --title-size: 26px;
+    --title-size-lg: 28px;
+    --section-title-size: 24px;
+  }
 }

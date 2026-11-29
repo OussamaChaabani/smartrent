@@ -1,10 +1,8 @@
 .filters {
   display: flex;
-  flex: 0 1 270px;
   flex-direction: column;
   gap: 18px;
   box-sizing: border-box;
-  min-width: 240px;
   padding: 22px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
@@ -16,4 +14,12 @@
 }
 .filters__profile {
   font-size: 14px;
+}
+
+@media (max-width: 959.98px) {
+  .filters__profile {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+  }
 }

@@ -1,0 +1,19 @@
+.collapsible {
+  display: flex;
+  flex-direction: column;
+}
+.collapsible .collapsible__toggle {
+  display: none;
+}
+@media (max-width: 959.98px) {
+  .collapsible .collapsible__toggle {
+    display: inline-flex;
+  }
+  .collapsible__panel {
+    display: none;
+    margin-block-start: var(--space-3);
+  }
+  .collapsible__panel--open {
+    display: block;
+  }
+}

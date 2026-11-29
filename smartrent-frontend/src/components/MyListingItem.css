@@ -26,3 +26,19 @@
   padding-inline: 10px;
   border-radius: var(--radius-pill);
 }
+
+@media (max-width: 639.98px) {
+  .my-listing > div,
+  .my-listing__actions {
+    flex: 1 1 100%;
+  }
+  .my-listing__actions::before {
+    content: '';
+    order: 1;
+    flex-basis: 100%;
+  }
+  .my-listing__actions .ui-btn {
+    order: 2;
+    flex: 1;
+  }
+}

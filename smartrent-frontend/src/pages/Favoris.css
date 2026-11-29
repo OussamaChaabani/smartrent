@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 300px;
+  min-width: 0;
   max-width: calc(50% - 10px);
   min-height: 380px;
   border: 2px dashed var(--color-border-strong);
@@ -36,4 +36,12 @@
 .pg-favoris .favorites__more span {
   font-size: 32px;
   line-height: 1;
+}
+
+@media (max-width: 719.98px) {
+  .pg-favoris .favorites__more {
+    flex-basis: 100%;
+    max-width: 100%;
+    min-height: 160px;
+  }
 }

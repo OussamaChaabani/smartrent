@@ -50,7 +50,7 @@
 }
 .pg-detail .detail__title {
   margin-block-end: 6px;
-  font-size: 36px;
+  font-size: var(--title-size-lg);
 }
 .pg-detail .detail__subtitle {
   margin-block-end: var(--space-4);
@@ -106,4 +106,19 @@
   color: var(--color-text);
   font-family: var(--font-title);
   font-size: 38px;
+}
+
+@media (max-width: 639.98px) {
+  .pg-detail .detail__photo-main {
+    min-height: 200px;
+  }
+  .pg-detail .detail__photo-side {
+    flex-direction: row;
+  }
+  .pg-detail .detail__photo-small {
+    min-height: 96px;
+  }
+  .pg-detail .detail__location-text {
+    padding: 18px 18px 0;
+  }
 }

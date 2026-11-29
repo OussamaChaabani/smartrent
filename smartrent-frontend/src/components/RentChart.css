@@ -52,3 +52,14 @@
   color: var(--color-warning-text);
   font-size: 13px;
 }
+
+@media (max-width: 639.98px) {
+  .rent-chart {
+    --label-width: 76px;
+    --value-width: 34px;
+    --row-gap: 8px;
+  }
+  .rent-chart__row {
+    font-size: 13px;
+  }
+}

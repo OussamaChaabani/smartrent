@@ -95,3 +95,21 @@
   color: var(--color-text-muted);
   font-size: 13px;
 }
+
+@media (max-width: 639.98px) {
+  .listing-card__media {
+    flex-basis: 100%;
+    min-height: 160px;
+  }
+  .listing-card__body {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 959.98px) {
+  .listing-card .listing-card__title {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+  }
+}

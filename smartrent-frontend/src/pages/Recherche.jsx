@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Collapsible from '../components/Collapsible'
 import FilterSidebar from '../components/FilterSidebar'
 import ListingCard from '../components/ListingCard'
 import { SearchMap } from '../components/MapPlaceholder'
@@ -32,7 +33,9 @@ function Results({ data }) {
 
   return (
     <div className="search__columns">
-      <FilterSidebar context={context} />
+      <Collapsible className="search__filters" showLabel="Filtres" hideLabel="Masquer les filtres">
+        <FilterSidebar context={context} />
+      </Collapsible>
 
       <section className="search__results">
         <div className="search__sort">
@@ -46,14 +49,16 @@ function Results({ data }) {
         ))}
       </section>
 
-      <section className="search__map">
-        <div className="search__map-title">Carte</div>
-        <SearchMap listings={listings} pins={pins} />
-        <div className="search__map-legend">
-          <span>● Rayon de {formatDistance(context.distance_max_km)} autour de l’université</span>
-          <span>Prix en DT / mois</span>
-        </div>
-      </section>
+      <Collapsible className="search__map-slot" showLabel="Afficher la carte" hideLabel="Masquer la carte">
+        <section className="search__map">
+          <div className="search__map-title">Carte</div>
+          <SearchMap listings={listings} pins={pins} />
+          <div className="search__map-legend">
+            <span>● Rayon de {formatDistance(context.distance_max_km)} autour de l’université</span>
+            <span>Prix en DT / mois</span>
+          </div>
+        </section>
+      </Collapsible>
     </div>
   )
 }

@@ -80,6 +80,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 - Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
 - Ne pas lancer `npm audit fix --force` (casse les versions de Vite/esbuild).
 - Garder le design actuel (couleur principale #0F766E, polices Space Grotesk pour les titres et Inter pour le texte).
+- Affichage adapté : seuils 640 px (téléphone), 960 px (tablette), 1100 px (menu repliable) ; zones tactiles de 44 px ; titres et marges réglés dans `styles/tokens.css`.
 - Textes de l'interface en français jusqu'à la phase 7. À partir de la phase 7, tout nouveau texte passe par les fichiers de traduction (fr, ar, en).
 - Le score de compatibilité et le coût global sont calculés côté backend, pas dans React.
 - Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
@@ -97,7 +98,7 @@ Ne jamais commencer une phase sans l'accord de l'utilisateur.
 |---|---|---|
 | 0 | Organisation | fait (29 nov.) |
 | 1 | Authentification obligatoire | fait (29 nov.) |
-| 2 | Nettoyage du frontend | 2 – 5 déc. |
+| 2 | Nettoyage du frontend | fait (29 nov.) |
 | 3 | Backend Express | 6 – 12 déc. |
 | 4 | Raccordement à l'API | 13 – 15 déc. |
 | 5 | IA | 16 – 20 déc. |

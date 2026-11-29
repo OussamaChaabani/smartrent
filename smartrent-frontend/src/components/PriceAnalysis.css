@@ -66,3 +66,12 @@
   border-radius: var(--radius-md);
   font-size: 15px;
 }
+
+@media (max-width: 639.98px) {
+  .price-analysis__value {
+    font-size: 24px;
+  }
+  .price-analysis__gauge {
+    margin-inline: var(--space-5);
+  }
+}

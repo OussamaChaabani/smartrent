@@ -6,6 +6,10 @@
   padding-block: 28px 56px;
   padding-inline: var(--space-5);
 }
+.pg-recherche .search__filters {
+  flex: 0 1 270px;
+  min-width: 240px;
+}
 .pg-recherche .search__header {
   display: flex;
   flex-wrap: wrap;
@@ -16,7 +20,7 @@
 }
 .pg-recherche .search__title {
   margin-block-end: var(--space-1);
-  font-size: 32px;
+  font-size: var(--title-size);
 }
 .pg-recherche .search__subtitle {
   font-size: 15px;
@@ -65,12 +69,14 @@
   color: #fff;
   font-weight: 600;
 }
+.pg-recherche .search__map-slot {
+  flex: 1 1 360px;
+  min-width: 0;
+}
 .pg-recherche .search__map {
   display: flex;
-  flex: 1 1 360px;
   flex-direction: column;
   overflow: hidden;
-  min-width: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
@@ -89,4 +95,34 @@
   padding-inline: 20px;
   color: var(--color-text-muted);
   font-size: 13px;
+}
+
+/* Tablette et téléphone : boutons « Filtres » et « Carte » avant les résultats */
+@media (max-width: 959.98px) {
+  .pg-recherche .search__columns {
+    gap: var(--space-3);
+  }
+  .pg-recherche .search__filters,
+  .pg-recherche .search__map-slot,
+  .pg-recherche .search__results {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .pg-recherche .search__filters {
+    order: -2;
+  }
+  .pg-recherche .search__map-slot {
+    order: -1;
+  }
+  .pg-recherche .search__map .map {
+    max-height: 70vh;
+  }
+}
+@media (max-width: 639.98px) {
+  .pg-recherche .search {
+    padding-inline: var(--page-gutter);
+  }
+  .pg-recherche .search__count {
+    flex-basis: 100%;
+  }
 }

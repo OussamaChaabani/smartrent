@@ -96,3 +96,55 @@
   font-size: 16px;
   line-height: 1.6;
 }
+
+@media (max-width: 959.98px) {
+  .pg-comparer table {
+    min-width: 660px;
+    table-layout: fixed;
+  }
+  .pg-comparer thead td {
+    width: 150px;
+  }
+  .pg-comparer th[scope='row'],
+  .pg-comparer thead td {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--color-surface);
+    box-shadow: 1px 0 0 var(--color-border);
+  }
+  .pg-comparer .compare__name {
+    display: flex;
+    align-items: center;
+    min-height: var(--control-height);
+  }
+}
+@media (max-width: 639.98px) {
+  .pg-comparer table {
+    min-width: 540px;
+    table-layout: fixed;
+    font-size: 14px;
+  }
+  .pg-comparer thead td {
+    width: 96px;
+  }
+  .pg-comparer th,
+  .pg-comparer td {
+    padding-inline: 10px;
+  }
+  .pg-comparer th[scope='row'] {
+    width: 96px;
+    min-width: 96px;
+    overflow-wrap: break-word;
+  }
+  .pg-comparer .compare__photo {
+    height: 72px;
+  }
+  .pg-comparer .compare__name {
+    font-size: 16px;
+  }
+  .pg-comparer .compare__tag {
+    display: block;
+    margin-inline-start: 0;
+  }
+}
