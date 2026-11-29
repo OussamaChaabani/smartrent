@@ -13,6 +13,7 @@ export function summarizeProfile(profile) {
   return [
     { label: 'Budget', value: `${formatPrice(profile.budget_max)} max` },
     { label: 'Lieu', value: profile.workplace_name || 'À renseigner' },
+    { label: 'Région', value: profile.region },
     { label: 'Distance', value: `${formatDistance(profile.distance_max_km)} max` },
     { label: 'Logement', value: home.join(', ') || 'Peu importe' },
     { label: 'Équipements', value: equipments.join(', ') || 'Aucun' },

@@ -54,7 +54,7 @@ function Results({ data }) {
           <div className="search__map-title">Carte</div>
           <SearchMap listings={listings} pins={pins} />
           <div className="search__map-legend">
-            <span>● Rayon de {formatDistance(context.distance_max_km)} autour de l’université</span>
+            <span>● Rayon de {formatDistance(context.distance_max_km)} autour de votre lieu</span>
             <span>Prix en DT / mois</span>
           </div>
         </section>

@@ -6,7 +6,7 @@ import { EQUIPMENT_COLUMNS, LISTING_STATUSES, PROPERTY_TYPES } from '../src/cons
 import { listingCreateSchema } from '../src/schemas/listing.schema.js'
 import { findDistrict } from '../src/constants/places.js'
 import * as profile from '../src/constants/profile.js'
-import { GOVERNORATES, SEARCH_REGIONS } from '../src/constants/regions.js'
+import { ALL_TUNISIA, GOVERNORATES, SEARCH_REGIONS } from '../src/constants/regions.js'
 import { profileUpdateSchema } from '../src/schemas/profile.schema.js'
 
 const sql = (name) => readFileSync(new URL(`../../supabase/${name}`, import.meta.url), 'utf8')
@@ -64,6 +64,29 @@ describe('régions et équipements partagés', () => {
     const districts = [...schema.matchAll(/^\s*\('[^\n]*?','(?:appartement|studio|maison|colocation)','[^']+','([^']+)'/gm)]
     expect(districts).toHaveLength(16)
     for (const [, district] of districts) expect(findDistrict(district), district).not.toBeNull()
+  })
+})
+
+describe('couverture nationale', () => {
+  const rows = [
+    ...sql('seed_regions.sql').matchAll(
+      /^\s*\('[^\n]*?','(?:appartement|studio|maison|colocation)','([^']+)','([^']+)',\d+,.*?,(\d+\.\d+),(\d+\.\d+),/gm,
+    ),
+  ]
+
+  it('place chaque annonce de test dans un quartier connu de son gouvernorat', () => {
+    expect(rows).toHaveLength(16)
+    for (const [, region, district, lat, lng] of rows) {
+      const place = findDistrict(district)
+      expect(place?.region, district).toBe(region)
+      expect(Math.abs(place.lat - Number(lat)), district).toBeLessThan(0.02)
+      expect(Math.abs(place.lng - Number(lng)), district).toBeLessThan(0.02)
+    }
+  })
+
+  it('utilise « Toute la Tunisie » comme région par défaut', () => {
+    expect(table('profiles')).toContain(`default '${ALL_TUNISIA}'`)
+    expect(sql('phase4.sql')).toContain(`set default '${ALL_TUNISIA}'`)
   })
 })
 

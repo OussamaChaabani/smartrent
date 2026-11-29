@@ -74,6 +74,40 @@ const DISTRICTS = [
     ['Manouba', 36.8101, 10.0863], ['Denden', 36.814, 10.109], ['Oued Ellil', 36.835, 10.04],
     ['Douar Hicher', 36.827, 10.088],
   ]),
+  // Grandes villes hors Grand Tunis. Les noms doivent rester uniques dans toute la liste.
+  ...districts('Sousse', [
+    ['Médina de Sousse', 35.8254, 10.6387], ['Sahloul', 35.838, 10.594], ['Khezama', 35.85, 10.62],
+    ['Sousse Riadh', 35.805, 10.595], ['Hammam Sousse', 35.8609, 10.5936], ['Akouda', 35.8692, 10.5653],
+    ['Kalaa Kebira', 35.87, 10.536], ['Msaken', 35.7292, 10.5808],
+  ]),
+  ...districts('Sfax', [
+    ['Médina de Sfax', 34.735, 10.76], ['Sfax El Jadida', 34.73, 10.755], ['Sakiet Ezzit', 34.8, 10.76],
+    ['Sakiet Eddaier', 34.79, 10.79], ['El Aïn', 34.76, 10.72], ['Gremda', 34.77, 10.73], ['Thyna', 34.68, 10.71],
+  ]),
+  ...districts('Monastir', [
+    ['Monastir Centre', 35.7643, 10.8113], ['Skanes', 35.765, 10.77], ['Sahline', 35.75, 10.71],
+    ['Jemmal', 35.624, 10.757], ['Moknine', 35.63, 10.9], ['Ksar Hellal', 35.645, 10.891],
+  ]),
+  ...districts('Mahdia', [['Mahdia Centre', 35.5047, 11.0622], ['Hiboun', 35.52, 11.03]]),
+  ...districts('Nabeul', [
+    ['Nabeul Centre', 36.456, 10.737], ['Dar Chaabane', 36.464, 10.75], ['Hammamet', 36.4, 10.6167],
+    ['Yasmine Hammamet', 36.37, 10.54], ['Soliman', 36.697, 10.492], ['Grombalia', 36.599, 10.5],
+    ['Korba', 36.578, 10.858], ['Kélibia', 36.847, 11.094],
+  ]),
+  ...districts('Bizerte', [
+    ['Bizerte Centre', 37.2744, 9.8739], ['Corniche de Bizerte', 37.295, 9.87], ['Zarzouna', 37.256, 9.883],
+    ['Menzel Bourguiba', 37.154, 9.785], ['Menzel Jemil', 37.236, 9.915],
+  ]),
+  ...districts('Gabès', [
+    ['Gabès Centre', 33.8815, 10.0982], ['Gabès Jara', 33.886, 10.099], ['Chenini Gabès', 33.88, 10.06],
+    ['Ghannouch', 33.933, 10.066],
+  ]),
+  ...districts('Kairouan', [
+    ['Kairouan Centre', 35.6781, 10.0963], ['Médina de Kairouan', 35.676, 10.105], ['Sbikha', 35.93, 10.02],
+  ]),
+  ...districts('Médenine', [['Houmt Souk', 33.875, 10.857], ['Midoun', 33.808, 10.992], ['Zarzis', 33.504, 11.112]]),
+  ...districts('Gafsa', [['Gafsa Centre', 34.425, 8.7842]]),
+  ...districts('Jendouba', [['Tabarka', 36.954, 8.758]]),
 ]
 
 export const PLACES = [...CAPITALS, ...UNIVERSITIES, ...DISTRICTS]

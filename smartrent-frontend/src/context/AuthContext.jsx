@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import { getProfile } from '../services/profile'
 
 const AuthContext = createContext(null)
 
@@ -35,19 +36,16 @@ export function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe()
   }, [])
 
-  // Profil de l'utilisateur connecté (table public.profiles)
+  // Profil de la personne connectée, lu par l'API. S'il est indisponible, le nom saisi
+  // à l'inscription reste affiché.
   useEffect(() => {
     setProfile(null)
     if (!session?.user) return
     let active = true
-    supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', session.user.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (active) setProfile(data)
-      })
+    getProfile().then(
+      (data) => active && setProfile(data),
+      () => {},
+    )
     return () => {
       active = false
     }
@@ -55,24 +53,10 @@ export function AuthProvider({ children }) {
 
   const signIn = (email, password) => supabase.auth.signInWithPassword({ email, password })
 
-  const signUp = async ({ email, password, fullName, status }) => {
-    const res = await supabase.auth.signUp({
-      email,
-      password,
-      // Lues par le trigger handle_new_user, même si l'e-mail reste à confirmer
-      options: { data: { full_name: fullName, status } },
-    })
-    // Crée / complète le profil (utile si le trigger handle_new_user n'est pas installé)
-    if (!res.error && res.data.session) {
-      const { data } = await supabase
-        .from('profiles')
-        .upsert({ id: res.data.user.id, full_name: fullName, status })
-        .select()
-        .maybeSingle()
-      if (data) setProfile(data)
-    }
-    return res
-  }
+  // Le profil est créé par le trigger handle_new_user à partir de ces informations,
+  // même si l'e-mail reste à confirmer
+  const signUp = ({ email, password, fullName, status }) =>
+    supabase.auth.signUp({ email, password, options: { data: { full_name: fullName, status } } })
 
   // Déconnexion de cet appareil seulement (les autres sessions restent ouvertes)
   const signOut = () => {

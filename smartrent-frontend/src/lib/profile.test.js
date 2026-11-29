@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { summarizeProfile } from './profile'
 
-const base = { budget_max: 600, workplace_name: 'Manouba', distance_max_km: 5, surface_min: 40, rooms: 'S+1', furnished: 'oui' }
+const base = {
+  budget_max: 600, workplace_name: 'Université de Sfax', region: 'Sfax', distance_max_km: 5, surface_min: 40,
+  rooms: 'S+1', furnished: 'oui',
+}
 const summary = (changes) => Object.fromEntries(summarizeProfile({ ...base, ...changes }).map((l) => [l.label, l.value]))
 
 describe('summarizeProfile', () => {
   it('résume les préférences', () => {
     expect(summary({ want_parking: true, want_garden: true })).toEqual({
       Budget: '600 DT max',
-      Lieu: 'Manouba',
+      Lieu: 'Université de Sfax',
+      Région: 'Sfax',
       Distance: '5 km max',
       Logement: 'S+1, meublé, 40 m² min',
       Équipements: 'Parking, Jardin / terrasse',

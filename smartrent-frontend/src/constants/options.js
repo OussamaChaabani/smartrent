@@ -19,7 +19,7 @@ export const REGIONS = [
   'Sidi Bouzid', 'Gabès', 'Médenine', 'Tataouine', 'Gafsa', 'Tozeur', 'Kébili',
 ].map(sameLabel)
 
-// profiles.region : choix groupés, puis un gouvernorat. « Grand Tunis » est la valeur par défaut.
+// profiles.region : choix groupés, puis un gouvernorat. « Toute la Tunisie » est la valeur par défaut.
 export const GRAND_TUNIS = 'Grand Tunis'
 export const ALL_TUNISIA = 'Toute la Tunisie'
 export const SEARCH_REGIONS = [sameLabel(ALL_TUNISIA), sameLabel(GRAND_TUNIS), ...REGIONS]
@@ -98,7 +98,7 @@ export const PRICE_FLAGS = [
 export const PROFILE_DEFAULTS = {
   status: 'etudiant',
   budget_max: 600,
-  region: GRAND_TUNIS,
+  region: ALL_TUNISIA,
   distance_max_km: 5,
   surface_min: 40,
   rooms: NO_PREFERENCE,

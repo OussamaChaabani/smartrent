@@ -1,3 +1,4 @@
+import { ApiError } from '../lib/apiError'
 import './states.css'
 
 export function Loader({ label = 'Chargement…' }) {
@@ -31,7 +32,11 @@ export function EmptyState({ title, text, children }) {
 // Affiche l'état correspondant au résultat de useAsync, puis le contenu
 export function AsyncContent({ state, isEmpty, empty, children }) {
   if (state.loading) return <Loader />
-  if (state.error) return <ErrorMessage onRetry={state.retry} />
+  if (state.error) {
+    // Les messages de l'API sont rédigés pour être affichés
+    const message = state.error instanceof ApiError ? state.error.message : undefined
+    return <ErrorMessage message={message} onRetry={state.retry} />
+  }
   if (isEmpty?.(state.data)) return empty
   return children(state.data)
 }

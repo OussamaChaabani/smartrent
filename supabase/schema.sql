@@ -18,7 +18,7 @@ create table if not exists public.profiles (
   workplace_name   text,
   workplace_lat    double precision,
   workplace_lng    double precision,
-  region           text default 'Grand Tunis',
+  region           text default 'Toute la Tunisie',
   distance_max_km  numeric(5,1) not null default 5,
   surface_min      integer not null default 40,
   rooms            text default 'peu_importe',            -- 'S+1', 'S+2', ...

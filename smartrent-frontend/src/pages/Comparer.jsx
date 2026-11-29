@@ -18,7 +18,7 @@ const ROWS = [
   { label: 'Écart avec l’estimation', value: (l) => l.price_gap_pct, format: formatGap, best: 'min' },
   { label: 'Superficie', value: (l) => l.surface, format: formatArea, best: 'max' },
   { label: 'Chambres', value: (l) => l.bedrooms, format: String, best: 'max' },
-  { label: 'Distance de l’université', value: (l) => l.distance_km, format: formatDistance, best: 'min' },
+  { label: 'Distance de votre lieu', value: (l) => l.distance_km, format: formatDistance, best: 'min' },
   { label: 'Ameublement', value: (l) => l.furnished, format: formatFurnished, warn: (furnished) => !furnished },
   { label: 'Équipements', value: (l) => amenitiesOf(l).join(', '), format: (text) => text || '—' },
   { label: 'Transport estimé', value: (l) => l.transport_cost_est, format: formatPrice, best: 'min' },

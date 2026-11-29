@@ -50,11 +50,11 @@ function Hero() {
         <form className="home__search" onSubmit={(e) => e.preventDefault()}>
           <div className="ui-field home__place">
             <label className="ui-label" htmlFor="lieu">Lieu d’étude ou de travail</label>
-            <input id="lieu" className="ui-input" type="text" defaultValue="Université de la Manouba" />
+            <input id="lieu" className="ui-input" type="text" placeholder="Université, entreprise, quartier" />
           </div>
           <div className="ui-field home__budget">
             <label className="ui-label" htmlFor="budget">Budget max (DT)</label>
-            <input id="budget" className="ui-input" type="number" min="0" defaultValue="600" />
+            <input id="budget" className="ui-input" type="number" min="0" placeholder="600" />
           </div>
           <Link to="/recherche" className="ui-btn ui-btn--primary home__submit">Rechercher</Link>
         </form>
@@ -74,7 +74,7 @@ function Hero() {
             <div className="home__example-head"><span>S+1 meublé · Le Bardo</span><strong>480 DT</strong></div>
             <div className="home__example-reasons">
               <span>✓ Budget respecté</span>
-              <span>✓ 1,8 km de l’université</span>
+              <span>✓ 1,8 km de votre lieu</span>
               <span>✓ Meublé, transport à proximité</span>
             </div>
             <div className="ui-badge ui-badge--success home__example-price">Prix estimé 500 DT · cohérent avec le marché</div>
@@ -108,7 +108,7 @@ export default function Home() {
         <div className="home__cost">
           <div className="home__cost-text">
             <h2>Le moins cher n’est pas toujours le moins coûteux</h2>
-            <p>Un loyer bas loin de l’université fait grimper le transport et le temps perdu. SmartRent additionne tout pour vous.</p>
+            <p>Un loyer bas loin de votre université ou de votre travail fait grimper le transport et le temps perdu. SmartRent additionne tout pour vous.</p>
             <span className="ui-note">Exemple illustratif, montants en DT par mois.</span>
           </div>
           <div className="home__cost-cards">

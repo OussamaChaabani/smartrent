@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findDistrict, PLACES } from '../src/constants/places.js'
+import { findDistrict, PLACES, slugify } from '../src/constants/places.js'
 import { GOVERNORATES, governoratesFor } from '../src/constants/regions.js'
 import { monthlyCost, transportCost } from '../src/domain/cost.js'
 import { distanceKm } from '../src/domain/geo.js'
@@ -27,6 +27,17 @@ describe('lieux et régions', () => {
       expect(place.lng, place.name).toBeGreaterThan(7.5)
       expect(place.lng, place.name).toBeLessThan(11.7)
     }
+  })
+
+  it('propose des quartiers dans les grandes villes hors Grand Tunis', () => {
+    for (const region of ['Sousse', 'Sfax', 'Monastir', 'Nabeul', 'Bizerte', 'Gabès', 'Kairouan']) {
+      expect(PLACES.filter((p) => p.type === 'quartier' && p.region === region).length, region).toBeGreaterThan(1)
+    }
+  })
+
+  it('n’a pas deux quartiers de même nom', () => {
+    const names = PLACES.filter((p) => p.type === 'quartier').map((p) => slugify(p.name))
+    expect(new Set(names).size).toBe(names.length)
   })
 
   it.each(['Université de la Manouba', 'Université de Sousse', 'Université de Monastir', 'Université de Sfax',

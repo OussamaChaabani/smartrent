@@ -73,8 +73,15 @@
   font-size: 15px;
 }
 .pg-profil .profile__summary .ui-btn {
-  color: #fff;
   text-align: center;
+}
+.pg-profil .profile__summary .ui-btn--primary {
+  color: #fff;
+}
+.pg-profil .profile__summary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .pg-profil .profile__summary .ui-note {
   text-align: center;

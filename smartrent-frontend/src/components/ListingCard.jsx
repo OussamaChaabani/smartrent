@@ -30,7 +30,7 @@ export default function ListingCard({ listing, favorite, onToggleFavorite }) {
           </button>
         </div>
         <div className="listing-card__details">
-          <span>{formatDistance(listing.distance_km)} de l’université</span>
+          <span>{formatDistance(listing.distance_km)} de votre lieu</span>
           <span>{formatFurnished(listing.furnished)}</span>
           <span>{amenitiesOf(listing).join(' · ')}</span>
         </div>

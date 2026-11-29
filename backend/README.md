@@ -4,7 +4,7 @@ API REST en Node.js et Express. Elle s'appuie sur Supabase pour la base de donn�
 
 ## Prérequis
 - Node.js 22 ou plus récent
-- Les scripts SQL exécutés dans Supabase, dans l'ordre : `supabase/schema.sql`, `supabase/functions.sql`, `supabase/phase3.sql`, `supabase/phase3c.sql`
+- Les scripts SQL exécutés dans Supabase, dans l'ordre : `supabase/schema.sql`, `supabase/functions.sql`, `supabase/phase3.sql`, `supabase/phase3c.sql`, `supabase/phase4.sql` ; `supabase/seed_regions.sql` ajoute des annonces de test hors Grand Tunis
 
 ## Installation
 ```bash

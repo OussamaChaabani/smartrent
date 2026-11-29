@@ -3,11 +3,12 @@
 ## Prérequis
 - Node.js 18 ou plus récent
 - Un projet Supabase
+- L’API lancée dans un autre terminal (`npm run dev` dans `../backend`, voir son README)
 
 ## Lancer le projet
 ```bash
 npm install
-cp .env.example .env   # puis renseigner les deux variables
+cp .env.example .env   # puis renseigner les variables Supabase
 npm run dev            # http://localhost:5173
 npm run build          # version de production dans dist/
 npm run preview        # tester la version de production
@@ -20,6 +21,9 @@ Redémarrer `npm run dev` après toute modification de `.env`.
 |---|---|
 | `VITE_SUPABASE_URL` | Adresse du projet Supabase |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Clé publique (jamais la clé secrète) |
+| `VITE_API_URL` | Facultative : adresse de l’API, `http://localhost:3001/api` par défaut |
+
+Le port 5173 est fixe, car l’API n’autorise que cette adresse (`CORS_ORIGIN` du backend).
 
 ## Structure
 ```
@@ -30,8 +34,8 @@ src/
 ├── constants/    options.js (listes communes, alignées sur le schéma Supabase)
 ├── context/      AuthContext (session, profil, connexion, mot de passe)
 ├── hooks/        useAsync (chargement, erreur, nouvel essai)
-├── lib/          supabase.js, authErrors.js, format.js, listing.js, validation.js, redirect.js
-├── services/     accès aux données (fictives pour l'instant, API Express en phase 4)
+├── lib/          api.js et apiClient.js (appels à l’API), supabase.js, authErrors.js, format.js, listing.js, validation.js, redirect.js
+├── services/     accès aux données (API : profil et lieux ; le reste est encore fictif)
 ├── styles/       tokens.css (variables), base.css (classes communes « ui- »)
 ├── data/         données fictives, lues par services/ uniquement
 ├── App.jsx       routes
@@ -57,4 +61,5 @@ Dans *Authentication → URL Configuration → Redirect URLs*, ajouter
 
 ## État actuel
 - Fonctionnel : navigation, inscription, connexion, déconnexion, mot de passe oublié, tri dans la recherche.
-- Fictif : annonces, scores, prix, favoris, comparaison, dashboard. Le profil n'est pas encore enregistré.
+- Réel, par l’API : profil et préférences.
+- Fictif : annonces, scores, prix, favoris, comparaison, dashboard.

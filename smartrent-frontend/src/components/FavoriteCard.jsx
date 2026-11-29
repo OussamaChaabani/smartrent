@@ -14,7 +14,7 @@ export default function FavoriteCard({ listing, tone }) {
       <div className="favorite-card__body">
         <div>
           <div className="favorite-card__title">{listing.title} · {listing.district}</div>
-          <div className="favorite-card__facts">{formatArea(listing.surface)} · {formatDistance(listing.distance_km)} de l’université</div>
+          <div className="favorite-card__facts">{formatArea(listing.surface)} · {formatDistance(listing.distance_km)} de votre lieu</div>
         </div>
         <div className="ui-row"><span className="favorite-card__label">Loyer</span><strong>{formatPrice(listing.price)}</strong></div>
         <div className="ui-row"><span className="favorite-card__label">Coût global estimé</span><strong>{formatPrice(listing.total_cost)}</strong></div>

@@ -4,7 +4,9 @@
 SmartRent est une plateforme web (projet académique, Tunisie, 2026) d'aide à la location immobilière.
 Elle recommande des logements selon le profil de l'utilisateur, estime le prix d'un logement par IA,
 détecte les prix atypiques et calcule le coût mensuel global (loyer + transport + charges).
-Utilisateurs cibles : étudiants, jeunes travailleurs, particuliers. Zone pilote : Grand Tunis.
+Utilisateurs cibles : étudiants, jeunes travailleurs, particuliers.
+Couverture : toute la Tunisie ; les utilisateurs peuvent être dans n'importe lequel des 24 gouvernorats.
+Aucun texte ni valeur par défaut ne suppose un lieu particulier.
 Langues de l'interface : français (par défaut), arabe et anglais (à partir de la phase 7).
 Périmètre : application web uniquement (pas d'application mobile), avec un affichage adapté au mobile.
 Date de rendu : 31 décembre 2026.
@@ -38,10 +40,10 @@ smartrent-frontend/src/
 ├── components/   PageLayout, Navbar, Footer, ListingCard, FavoriteCard, ScoreBadge, PriceBadge,
 │                 FilterSidebar, états (states.jsx), ErrorBoundary, etc. (un .css par composant)
 ├── hooks/        useAsync.js
-├── services/     accès aux données ; seul endroit à modifier pour brancher l'API (phase 4)
+├── services/     accès aux données : appels à l'API (profil, lieux) ; le reste est encore fictif (phase 4)
 ├── constants/    options.js (listes communes, alignées sur supabase/schema.sql, vérifiées par un test)
 ├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
-├── lib/          supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
+├── lib/          api.js et apiClient.js (appels à l'API), supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
 │                 redirect.js (retour sûr après connexion) ; tests Vitest dans les fichiers *.test.js
 ├── styles/       tokens.css (variables), base.css (classes « ui- », propriétés CSS logiques)
 ├── data/         DONNÉES FICTIVES aux noms de colonnes de la base, lues par services/ uniquement
@@ -54,13 +56,15 @@ Routes publiques : `/login`, `/nouveau-mot-de-passe`. Toutes les autres exigent 
 Ce qui fonctionne : navigation, design des écrans, inscription / connexion / déconnexion / mot de passe oublié
 (Supabase), tri et favoris locaux dans Recherche.
 
-Les pages ont été générées depuis une maquette : beaucoup de styles inline et de contenu statique.
-Les données affichées (annonces, scores, prix, stats du dashboard, comparaison, favoris) sont fictives.
+Le profil est lu et enregistré par l’API. Les autres données (annonces, scores, prix, dashboard, comparaison,
+favoris) sont encore fictives.
 
 ## Supabase
 Le SQL exécuté dans Supabase est dans `supabase/schema.sql`, `supabase/functions.sql` puis `supabase/phase3.sql`
 (droits sur les annonces ; à relancer si l'un des deux premiers est relancé) et `supabase/phase3c.sql`
 (comptage des consultations de ses annonces).
+Phase 4 : `supabase/phase4.sql` (« Toute la Tunisie » par défaut) et `supabase/seed_regions.sql`
+(annonces de test hors Grand Tunis ; à relancer si `schema.sql` est relancé).
 Ces fichiers font référence : ne pas relancer `schema.sql` sans prévenir (il supprime et recrée les annonces `seed`).
 
 Tables (schéma `public`) : `profiles` (préférences + poids du score, lié à `auth.users`),
@@ -69,12 +73,14 @@ Tables (schéma `public`) : `profiles` (préférences + poids du score, lié à 
 Fonctions : `distance_km(lat1, lng1, lat2, lng2)`, triggers `updated_at` et `handle_new_user`
 (création automatique du profil à l'inscription). Bucket storage : `listing-photos`.
 16 annonces de test avec `source = 'seed'`.
-Point de référence : Université de la Manouba (lat 36.8110, lng 10.0610).
+Les annonces `seed` sont des données de test, à exclure de l’entraînement des modèles.
+`npm run essai` utilise temporairement l’Université de la Manouba comme lieu (lat 36.8110, lng 10.0610).
 
 Variables d'environnement du frontend (`smartrent-frontend/.env`) :
 ```
 VITE_SUPABASE_URL=...
 VITE_SUPABASE_PUBLISHABLE_KEY=...
+VITE_API_URL=            # facultative en local : http://localhost:3001/api
 ```
 
 ## Backend
@@ -91,12 +97,21 @@ Décisions de la phase 3 :
   sans coordonnées, valeur de l'annonce. Charges par défaut : 40 DT. Ces valeurs vont dans un fichier de configuration.
 - Lecture des annonces réservée aux personnes connectées.
 - Les temps de trajet fictifs sont retirés en phase 4.
-- Régions : les 24 gouvernorats, plus les choix groupés « Grand Tunis » (défaut) et « Toute la Tunisie ».
+- Régions : les 24 gouvernorats, plus les choix groupés « Toute la Tunisie » (défaut) et « Grand Tunis ».
   Listes dans `backend/src/constants/regions.js` et `smartrent-frontend/src/constants/options.js` (test de cohérence).
 
 À prévoir en phase 4 : `details` du score ne contient que les critères notés (les autres sont dans `ignored`) ;
 `distance_km` et `transport_cost_est` peuvent être `null` ; le lieu du profil se choisit dans `/api/places` ;
 `views` de « mes annonces » est `null` sans `phase3c.sql`. Routes décrites dans `backend/README.md`.
+
+Décisions de la phase 4 :
+- Étapes 4A (client API, profil), 4B (recherche, fiche, favoris, accueil), 4C (comparaison, annonces, dashboard).
+- Région choisie par la personne, « Toute la Tunisie » par défaut ; lieux dans les grandes villes de tout le pays.
+- Cartes remplacées par un encadré « Carte bientôt disponible » jusqu'à la phase 6.
+- Comparaison de 2 à 4 logements, sélection gardée dans le navigateur.
+- Bouton « Contacter l'annonceur » retiré (aucune information de contact en base).
+- Prix conseillé par l'IA masqué jusqu'à la phase 5, photos jusqu'à la phase 6.
+- Graphique du dashboard renommé « Loyers moyens par quartier ».
 
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
@@ -148,6 +163,7 @@ Les tests de chaque partie sont écrits avec elle ; le rapport et la documentati
 4. Raccordement du frontend à l'API (fin des données fictives).
    - La page Profil affiche encore « Sarra Ben Ali » et des valeurs fictives : elle doit lire et enregistrer le vrai profil Supabase (préférences et poids du score), via l'API.
 5. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.
+   - Le gouvernorat est une variable du modèle de prix (données de toute la Tunisie).
 6. V2 : carte Leaflet + OpenStreetMap, photos, comparaison réelle, dashboard réel.
 7. Multilingue : français (par défaut), arabe, anglais ; sélecteur de langue dans la barre de navigation ; langue mémorisée ; mise en page de droite à gauche (RTL) pour l'arabe ; bibliothèque recommandée : react-i18next. En phase 2, préférer les propriétés CSS logiques (`margin-inline-start`, etc.) pour faciliter le RTL.
 8. Finalisation : tests (fonctionnels, API, frontend, modèle IA), déploiement, documentation technique, rapport, présentation et démonstration.
