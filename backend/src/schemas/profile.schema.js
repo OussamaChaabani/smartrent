@@ -8,17 +8,16 @@ import {
   WEIGHT_RANGE,
 } from '../constants/profile.js'
 import { SEARCH_REGIONS } from '../constants/regions.js'
+import { integer, pairedCoordinates, text } from './fields.js'
 
 const fromList = (keys, schema) => Object.fromEntries(keys.map((key) => [key, schema]))
-const text = (max) => z.string().trim().min(1).max(max)
-const integer = (min, max) => z.number().int().min(min).max(max)
 
 export const profileUpdateSchema = z
   .strictObject({
-    full_name: text(100),
+    full_name: text(1, 100),
     status: z.enum(USER_STATUSES),
     budget_max: integer(1, 100000),
-    workplace_name: text(200).nullable(),
+    workplace_name: text(1, 200).nullable(),
     workplace_lat: z.number().min(-90).max(90).nullable(),
     workplace_lng: z.number().min(-180).max(180).nullable(),
     region: z.enum(SEARCH_REGIONS),
@@ -31,9 +30,4 @@ export const profileUpdateSchema = z
   })
   .partial()
   .refine((body) => Object.keys(body).length > 0, { message: 'Aucune modification fournie.' })
-  // Latitude et longitude vont ensemble : toutes deux remplies ou toutes deux vides
-  .refine(
-    ({ workplace_lat: lat, workplace_lng: lng }) =>
-      (lat === undefined) === (lng === undefined) && (lat === null) === (lng === null),
-    { message: 'La latitude et la longitude doivent être fournies ensemble.', path: ['workplace_lat'] },
-  )
+  .refine(...pairedCoordinates('workplace_lat', 'workplace_lng'))

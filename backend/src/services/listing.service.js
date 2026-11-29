@@ -1,38 +1,29 @@
-import { ALL_TUNISIA, governoratesFor, SEARCH_REGIONS } from '../constants/regions.js'
 import { EQUIPMENT_COLUMNS } from '../constants/listing.js'
-import { evaluateListing, originOf, sortListings } from '../domain/listing.js'
+import { governoratesFor } from '../constants/regions.js'
+import { originOf, sortListings } from '../domain/listing.js'
 import { HttpError } from '../lib/errors.js'
+import { contextOf, evaluator, regionOf } from './evaluation.js'
 
-// Rappel des critères du profil, affiché avec les résultats
-function contextOf(profile, region) {
-  const located = originOf(profile) !== null
-  return {
-    place: located ? profile.workplace_name : null,
-    has_location: located,
-    budget_max: profile.budget_max,
-    distance_max_km: Number(profile.distance_max_km),
-    surface_min: profile.surface_min,
-    region,
-  }
-}
+export const listingNotFound = () => new HttpError(404, 'listing_not_found', 'Annonce introuvable.')
 
-const regionOf = (profile) => (SEARCH_REGIONS.includes(profile.region) ? profile.region : ALL_TUNISIA)
-
-export function createListingService({ listings, profiles }) {
+export function createListingService({ listings, favorites, profiles }) {
   return {
     // Seuls les filtres demandés s'appliquent ; la région est par défaut celle du profil.
     // Le budget, la distance et la surface du profil influencent le classement sans exclure.
     async search(auth, query) {
       const profile = await profiles.get(auth)
       const region = query.region ?? regionOf(profile)
-      const rows = await listings.findActive(auth, {
-        ...query,
-        regions: governoratesFor(region),
-        furnished: query.furnished === 'oui' ? true : query.furnished === 'non' ? false : undefined,
-        equipments: EQUIPMENT_COLUMNS.filter((column) => query[column]),
-      })
+      const [rows, saved] = await Promise.all([
+        listings.findActive(auth, {
+          ...query,
+          regions: governoratesFor(region),
+          furnished: query.furnished === 'oui' ? true : query.furnished === 'non' ? false : undefined,
+          equipments: EQUIPMENT_COLUMNS.filter((column) => query[column]),
+        }),
+        favorites.list(auth),
+      ])
 
-      let results = rows.map((row) => evaluateListing(row, profile, auth.userId))
+      let results = rows.map(evaluator(profile, auth.userId, saved))
       const warnings = []
       if (!originOf(profile)) warnings.push('location_missing')
       else if (query.distance_max_km !== undefined) {
@@ -52,8 +43,12 @@ export function createListingService({ listings, profiles }) {
     },
 
     async detail(auth, id) {
-      const [profile, row] = await Promise.all([profiles.get(auth), listings.findById(auth, id)])
-      if (!row) throw new HttpError(404, 'listing_not_found', 'Annonce introuvable.')
+      const [profile, row, saved] = await Promise.all([
+        profiles.get(auth),
+        listings.findById(auth, id),
+        favorites.list(auth),
+      ])
+      if (!row) throw listingNotFound()
 
       // La consultation alimente le tableau de bord ; son échec ne bloque pas la fiche
       if (row.owner_id !== auth.userId) {
@@ -61,8 +56,8 @@ export function createListingService({ listings, profiles }) {
       }
 
       return {
-        listing: evaluateListing(row, profile, auth.userId),
-        context: contextOf(profile, regionOf(profile)),
+        listing: evaluator(profile, auth.userId, saved)(row),
+        context: contextOf(profile),
       }
     },
   }

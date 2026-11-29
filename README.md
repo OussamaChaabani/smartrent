@@ -14,7 +14,7 @@ Projet académique, Tunisie, 2026. Zone pilote : Grand Tunis ; les annonces peuv
 |---|---|---|
 | `smartrent-frontend/` | Application React + Vite | En cours (données fictives) |
 | `supabase/` | Schéma, règles RLS, fonctions et données de test (SQL) | En place |
-| `backend/` | API Express | En cours (profil, recherche, score) |
+| `backend/` | API Express | En place (données non encore utilisées par le frontend) |
 | Service IA | Python + FastAPI | À créer |
 
 La base de données, l'authentification et le stockage sont assurés par Supabase.

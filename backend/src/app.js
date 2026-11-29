@@ -3,15 +3,26 @@
 import cors from 'cors'
 import express from 'express'
 import helmet from 'helmet'
+import { createComparisonController } from './controllers/comparison.controller.js'
+import { createDashboardController } from './controllers/dashboard.controller.js'
+import { createFavoriteController } from './controllers/favorite.controller.js'
 import { createListingController } from './controllers/listing.controller.js'
 import { createProfileController } from './controllers/profile.controller.js'
 import { requireAuth } from './middlewares/auth.js'
 import { errorHandler, notFound } from './middlewares/errors.js'
+import { comparisonRoutes } from './routes/comparison.routes.js'
+import { dashboardRoutes } from './routes/dashboard.routes.js'
+import { favoriteRoutes } from './routes/favorite.routes.js'
 import { healthRoutes } from './routes/health.routes.js'
 import { listingRoutes } from './routes/listing.routes.js'
+import { meRoutes } from './routes/me.routes.js'
 import { placesRoutes } from './routes/places.routes.js'
 import { profileRoutes } from './routes/profile.routes.js'
+import { createComparisonService } from './services/comparison.service.js'
+import { createDashboardService } from './services/dashboard.service.js'
+import { createFavoriteService } from './services/favorite.service.js'
 import { createListingService } from './services/listing.service.js'
+import { createOwnListingService } from './services/ownListing.service.js'
 import { createProfileService } from './services/profile.service.js'
 
 export function createApp({ verifyClaims, repositories, corsOrigins }) {
@@ -23,12 +34,25 @@ export function createApp({ verifyClaims, repositories, corsOrigins }) {
   app.use('/api/health', healthRoutes())
 
   const authenticated = requireAuth(verifyClaims)
-  const profileService = createProfileService(repositories.profiles)
-  const listingService = createListingService({ listings: repositories.listings, profiles: profileService })
+  const profiles = createProfileService(repositories.profiles)
+  const dependencies = { ...repositories, profiles }
 
-  app.use('/api/profile', authenticated, profileRoutes(createProfileController(profileService)))
+  const comparison = createComparisonService(dependencies)
+  const listing = createListingController(
+    createListingService(dependencies),
+    createOwnListingService(dependencies),
+    comparison,
+  )
+  const favorite = createFavoriteController(createFavoriteService(dependencies))
+  const dashboard = createDashboardController(createDashboardService(dependencies))
+
+  app.use('/api/profile', authenticated, profileRoutes(createProfileController(profiles)))
   app.use('/api/places', authenticated, placesRoutes())
-  app.use('/api/listings', authenticated, listingRoutes(createListingController(listingService)))
+  app.use('/api/listings', authenticated, listingRoutes(listing))
+  app.use('/api/me', authenticated, meRoutes(listing))
+  app.use('/api/favorites', authenticated, favoriteRoutes(favorite))
+  app.use('/api/comparisons', authenticated, comparisonRoutes(createComparisonController(comparison)))
+  app.use('/api/dashboard', authenticated, dashboardRoutes(dashboard))
 
   app.use(notFound)
   app.use(errorHandler)

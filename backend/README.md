@@ -4,7 +4,7 @@ API REST en Node.js et Express. Elle s'appuie sur Supabase pour la base de donn�
 
 ## Prérequis
 - Node.js 22 ou plus récent
-- Les scripts SQL exécutés dans Supabase, dans l'ordre : `supabase/schema.sql`, `supabase/functions.sql`, `supabase/phase3.sql`
+- Les scripts SQL exécutés dans Supabase, dans l'ordre : `supabase/schema.sql`, `supabase/functions.sql`, `supabase/phase3.sql`, `supabase/phase3c.sql`
 
 ## Installation
 ```bash
@@ -50,6 +50,17 @@ Les requêtes à la base sont faites au nom de la personne connectée : les règ
 | GET | `/api/places` | Régions de recherche et lieux de référence |
 | GET | `/api/listings` | Recherche d'annonces actives, avec score et coût global |
 | GET | `/api/listings/:id` | Fiche d'une annonce ; enregistre la consultation |
+| GET | `/api/listings/compare?ids=a,b,c` | Comparaison de 2 à 4 annonces, avec les points forts |
+| POST | `/api/listings` | Publication d'une annonce (brouillon par défaut) |
+| PATCH | `/api/listings/:id` | Modification de sa propre annonce |
+| DELETE | `/api/listings/:id` | Suppression de sa propre annonce |
+| GET | `/api/me/listings` | Ses annonces, avec leur nombre de consultations |
+| GET | `/api/favorites` | Annonces en favori, de la plus récente à la plus ancienne |
+| PUT | `/api/favorites/:id` | Ajout d'un favori |
+| DELETE | `/api/favorites/:id` | Retrait d'un favori |
+| GET | `/api/comparisons` | 20 dernières comparaisons enregistrées et leur nombre total |
+| POST | `/api/comparisons` | Enregistrement d'une comparaison : `{ "listing_ids": [...] }` |
+| GET | `/api/dashboard` | Chiffres, loyers moyens, budget, recommandations et activité |
 
 ### Paramètres de `/api/listings`
 | Paramètre | Valeurs |
@@ -65,6 +76,19 @@ Les requêtes à la base sont faites au nom de la personne connectée : les règ
 Seuls les paramètres fournis excluent des annonces. Sans lieu d'étude ou de travail dans le profil,
 le filtre de distance est ignoré et la réponse contient `"warnings": ["location_missing"]`.
 La recherche examine au plus 1000 annonces.
+
+### Annonce envoyée à `POST` et `PATCH`
+- Obligatoires à la création : `title` (3 à 120 caractères), `region` (un gouvernorat), `price`.
+- Facultatifs : `property_type`, `district`, `address`, `surface`, `rooms`, `bedrooms`, `floor`, `furnished`,
+  les six équipements, `description`, `lat` et `lng` (ensemble), `transport_cost_est`, `charges_est`.
+- `status` : `draft` (défaut) ou `active` à la création ; `archived` possible ensuite.
+- Une annonce `active` doit avoir une surface. Sans `bedrooms`, la valeur de `rooms` est reprise.
+- Le prix estimé, l'écart, le drapeau et la source ne sont pas modifiables. Les photos arrivent en phase 6.
+
+### Réponses
+Les annonces renvoyées par la recherche, la fiche, la comparaison, les favoris et le tableau de bord contiennent
+les colonnes de la base (sans le propriétaire) et : `distance_km`, `transport_cost_est`, `charges_est`,
+`total_cost`, `compatibility`, `is_favorite`, `is_owner`, `position_precision`, `published_days_ago`.
 
 ## Calculs
 - **Score** (`src/domain/score.js`, réglages dans `src/config/scoring.js`) : moyenne pondérée par les poids du profil

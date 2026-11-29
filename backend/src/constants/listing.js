@@ -1,4 +1,6 @@
-// Colonnes d'équipement de la table « listings », filtrables dans la recherche
+// Valeurs de la table « listings », alignées sur supabase/schema.sql (vérifiées par un test)
+
+// Colonnes d'équipement, filtrables dans la recherche
 export const EQUIPMENT_COLUMNS = [
   'parking',
   'near_transport',
@@ -7,3 +9,6 @@ export const EQUIPMENT_COLUMNS = [
   'elevator',
   'garden',
 ]
+
+export const PROPERTY_TYPES = ['appartement', 'studio', 'maison', 'colocation']
+export const LISTING_STATUSES = ['active', 'draft', 'archived']

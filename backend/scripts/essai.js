@@ -73,6 +73,83 @@ async function checkSearch(call, user, userId, profile) {
   }
 }
 
+// Favoris, comparaisons, annonces personnelles et tableau de bord.
+// Tout ce qui est créé ici est supprimé ensuite.
+async function checkActions(call, user, userId) {
+  console.log('\nActions (phase 3C)')
+  const search = await call('/listings?region=Toute%20la%20Tunisie&limit=50')
+  const others = (search.body.listings ?? []).filter((l) => !l.is_owner)
+  if (others.length < 3) return check('Au moins 3 annonces pour l’essai', false, others.length)
+
+  const target = others.find((l) => !l.is_favorite)
+  if (target) {
+    const has = async () => (await call('/favorites')).body.listings?.some((l) => l.id === target.id)
+    try {
+      const added = await call(`/favorites/${target.id}`, { method: 'PUT' })
+      check('Ajout d’un favori', added.status === 204, added.body.error?.message ?? added.status)
+      const again = await call(`/favorites/${target.id}`, { method: 'PUT' })
+      check('Second ajout sans erreur', again.status === 204, again.body.error?.message ?? again.status)
+      check('Favori présent dans la liste', (await has()) === true)
+    } finally {
+      const removed = await call(`/favorites/${target.id}`, { method: 'DELETE' })
+      check('Favori retiré', removed.status === 204 && (await has()) === false, removed.status)
+    }
+  }
+
+  const ids = others.slice(0, 3).map((l) => l.id)
+  const compared = await call(`/listings/compare?ids=${ids.join(',')}`)
+  check('Comparaison de 3 annonces', compared.status === 200, compared.body.error?.message ?? compared.status)
+  if (compared.body.summary) console.log(`       ${compared.body.summary}`)
+  const before = (await call('/comparisons')).body.total
+  const saved = await call('/comparisons', { method: 'POST', body: { listing_ids: ids } })
+  check('Comparaison enregistrée', saved.status === 201, saved.body.error?.message ?? saved.status)
+  if (saved.body.comparison) {
+    check('Comparaison retrouvée', (await call('/comparisons')).body.total === before + 1)
+    const { error } = await user.from('comparisons').delete().eq('id', saved.body.comparison.id)
+    check('Comparaison d’essai supprimée', !error, error?.message)
+  }
+
+  const title = 'Essai automatique API'
+  try {
+    const body = { title, region: 'Tunis', district: 'Le Bardo', price: 500, rooms: 1 }
+    const forbidden = await call('/listings', { method: 'POST', body: { ...body, estimated_price: 1 } })
+    check('Annonce avec prix estimé refusée', forbidden.status === 400, forbidden.status)
+    const created = await call('/listings', { method: 'POST', body })
+    check('Création d’un brouillon', created.status === 201, created.body.error?.message ?? created.status)
+    const id = created.body.listing?.id
+    if (id) {
+      const noSurface = await call(`/listings/${id}`, { method: 'PATCH', body: { status: 'active' } })
+      check('Publication sans surface refusée', noSurface.status === 400, noSurface.status)
+      const updated = await call(`/listings/${id}`, { method: 'PATCH', body: { price: 520, surface: 40 } })
+      check('Modification de son annonce', updated.body.listing?.price === 520, updated.body.error?.message ?? updated.status)
+      const mine = (await call('/me/listings')).body.listings?.find((l) => l.id === id)
+      check('Présente dans « mes annonces »', Boolean(mine))
+      check('Nombre de consultations disponible (phase3c.sql)', mine?.views === 0, `views = ${mine?.views}`)
+      const deleted = await call(`/listings/${id}`, { method: 'DELETE' })
+      check('Suppression de son annonce', deleted.status === 204, deleted.body.error?.message ?? deleted.status)
+      check('Annonce supprimée introuvable', (await call(`/listings/${id}`)).status === 404)
+    }
+  } finally {
+    const { error } = await user.from('listings').delete().eq('owner_id', userId).eq('title', title)
+    check('Aucun brouillon d’essai restant', !error, error?.message)
+  }
+
+  const foreign = await call(`/listings/${ids[0]}`, { method: 'PATCH', body: { price: 1 } })
+  check('Modification de l’annonce d’autrui refusée', foreign.status === 403, foreign.status)
+  const foreignDelete = await call(`/listings/${ids[0]}`, { method: 'DELETE' })
+  check('Suppression de l’annonce d’autrui refusée', foreignDelete.status === 403, foreignDelete.status)
+
+  const dashboard = await call('/dashboard')
+  check('Tableau de bord', dashboard.status === 200, dashboard.body.error?.message ?? dashboard.status)
+  const { stats, budget, rents_by_district: rents, activity } = dashboard.body
+  if (stats) {
+    console.log(`       consultées ${stats.views} · favoris ${stats.favorites} · comparaisons ${stats.comparisons} · recommandations ${stats.recommendations}`)
+    console.log(`       loyers moyens : ${rents.map((r) => `${r.district} : ${r.average} DT`).join(' · ')}`)
+    console.log(`       marge sur le budget avec les favoris : ${budget.margin ?? 'aucun favori'}`)
+    for (const event of activity) console.log(`       - ${event.label}`)
+  }
+}
+
 async function main() {
   const config = readConfig()
   const { TEST_EMAIL: email, TEST_PASSWORD: password } = process.env
@@ -97,7 +174,8 @@ async function main() {
       },
       body: body && JSON.stringify(body),
     })
-    return { status: response.status, body: await response.json() }
+    const content = await response.text()
+    return { status: response.status, body: content ? JSON.parse(content) : {} }
   }
 
   try {
@@ -122,6 +200,7 @@ async function main() {
     check('Valeur invalide refusée', invalid.status === 400, invalid.status)
 
     await checkSearch(call, user, login.user.id, profile)
+    await checkActions(call, user, login.user.id)
 
     console.log('\nProtections de la base (phase3.sql)')
     const publicRead = await visitor.from('listings').select('id').limit(1)

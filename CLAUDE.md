@@ -13,7 +13,7 @@ Le cahier des charges complet est dans `SmartRent_Cahier_des_Charges.pdf` (s'il 
 
 ## Stack
 - Frontend : React 18 + Vite 5 + React Router 6 (`smartrent-frontend/`)
-- Backend (en cours, `backend/`) : Node.js + Express, architecture en couches : routes → controllers → services → data
+- Backend (`backend/`) : Node.js + Express, architecture en couches : routes → controllers → services → data
 - Base de données / Auth / Storage : Supabase (PostgreSQL, RLS activé)
 - IA (à créer) : Python + FastAPI + scikit-learn / XGBoost, service séparé appelé par Express uniquement
 
@@ -59,7 +59,8 @@ Les données affichées (annonces, scores, prix, stats du dashboard, comparaison
 
 ## Supabase
 Le SQL exécuté dans Supabase est dans `supabase/schema.sql`, `supabase/functions.sql` puis `supabase/phase3.sql`
-(droits sur les annonces ; à relancer si l'un des deux premiers est relancé).
+(droits sur les annonces ; à relancer si l'un des deux premiers est relancé) et `supabase/phase3c.sql`
+(comptage des consultations de ses annonces).
 Ces fichiers font référence : ne pas relancer `schema.sql` sans prévenir (il supprime et recrée les annonces `seed`).
 
 Tables (schéma `public`) : `profiles` (préférences + poids du score, lié à `auth.users`),
@@ -78,6 +79,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 
 ## Backend
 Voir `backend/README.md`. Tests : `npm test` dans `backend/` ; essai réel : `npm run essai`.
+L'adresse Supabase se termine par `.supabase.co` (même valeur dans les deux fichiers `.env`).
 Les requêtes à la base sont faites avec le jeton de la personne connectée (RLS appliqué) ; la clé secrète
 n'est pas utilisée avant la phase 5. Variables : voir `backend/.env.example`.
 
@@ -93,7 +95,8 @@ Décisions de la phase 3 :
   Listes dans `backend/src/constants/regions.js` et `smartrent-frontend/src/constants/options.js` (test de cohérence).
 
 À prévoir en phase 4 : `details` du score ne contient que les critères notés (les autres sont dans `ignored`) ;
-`distance_km` et `transport_cost_est` peuvent être `null` ; le lieu du profil se choisit dans `/api/places`.
+`distance_km` et `transport_cost_est` peuvent être `null` ; le lieu du profil se choisit dans `/api/places` ;
+`views` de « mes annonces » est `null` sans `phase3c.sql`. Routes décrites dans `backend/README.md`.
 
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
@@ -119,7 +122,7 @@ Ne jamais commencer une phase sans l'accord de l'utilisateur.
 | 0 | Organisation | fait (29 nov.) |
 | 1 | Authentification obligatoire | fait (29 nov.) |
 | 2 | Nettoyage du frontend | fait (29 nov.) |
-| 3 | Backend Express | 6 – 12 déc. |
+| 3 | Backend Express | fait (29 nov.) |
 | 4 | Raccordement à l'API | 13 – 15 déc. |
 | 5 | IA | 16 – 20 déc. |
 | 6 | V2 (carte, photos, dashboard) | 21 – 23 déc. |

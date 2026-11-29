@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import * as frontend from '../../smartrent-frontend/src/constants/options.js'
-import { EQUIPMENT_COLUMNS } from '../src/constants/listing.js'
+import { EQUIPMENT_COLUMNS, LISTING_STATUSES, PROPERTY_TYPES } from '../src/constants/listing.js'
+import { listingCreateSchema } from '../src/schemas/listing.schema.js'
 import { findDistrict } from '../src/constants/places.js'
 import * as profile from '../src/constants/profile.js'
 import { GOVERNORATES, SEARCH_REGIONS } from '../src/constants/regions.js'
@@ -40,6 +41,19 @@ describe('régions et équipements partagés', () => {
   it('propose les mêmes régions que le frontend', () => {
     expect(values(frontend.REGIONS)).toEqual(GOVERNORATES)
     expect(values(frontend.SEARCH_REGIONS)).toEqual(SEARCH_REGIONS)
+  })
+
+  it('accepte les types et statuts d’annonce de la base', () => {
+    expect(schema).toContain(`property_type in (${list(PROPERTY_TYPES)})`)
+    expect(schema).toContain(`status in (${list(LISTING_STATUSES)})`)
+  })
+
+  it('ne laisse écrire que des colonnes autorisées par la base', () => {
+    const granted = phase3
+      .match(/grant insert \(([\s\S]*?)\) on public\.listings/)[1]
+      .split(',')
+      .map((c) => c.trim())
+    for (const column of Object.keys(listingCreateSchema.shape)) expect(granted, column).toContain(column)
   })
 
   it('filtre sur les mêmes équipements', () => {
