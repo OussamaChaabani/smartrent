@@ -10,17 +10,19 @@ export const USER_STATUSES = [
   { value: 'particulier', label: 'Particulier' },
 ]
 
-// listings.region (pas de contrainte en base : valeurs des annonces de test)
+// listings.region : les 24 gouvernorats (pas de contrainte en base).
+// Mêmes valeurs que backend/src/constants/regions.js (vérifié par un test du backend).
+const sameLabel = (value) => ({ value, label: value })
 export const REGIONS = [
-  { value: 'Tunis', label: 'Tunis' },
-  { value: 'Ariana', label: 'Ariana' },
-  { value: 'Ben Arous', label: 'Ben Arous' },
-  { value: 'Manouba', label: 'Manouba' },
-]
+  'Tunis', 'Ariana', 'Ben Arous', 'Manouba', 'Nabeul', 'Zaghouan', 'Bizerte', 'Béja', 'Jendouba',
+  'Le Kef', 'Siliana', 'Sousse', 'Monastir', 'Mahdia', 'Sfax', 'Kairouan', 'Kasserine',
+  'Sidi Bouzid', 'Gabès', 'Médenine', 'Tataouine', 'Gafsa', 'Tozeur', 'Kébili',
+].map(sameLabel)
 
-// profiles.region : « Grand Tunis » (valeur par défaut) couvre toutes les régions
-export const ALL_REGIONS = 'Grand Tunis'
-export const SEARCH_REGIONS = [{ value: ALL_REGIONS, label: ALL_REGIONS }, ...REGIONS]
+// profiles.region : choix groupés, puis un gouvernorat. « Grand Tunis » est la valeur par défaut.
+export const GRAND_TUNIS = 'Grand Tunis'
+export const ALL_TUNISIA = 'Toute la Tunisie'
+export const SEARCH_REGIONS = [sameLabel(ALL_TUNISIA), sameLabel(GRAND_TUNIS), ...REGIONS]
 
 // listings.property_type
 export const PROPERTY_TYPES = [
@@ -96,7 +98,7 @@ export const PRICE_FLAGS = [
 export const PROFILE_DEFAULTS = {
   status: 'etudiant',
   budget_max: 600,
-  region: ALL_REGIONS,
+  region: GRAND_TUNIS,
   distance_max_km: 5,
   surface_min: 40,
   rooms: NO_PREFERENCE,

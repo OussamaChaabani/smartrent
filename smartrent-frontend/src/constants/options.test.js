@@ -57,6 +57,7 @@ describe('listes centralisées et schéma Supabase', () => {
   it('les régions couvrent les annonces de test', () => {
     const seeded = [...schema.matchAll(/^\s*\('[^\n]*?','(?:appartement|studio|maison|colocation)','([^']+)'/gm)].map((m) => m[1])
     expect(seeded).toHaveLength(16)
-    expect([...new Set(seeded)].sort()).toEqual(values(REGIONS))
+    expect(values(REGIONS)).toEqual(expect.arrayContaining([...new Set(seeded)]))
+    expect(new Set(values(REGIONS)).size).toBe(24)
   })
 })

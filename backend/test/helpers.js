@@ -27,6 +27,24 @@ export function fakeProfiles(initial) {
   }
 }
 
-export function testApp({ verifyClaims = authenticated, profiles = fakeProfiles() } = {}) {
-  return createApp({ verifyClaims, repositories: { profiles }, corsOrigins: [ORIGIN] })
+export function fakeListings(rows = []) {
+  const calls = []
+  return {
+    calls,
+    views: [],
+    async findActive(auth, filters) {
+      calls.push(filters)
+      return rows
+    },
+    async findById(auth, id) {
+      return rows.find((row) => row.id === id) ?? null
+    },
+    async addView(auth, listingId) {
+      this.views.push([auth.userId, listingId])
+    },
+  }
+}
+
+export function testApp({ verifyClaims = authenticated, profiles = fakeProfiles(), listings = fakeListings() } = {}) {
+  return createApp({ verifyClaims, repositories: { profiles, listings }, corsOrigins: [ORIGIN] })
 }

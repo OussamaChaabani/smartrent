@@ -1,7 +1,11 @@
 // Cohérence entre le backend et les fichiers SQL
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import * as frontend from '../../smartrent-frontend/src/constants/options.js'
+import { EQUIPMENT_COLUMNS } from '../src/constants/listing.js'
+import { findDistrict } from '../src/constants/places.js'
 import * as profile from '../src/constants/profile.js'
+import { GOVERNORATES, SEARCH_REGIONS } from '../src/constants/regions.js'
 import { profileUpdateSchema } from '../src/schemas/profile.schema.js'
 
 const sql = (name) => readFileSync(new URL(`../../supabase/${name}`, import.meta.url), 'utf8')
@@ -27,6 +31,25 @@ describe('profil et schema.sql', () => {
 
   it('enregistre à l’inscription les mêmes statuts', () => {
     expect(phase3).toContain(`in (${profile.USER_STATUSES.map((v) => `'${v}'`).join(', ')})`)
+  })
+})
+
+describe('régions et équipements partagés', () => {
+  const values = (options) => options.map((o) => o.value)
+
+  it('propose les mêmes régions que le frontend', () => {
+    expect(values(frontend.REGIONS)).toEqual(GOVERNORATES)
+    expect(values(frontend.SEARCH_REGIONS)).toEqual(SEARCH_REGIONS)
+  })
+
+  it('filtre sur les mêmes équipements', () => {
+    expect(frontend.EQUIPMENTS.map((e) => e.column).sort()).toEqual([...EQUIPMENT_COLUMNS].sort())
+  })
+
+  it('connaît la position de tous les quartiers des annonces de test', () => {
+    const districts = [...schema.matchAll(/^\s*\('[^\n]*?','(?:appartement|studio|maison|colocation)','[^']+','([^']+)'/gm)]
+    expect(districts).toHaveLength(16)
+    for (const [, district] of districts) expect(findDistrict(district), district).not.toBeNull()
   })
 })
 

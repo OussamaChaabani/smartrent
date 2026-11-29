@@ -1,7 +1,7 @@
 # SmartRent
 
 Plateforme web de recommandation et d'aide à la décision pour la location immobilière.
-Projet académique, Tunisie, 2026. Zone pilote : Grand Tunis.
+Projet académique, Tunisie, 2026. Zone pilote : Grand Tunis ; les annonces peuvent couvrir toute la Tunisie.
 
 ## Fonctionnalités visées
 - Recommandation de logements selon le profil, avec explication du score
@@ -14,7 +14,7 @@ Projet académique, Tunisie, 2026. Zone pilote : Grand Tunis.
 |---|---|---|
 | `smartrent-frontend/` | Application React + Vite | En cours (données fictives) |
 | `supabase/` | Schéma, règles RLS, fonctions et données de test (SQL) | En place |
-| `backend/` | API Express | En cours (profil) |
+| `backend/` | API Express | En cours (profil, recherche, score) |
 | Service IA | Python + FastAPI | À créer |
 
 La base de données, l'authentification et le stockage sont assurés par Supabase.

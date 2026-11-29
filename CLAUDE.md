@@ -89,6 +89,11 @@ Décisions de la phase 3 :
   sans coordonnées, valeur de l'annonce. Charges par défaut : 40 DT. Ces valeurs vont dans un fichier de configuration.
 - Lecture des annonces réservée aux personnes connectées.
 - Les temps de trajet fictifs sont retirés en phase 4.
+- Régions : les 24 gouvernorats, plus les choix groupés « Grand Tunis » (défaut) et « Toute la Tunisie ».
+  Listes dans `backend/src/constants/regions.js` et `smartrent-frontend/src/constants/options.js` (test de cohérence).
+
+À prévoir en phase 4 : `details` du score ne contient que les critères notés (les autres sont dans `ignored`) ;
+`distance_km` et `transport_cost_est` peuvent être `null` ; le lieu du profil se choisit dans `/api/places`.
 
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.

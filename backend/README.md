@@ -28,10 +28,11 @@ src/
 ├── controllers/   requête et réponse
 ├── services/      règles de l'application
 ├── data/          accès à Supabase
+├── domain/        distance, coût global, score (calculs sans accès extérieur)
 ├── middlewares/   authentification, validation, erreurs
 ├── schemas/       contrôle des données reçues
-├── constants/     valeurs alignées sur la base
-├── config/        variables d'environnement
+├── constants/     lieux, régions et valeurs alignées sur la base
+├── config/        variables d'environnement, tarifs et réglages du score
 ├── app.js         assemblage (utilisé aussi par les tests)
 └── server.js      démarrage
 ```
@@ -46,5 +47,36 @@ Les requêtes à la base sont faites au nom de la personne connectée : les règ
 | GET | `/api/health` | État du serveur |
 | GET | `/api/profile` | Profil de la personne connectée |
 | PATCH | `/api/profile` | Modification d'une ou plusieurs préférences |
+| GET | `/api/places` | Régions de recherche et lieux de référence |
+| GET | `/api/listings` | Recherche d'annonces actives, avec score et coût global |
+| GET | `/api/listings/:id` | Fiche d'une annonce ; enregistre la consultation |
+
+### Paramètres de `/api/listings`
+| Paramètre | Valeurs |
+|---|---|
+| `region` | `Toute la Tunisie`, `Grand Tunis` ou un gouvernorat ; par défaut celle du profil |
+| `price_max`, `surface_min`, `distance_max_km` | nombres |
+| `bedrooms` | `1`, `2` ou `3` (3 et plus) |
+| `furnished` | `oui`, `non`, `peu_importe` |
+| `parking`, `near_transport`, `air_conditioning`, `heating`, `elevator`, `garden` | `true` ou `false` |
+| `sort` | `score` (défaut), `price`, `distance`, `total` |
+| `page`, `limit` | page 1, 20 résultats par défaut, 50 au plus |
+
+Seuls les paramètres fournis excluent des annonces. Sans lieu d'étude ou de travail dans le profil,
+le filtre de distance est ignoré et la réponse contient `"warnings": ["location_missing"]`.
+La recherche examine au plus 1000 annonces.
+
+## Calculs
+- **Score** (`src/domain/score.js`, réglages dans `src/config/scoring.js`) : moyenne pondérée par les poids du profil
+  de cinq critères sur 100. Un critère sans donnée est ignoré et listé dans `ignored`.
+  - Budget : 100 jusqu'au budget, puis baisse jusqu'à 0 à +50 %.
+  - Distance : de 100 (sur place) à 70 (distance maximale), puis 0 au double.
+  - Surface : 100 à partir du minimum, puis baisse jusqu'à 0 à la moitié.
+  - Équipements : part des souhaits satisfaits (équipements, ameublement, pièces).
+  - Prix : 100 jusqu'à l'estimation, 40 à +30 %, 0 à +50 %. C'est une aide à la décision.
+- **Coût global** (`src/domain/cost.js`, tarifs dans `src/config/costs.js`) : loyer + transport + charges.
+  Le transport est estimé selon la distance au lieu du profil ; sans distance, la valeur de l'annonce est utilisée.
+- **Distances** : à vol d'oiseau. Une annonce sans coordonnées prend celles de son quartier
+  (`src/constants/places.js`, positions approximatives).
 
 Les erreurs ont la forme `{ "error": { "code", "message", "details" } }`.
