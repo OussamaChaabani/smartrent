@@ -1,0 +1,54 @@
+.rent-chart {
+  --label-width: 108px;
+  --value-width: 52px;
+  --row-gap: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block-start: 6px;
+}
+.rent-chart__budget {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(
+    var(--label-width) + var(--row-gap) +
+    (100% - var(--label-width) - var(--value-width) - 2 * var(--row-gap)) * var(--budget-position)
+  );
+  border-inline-start: 2px dashed #b45309;
+}
+.rent-chart__row {
+  display: flex;
+  align-items: center;
+  gap: var(--row-gap);
+  font-size: 14px;
+}
+.rent-chart__label {
+  width: var(--label-width);
+}
+.rent-chart__track {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: #eef1f5;
+}
+.rent-chart__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 7px;
+  background: var(--color-primary);
+}
+.rent-chart__bar--over {
+  background: #b45309;
+}
+.rent-chart__value {
+  width: var(--value-width);
+  font-weight: 600;
+  text-align: end;
+}
+.rent-chart__legend {
+  color: var(--color-warning-text);
+  font-size: 13px;
+}

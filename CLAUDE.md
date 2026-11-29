@@ -44,7 +44,7 @@ smartrent-frontend/src/
 ├── lib/          supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
 │                 redirect.js (retour sûr après connexion) ; tests Vitest dans les fichiers *.test.js
 ├── styles/       tokens.css (variables), base.css (classes « ui- », propriétés CSS logiques)
-├── data/         listings.js (DONNÉES FICTIVES aux noms de colonnes de la base, lues par services/)
+├── data/         DONNÉES FICTIVES aux noms de colonnes de la base, lues par services/ uniquement
 ├── App.jsx       routes
 └── main.jsx
 ```

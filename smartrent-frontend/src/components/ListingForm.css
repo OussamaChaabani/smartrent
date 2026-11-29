@@ -1,0 +1,65 @@
+.listing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.listing-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.listing-form__row .ui-field {
+  flex: 1 1 200px;
+}
+.listing-form__row--compact .ui-field {
+  flex-basis: 140px;
+}
+.listing-form .listing-form__description {
+  min-height: 96px;
+  padding-block: var(--space-3);
+  resize: vertical;
+}
+.listing-form__photos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+.listing-form__suggestion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) 28px;
+  padding: 18px;
+  border: 1px solid #bfe3de;
+  border-radius: var(--radius-lg);
+  background: #f2faf8;
+}
+.listing-form__suggestion-label {
+  color: var(--color-primary-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+.listing-form__suggestion-value {
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 700;
+}
+.listing-form__suggestion p {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.listing-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}

@@ -1,9 +1,117 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Navbar from '../components/Navbar'
+import { CheckboxPills, RangeField, SelectOptions } from '../components/form'
+import PageLayout from '../components/PageLayout'
+import { AsyncContent } from '../components/states'
+import {
+  BUDGET_RANGE, DISTANCE_RANGE, EQUIPMENTS, FURNISHED_PREFERENCES, PREFERRED_ROOMS,
+  SCORE_WEIGHTS, SEARCH_REGIONS, USER_STATUSES,
+} from '../constants/options'
+import { useAsync } from '../hooks/useAsync'
+import { formatDistance, formatPrice } from '../lib/format'
+import { summarizeProfile } from '../lib/profile'
+import { getProfile } from '../services/profile'
 import './Profil.css'
 
-export default function Profil() {
+// Le formulaire n'est pas encore enregistré (phase 4)
+function ProfileForm({ initial }) {
+  const [profile, setProfile] = useState(initial)
+  const set = (column) => (value) => setProfile((current) => ({ ...current, [column]: value }))
+  const field = (column) => ({ value: profile[column], onChange: (e) => set(column)(e.target.value) })
+
   return (
-<div className="pg-profil" style={{ minHeight: "100%", background: "#F6F7F9", fontFamily: "Inter,system-ui,sans-serif", color: "#0F172A" }}><Navbar active="" /><main style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 32px 64px", boxSizing: "border-box" }}><h1 style={{ margin: "0 0 6px", fontFamily: "'Space Grotesk',Inter,sans-serif", fontSize: "36px", letterSpacing: "-0.02em" }}>Mon profil de recherche</h1><p style={{ margin: "0 0 28px", fontSize: "17px", color: "#475569" }}>Plus il est précis, plus vos recommandations sont pertinentes.</p><div style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "flex-start" }}><div style={{ flex: "2 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}><section className="card"><h2 style={{ margin: "0", fontSize: "20px" }}>Informations personnelles</h2><div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="n">Nom complet</label><input id="n" className="fld" type="text" defaultValue="Sarra Ben Ali" /></div><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="s">Statut</label><select id="s" className="fld"><option>Étudiant(e)</option><option>Travailleur / travailleuse</option><option>Particulier</option></select></div></div></section><section className="card"><h2 style={{ margin: "0", fontSize: "20px" }}>Budget et localisation</h2><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><div style={{ display: "flex", justifyContent: "space-between" }}><label className="lab" htmlFor="b">Budget mensuel maximum</label><strong>600 DT</strong></div><input id="b" type="range" min="200" max="1500" step="10" defaultValue="600" /></div><div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}><div style={{ flex: "2 1 280px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="l">Lieu d’étude ou de travail</label><input id="l" className="fld" type="text" defaultValue="Université de la Manouba, Manouba" /></div><div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="r">Région souhaitée</label><select id="r" className="fld"><option>Grand Tunis</option><option>Ariana</option><option>Manouba</option><option>Ben Arous</option></select></div></div><div style={{ display: "flex", flexDirection: "column", gap: "8px" }}><div style={{ display: "flex", justifyContent: "space-between" }}><label className="lab" htmlFor="d">Distance maximale acceptable</label><strong>5 km</strong></div><input id="d" type="range" min="1" max="30" step="1" defaultValue="5" /></div></section><section className="card"><h2 style={{ margin: "0", fontSize: "20px" }}>Le logement idéal</h2><div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}><div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="su">Superficie minimale (m²)</label><input id="su" className="fld" type="text" defaultValue="40" /></div><div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="p">Nombre de pièces</label><select id="p" className="fld"><option>S+1</option><option>S+2</option><option>S+3</option><option>Peu importe</option></select></div><div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="m">Ameublement</label><select id="m" className="fld"><option>Meublé</option><option>Non meublé</option><option>Peu importe</option></select></div></div><fieldset style={{ border: "0", margin: "0", padding: "0", display: "flex", flexDirection: "column", gap: "10px" }}><legend className="lab" style={{ padding: "0", marginBottom: "10px" }}>Équipements souhaités</legend><div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}><label className="pill"><input type="checkbox" defaultChecked />{" Parking"}</label><label className="pill"><input type="checkbox" defaultChecked />{" Transport à proximité"}</label><label className="pill"><input type="checkbox" />{" Climatisation"}</label><label className="pill"><input type="checkbox" />{" Chauffage"}</label><label className="pill"><input type="checkbox" />{" Ascenseur"}</label><label className="pill"><input type="checkbox" />{" Jardin / terrasse"}</label></div></fieldset></section><section className="card"><div><h2 style={{ margin: "0 0 4px", fontSize: "20px" }}>Ce qui compte le plus pour vous</h2><p style={{ margin: "0", fontSize: "15px", color: "#475569" }}>Ces priorités ajustent le poids de chaque critère dans le score de compatibilité.</p></div><div style={{ display: "flex", flexWrap: "wrap", gap: "20px 32px" }}><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="w1">Budget</label><input id="w1" type="range" min="0" max="10" defaultValue="9" /></div><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="w2">Distance</label><input id="w2" type="range" min="0" max="10" defaultValue="8" /></div><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="w3">Superficie</label><input id="w3" type="range" min="0" max="10" defaultValue="5" /></div><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="w4">Équipements</label><input id="w4" type="range" min="0" max="10" defaultValue="4" /></div><div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "6px" }}><label className="lab" htmlFor="w5">Prix cohérent avec l’estimation</label><input id="w5" type="range" min="0" max="10" defaultValue="6" /></div></div></section></div><aside style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}><div className="card" style={{ gap: "14px" }}><h2 style={{ margin: "0", fontSize: "18px" }}>Résumé</h2><div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px", color: "#334155" }}><span>{"Budget : "}<strong>600 DT max</strong></span><span>{"Lieu : "}<strong>Université de la Manouba</strong></span><span>{"Distance : "}<strong>5 km max</strong></span><span>{"Logement : "}<strong>S+1, meublé, 40 m² min</strong></span><span>{"Équipements : "}<strong>Parking, transport</strong></span></div><Link to="/recherche" className="cta">Enregistrer et voir mes logements</Link><span style={{ fontSize: "13px", color: "#475569", textAlign: "center" }}>Vous pourrez modifier ce profil à tout moment.</span></div></aside></div></main></div>
+    <div className="profile__columns">
+      <div className="profile__sections">
+        <section className="ui-card">
+          <h2 className="ui-card__title">Informations personnelles</h2>
+          <div className="profile__fields">
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="p-nom">Nom complet</label>
+              <input id="p-nom" className="ui-input" type="text" autoComplete="name" {...field('full_name')} />
+            </div>
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="p-statut">Statut</label>
+              <select id="p-statut" className="ui-input" {...field('status')}><SelectOptions options={USER_STATUSES} /></select>
+            </div>
+          </div>
+        </section>
+
+        <section className="ui-card">
+          <h2 className="ui-card__title">Budget et localisation</h2>
+          <RangeField id="p-budget" label="Budget mensuel maximum" {...BUDGET_RANGE} value={profile.budget_max} onChange={set('budget_max')} display={formatPrice(profile.budget_max)} />
+          <div className="profile__fields">
+            <div className="ui-field profile__field--wide">
+              <label className="ui-label" htmlFor="p-lieu">Lieu d’étude ou de travail</label>
+              <input id="p-lieu" className="ui-input" type="text" {...field('workplace_name')} />
+            </div>
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="p-region">Région souhaitée</label>
+              <select id="p-region" className="ui-input" {...field('region')}><SelectOptions options={SEARCH_REGIONS} /></select>
+            </div>
+          </div>
+          <RangeField id="p-distance" label="Distance maximale acceptable" {...DISTANCE_RANGE} value={profile.distance_max_km} onChange={set('distance_max_km')} display={formatDistance(profile.distance_max_km)} />
+        </section>
+
+        <section className="ui-card">
+          <h2 className="ui-card__title">Le logement idéal</h2>
+          <div className="profile__fields">
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="p-surface">Superficie minimale (m²)</label>
+              <input id="p-surface" className="ui-input" type="number" min="0" {...field('surface_min')} />
+            </div>
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="p-pieces">Nombre de pièces</label>
+              <select id="p-pieces" className="ui-input" {...field('rooms')}><SelectOptions options={PREFERRED_ROOMS} /></select>
+            </div>
+            <div className="ui-field">
+              <label className="ui-label" htmlFor="p-meuble">Ameublement</label>
+              <select id="p-meuble" className="ui-input" {...field('furnished')}><SelectOptions options={FURNISHED_PREFERENCES} /></select>
+            </div>
+          </div>
+          <CheckboxPills
+            legend="Équipements souhaités"
+            items={EQUIPMENTS.map((e) => ({ key: e.preference, label: e.label, checked: profile[e.preference] }))}
+            onToggle={(column) => set(column)(!profile[column])}
+          />
+        </section>
+
+        <section className="ui-card">
+          <div>
+            <h2 className="ui-card__title">Ce qui compte le plus pour vous</h2>
+            <p className="profile__hint">Ces priorités ajustent le poids de chaque critère dans le score de compatibilité.</p>
+          </div>
+          <div className="profile__weights">
+            {SCORE_WEIGHTS.map(({ column, label }) => (
+              <RangeField key={column} id={`p-${column}`} label={label} min={0} max={10} value={profile[column]} onChange={set(column)} display={`${profile[column]} / 10`} />
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <aside className="profile__aside">
+        <div className="ui-card profile__summary">
+          <h2>Résumé</h2>
+          <div className="profile__summary-lines">
+            {summarizeProfile(profile).map(({ label, value }) => <span key={label}>{label} : <strong>{value}</strong></span>)}
+          </div>
+          <Link to="/recherche" className="ui-btn ui-btn--primary">Enregistrer et voir mes logements</Link>
+          <span className="ui-note">Vous pourrez modifier ce profil à tout moment.</span>
+        </div>
+      </aside>
+    </div>
+  )
+}
+
+export default function Profil() {
+  const state = useAsync(getProfile)
+
+  return (
+    <PageLayout className="pg-profil" mainClassName="profile">
+      <h1 className="ui-title profile__title">Mon profil de recherche</h1>
+      <p className="ui-text profile__subtitle">Plus il est précis, plus vos recommandations sont pertinentes.</p>
+      <AsyncContent state={state}>
+        {(profile) => <ProfileForm initial={profile} />}
+      </AsyncContent>
+    </PageLayout>
   )
 }

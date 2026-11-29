@@ -33,14 +33,14 @@ src/
 ├── lib/          supabase.js, authErrors.js, format.js, listing.js, validation.js, redirect.js
 ├── services/     accès aux données (fictives pour l'instant, API Express en phase 4)
 ├── styles/       tokens.css (variables), base.css (classes communes « ui- »)
-├── data/         listings.js (données fictives, lues par services/ uniquement)
+├── data/         données fictives, lues par services/ uniquement
 ├── App.jsx       routes
 └── main.jsx
 ```
 
 ## Tester les états d'affichage (développement seulement)
-Ajouter `?etat=chargement`, `?etat=erreur` ou `?etat=vide` à l'adresse de la recherche, d'une fiche
-logement, des favoris ou de la comparaison. Ce paramètre n'existe pas dans la version de production.
+Ajouter `?etat=chargement`, `?etat=erreur` ou `?etat=vide` à l'adresse d'une page qui affiche des
+données (toutes sauf l'accueil et la connexion). Ce paramètre n'existe pas dans la version de production.
 
 ## Routes
 | Route | Accès |

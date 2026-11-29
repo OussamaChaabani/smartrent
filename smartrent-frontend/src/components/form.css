@@ -1,0 +1,33 @@
+.range-field input[type='range'] {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+.checkbox-pills {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.checkbox-pills legend {
+  margin-block-end: 10px;
+  padding: 0;
+}
+.checkbox-pills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.checkbox-pills__list--stacked {
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.checkbox-pills__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding-inline: 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: 15px;
+}

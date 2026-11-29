@@ -1,7 +1,81 @@
-:where(.pg-profil) .fld{min-height:48px;padding:0 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;box-sizing:border-box;width:100%;background:#fff}
-:where(.pg-profil) .lab{font-size:14px;font-weight:600;color:#334155}
-:where(.pg-profil) .card{background:#fff;border:1px solid #E3E7EC;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px}
-:where(.pg-profil) .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #CBD5E1;border-radius:999px;font-size:15px;background:#fff}
-:where(.pg-profil) .cta{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#0F766E;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
-:where(.pg-profil) .cta:hover{background:#115E59}
-:where(.pg-profil) input[type=range]{width:100%;accent-color:#0F766E}
+:where(.pg-profil) a {
+  color: var(--color-primary);
+}
+.pg-profil .profile {
+  max-width: 1200px;
+  padding-block: 40px var(--space-8);
+}
+.pg-profil .profile__title {
+  margin-block-end: 6px;
+  font-size: 36px;
+}
+.pg-profil .profile__subtitle {
+  margin-block-end: 28px;
+  font-size: 17px;
+}
+.pg-profil .profile__columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+.pg-profil .profile__sections {
+  display: flex;
+  flex: 2 1 560px;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.pg-profil .ui-card {
+  gap: 20px;
+  padding: 28px;
+}
+.pg-profil .profile__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.pg-profil .profile__fields .ui-field {
+  flex: 1 1 200px;
+}
+.pg-profil .profile__fields .profile__field--wide {
+  flex: 2 1 280px;
+}
+.pg-profil .profile__hint {
+  margin-block: var(--space-1) 0;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+.pg-profil .profile__weights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+.pg-profil .profile__weights .range-field {
+  flex: 1 1 240px;
+}
+.pg-profil .profile__aside {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.pg-profil .profile__summary {
+  gap: 14px;
+}
+.pg-profil .profile__summary h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.pg-profil .profile__summary-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+.pg-profil .profile__summary .ui-btn {
+  color: #fff;
+  text-align: center;
+}
+.pg-profil .profile__summary .ui-note {
+  text-align: center;
+}
