@@ -73,7 +73,7 @@ La recherche examine au plus 1000 annonces.
   - Distance : de 100 (sur place) à 70 (distance maximale), puis 0 au double.
   - Surface : 100 à partir du minimum, puis baisse jusqu'à 0 à la moitié.
   - Équipements : part des souhaits satisfaits (équipements, ameublement, pièces).
-  - Prix : 100 jusqu'à l'estimation, 40 à +30 %, 0 à +50 %. C'est une aide à la décision.
+  - Prix : 100 jusqu'à l'estimation, 70 en dessous de −30 % (à vérifier), 40 à +30 %, 0 à +50 %. C'est une aide à la décision.
 - **Coût global** (`src/domain/cost.js`, tarifs dans `src/config/costs.js`) : loyer + transport + charges.
   Le transport est estimé selon la distance au lieu du profil ; sans distance, la valeur de l'annonce est utilisée.
 - **Distances** : à vol d'oiseau. Une annonce sans coordonnées prend celles de son quartier

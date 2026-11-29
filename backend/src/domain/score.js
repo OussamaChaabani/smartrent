@@ -71,11 +71,12 @@ function equipment(listing, profile) {
 function price({ price: rent, estimated_price: estimate }) {
   if (!estimate) return ignore('price', 'estimate_missing')
   const gap = (rent - estimate) / estimate
-  const score = 100 - Math.max(0, gap) * SCORING.pricePenalty
+  const farBelow = gap < -SCORING.atypicalGap
+  const score = farBelow ? SCORING.farBelowScore : 100 - Math.max(0, gap) * SCORING.pricePenalty
   let code = 'price_consistent'
   let label = 'Prix cohérent avec l’estimation'
   if (gap > SCORING.priceTolerance) [code, label] = ['price_above', 'Prix au-dessus de l’estimation']
-  else if (gap < -SCORING.atypicalGap) [code, label] = ['price_far_below', 'Prix très inférieur à l’estimation, à vérifier']
+  else if (farBelow) [code, label] = ['price_far_below', 'Prix très inférieur à l’estimation, à vérifier']
   else if (gap <= -SCORING.priceTolerance) [code, label] = ['price_below', 'Prix inférieur à l’estimation']
   return criterion('price', score, code, label, { price: rent, estimate })
 }

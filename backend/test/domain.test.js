@@ -94,7 +94,7 @@ describe('score de compatibilité', () => {
     expect(detail(score({ surface }), 'surface').score).toBe(expected)
   })
 
-  it.each([[400, 100], [500, 100], [650, 40], [750, 0]])('prix %s DT pour 500 estimés → %s', (price, expected) => {
+  it.each([[200, 70], [349, 70], [350, 100], [400, 100], [500, 100], [650, 40], [750, 0]])('prix %s DT pour 500 estimés → %s', (price, expected) => {
     expect(detail(score({ price, estimated_price: 500 }), 'price').score).toBe(expected)
   })
 
