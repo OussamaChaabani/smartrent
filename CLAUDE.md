@@ -5,9 +5,9 @@ SmartRent est une plateforme web (projet académique, Tunisie, 2026) d'aide à l
 Elle recommande des logements selon le profil de l'utilisateur, estime le prix d'un logement par IA,
 détecte les prix atypiques et calcule le coût mensuel global (loyer + transport + charges).
 Utilisateurs cibles : étudiants, jeunes travailleurs, particuliers. Zone pilote : Grand Tunis.
-Langues de l'interface : français (par défaut), arabe et anglais (à partir de la phase 3).
+Langues de l'interface : français (par défaut), arabe et anglais (à partir de la phase 7).
 Périmètre : application web uniquement (pas d'application mobile), avec un affichage adapté au mobile.
-Date de rendu : indiquée « 2026/11/31 », date inexistante, à confirmer.
+Date de rendu : 31 décembre 2026.
 
 Le cahier des charges complet est dans `SmartRent_Cahier_des_Charges.pdf` (s'il est présent à la racine).
 
@@ -33,19 +33,20 @@ Racine Git : `smartrent/` (branche `main`). Le frontend est dans `smartrent-fron
 ## Frontend : état actuel
 ```
 smartrent-frontend/src/
-├── pages/        Home, Login, Profil, Recherche, Detail, Comparer, Favoris, Dashboard, MesAnnonces
-│                 (un fichier .css par page, styles scopés par une classe .pg-<page>)
-├── components/   Navbar, ListingCard, ProtectedRoute
-├── context/      AuthContext.jsx (session Supabase, profil, signIn, signUp, signOut, resetPassword)
-├── lib/          supabase.js (client Supabase)
+├── pages/        Home, Login, NouveauMotDePasse, Profil, Recherche, Detail, Comparer, Favoris,
+│                 Dashboard, MesAnnonces, NotFound (un fichier .css par page, scopé par .pg-<page>)
+├── components/   Navbar, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
+├── lib/          supabase.js (client Supabase), authErrors.js (messages d'erreur en français)
 ├── data/         listings.js (DONNÉES FICTIVES, à remplacer par l'API)
 ├── App.jsx       routes
 └── main.jsx
 ```
-Routes : `/`, `/login`, `/profil`, `/recherche`, `/logement/:id`, `/comparer`, `/favoris`, `/dashboard`, `/mes-annonces`.
+Routes publiques : `/login`, `/nouveau-mot-de-passe`. Toutes les autres exigent une connexion :
+`/`, `/profil`, `/recherche`, `/logement/:id`, `/comparer`, `/favoris`, `/dashboard`, `/mes-annonces`, et la page 404.
 
-Ce qui fonctionne : navigation, design des 9 écrans, inscription / connexion / déconnexion Supabase,
-routes protégées (profil, favoris, dashboard, mes-annonces), tri et favoris locaux dans Recherche.
+Ce qui fonctionne : navigation, design des écrans, inscription / connexion / déconnexion / mot de passe oublié
+(Supabase), tri et favoris locaux dans Recherche.
 
 Les pages ont été générées depuis une maquette : beaucoup de styles inline et de contenu statique.
 Les données affichées (annonces, scores, prix, stats du dashboard, comparaison, favoris) sont fictives.
@@ -70,7 +71,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 - Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
 - Ne pas lancer `npm audit fix --force` (casse les versions de Vite/esbuild).
 - Garder le design actuel (couleur principale #0F766E, polices Space Grotesk pour les titres et Inter pour le texte).
-- Textes de l'interface en français jusqu'à la phase 3. À partir de la phase 3, tout nouveau texte passe par les fichiers de traduction (fr, ar, en).
+- Textes de l'interface en français jusqu'à la phase 7. À partir de la phase 7, tout nouveau texte passe par les fichiers de traduction (fr, ar, en).
 - Le score de compatibilité et le coût global sont calculés côté backend, pas dans React.
 - Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
 - La détection de prix atypique est présentée comme une aide à la décision, jamais comme une accusation de fraude.
@@ -83,6 +84,22 @@ plan → validation de l'utilisateur → code → `npm run build` → test dans 
 Ne jamais commencer une phase sans l'accord de l'utilisateur.
 
 ## Feuille de route
+| Phase | Contenu | Période visée |
+|---|---|---|
+| 0 | Organisation | fait (29 nov.) |
+| 1 | Authentification obligatoire | fait (29 nov.) |
+| 2 | Nettoyage du frontend | 2 – 5 déc. |
+| 3 | Backend Express | 6 – 12 déc. |
+| 4 | Raccordement à l'API | 13 – 15 déc. |
+| 5 | IA | 16 – 20 déc. |
+| 6 | V2 (carte, photos, dashboard) | 21 – 23 déc. |
+| 7 | Multilingue | 24 – 25 déc. |
+| 8 | Finalisation | 26 – 30 déc. (31 : rendu) |
+
+En cas de retard, reporter dans cet ordre : multilingue (absent du cahier des charges), photos, puis le reste de la V2.
+La carte interactive et le dashboard sont des livrables du cahier des charges.
+Les tests de chaque partie sont écrits avec elle ; le rapport et la documentation avancent au fil des phases.
+
 0. Organisation : `git init` et commit de l'état initial, correction du dossier en double, suppression des `package.json` / `node_modules` inutiles à la racine, vérification que `.env` n'est pas versionné, README à jour.
 1. Authentification obligatoire :
    - seuls `/login` et `/nouveau-mot-de-passe` sont publics (l'accueil est réservé aux personnes connectées) ;
@@ -92,11 +109,12 @@ Ne jamais commencer une phase sans l'accord de l'utilisateur.
    - page de nouveau mot de passe, page 404 pour les adresses inconnues ;
    - onglet de `/login` lu depuis l'URL, barre de navigation réduite pour les visiteurs, appel à l'action de l'accueil adapté aux personnes connectées.
 2. Nettoyage du frontend : composants réutilisables, CSS organisé, responsive mobile, états de chargement et d'erreur, listes (régions, etc.) centralisées.
-3. Multilingue : français (par défaut), arabe, anglais ; sélecteur de langue dans la barre de navigation ; langue mémorisée ; mise en page de droite à gauche (RTL) pour l'arabe ; bibliothèque recommandée : react-i18next.
-4. Backend Express : routes, vérification du JWT Supabase, annonces et filtres, score de compatibilité avec explication, coût global, favoris, profil, CRUD annonces, dashboard.
-5. Raccordement du frontend à l'API (fin des données fictives).
-6. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.
-7. V2 : carte Leaflet + OpenStreetMap, photos, comparaison réelle, dashboard réel.
+3. Backend Express : routes, vérification du JWT Supabase, annonces et filtres, score de compatibilité avec explication, coût global, favoris, profil, CRUD annonces, dashboard.
+4. Raccordement du frontend à l'API (fin des données fictives).
+   - La page Profil affiche encore « Sarra Ben Ali » et des valeurs fictives : elle doit lire et enregistrer le vrai profil Supabase (préférences et poids du score), via l'API.
+5. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.
+6. V2 : carte Leaflet + OpenStreetMap, photos, comparaison réelle, dashboard réel.
+7. Multilingue : français (par défaut), arabe, anglais ; sélecteur de langue dans la barre de navigation ; langue mémorisée ; mise en page de droite à gauche (RTL) pour l'arabe ; bibliothèque recommandée : react-i18next. En phase 2, préférer les propriétés CSS logiques (`margin-inline-start`, etc.) pour faciliter le RTL.
 8. Finalisation : tests (fonctionnels, API, frontend, modèle IA), déploiement, documentation technique, rapport, présentation et démonstration.
 
 La collecte de données pour l'IA commence dès maintenant, en parallèle, à partir de sources dont les conditions d'utilisation l'autorisent.
