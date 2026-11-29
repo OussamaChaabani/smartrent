@@ -1,46 +1,42 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { useAuth } from '../context/AuthContext'
+import { translateAuthError } from '../lib/authErrors'
 import './Login.css'
 
 const label = { fontSize: 14, fontWeight: 600, color: '#334155' }
 const field = { display: 'flex', flexDirection: 'column', gap: 6 }
 
-// Messages d'erreur Supabase traduits pour l'utilisateur
-function translate(msg = '') {
-  if (/invalid login credentials/i.test(msg)) return 'E-mail ou mot de passe incorrect.'
-  if (/already registered|already exists/i.test(msg)) return 'Un compte existe déjà avec cet e-mail.'
-  if (/password should be at least/i.test(msg)) return 'Le mot de passe doit contenir au moins 6 caractères.'
-  if (/email not confirmed/i.test(msg)) return 'Confirmez votre e-mail avant de vous connecter.'
-  if (/invalid.*email|unable to validate email/i.test(msg)) return 'Adresse e-mail invalide.'
-  if (/failed to fetch|network/i.test(msg)) return 'Impossible de joindre le serveur. Vérifiez votre connexion et le fichier .env.'
-  return msg || 'Une erreur est survenue.'
-}
-
 export default function Login() {
-  const { user, signIn, signUp, resetPassword } = useAuth()
+  const { user, sessionError, signIn, signUp, resetPassword } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  const [params] = useSearchParams()
-  const [mode, setMode] = useState(params.get('mode') === 'signup' ? 'signup' : 'login')
+  const [params, setParams] = useSearchParams()
   const [form, setForm] = useState({ fullName: '', status: 'etudiant', email: '', password: '' })
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
   const [busy, setBusy] = useState(false)
 
+  // L'onglet actif vient de l'URL (?mode=signup)
+  const mode = params.get('mode') === 'signup' ? 'signup' : 'login'
   const isLogin = mode === 'login'
   const isSignup = mode === 'signup'
-  const redirectTo = location.state?.from || '/recherche'
+
+  // Page demandée avant la connexion ; « / » n'en est pas une
+  const from = location.state?.from
+  const redirectTo = from && from !== '/' ? from : isSignup ? '/profil' : '/recherche'
+
+  useEffect(() => {
+    setError('')
+    setInfo('')
+  }, [mode])
 
   if (user && !busy) return <Navigate to={redirectTo} replace />
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
-  const switchMode = (m) => {
-    setMode(m)
-    setError('')
-    setInfo('')
-  }
+  const switchMode = (m) =>
+    setParams(m === 'signup' ? { mode: 'signup' } : {}, { replace: true, state: location.state })
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -51,7 +47,7 @@ export default function Login() {
     try {
       if (isLogin) {
         const { error } = await signIn(form.email.trim(), form.password)
-        if (error) return setError(translate(error.message))
+        if (error) return setError(translateAuthError(error.message))
         navigate(redirectTo, { replace: true })
       } else {
         const { data, error } = await signUp({
@@ -60,8 +56,8 @@ export default function Login() {
           fullName: form.fullName.trim(),
           status: form.status,
         })
-        if (error) return setError(translate(error.message))
-        if (data.session) navigate('/profil', { replace: true })
+        if (error) return setError(translateAuthError(error.message))
+        if (data.session) navigate(redirectTo, { replace: true })
         else setInfo('Compte créé. Vérifiez votre boîte mail pour confirmer votre adresse, puis connectez-vous.')
       }
     } finally {
@@ -74,7 +70,7 @@ export default function Login() {
     setInfo('')
     if (!form.email.trim()) return setError('Saisissez votre e-mail, puis cliquez sur « Réinitialiser ».')
     const { error } = await resetPassword(form.email.trim())
-    if (error) setError(translate(error.message))
+    if (error) setError(translateAuthError(error.message))
     else setInfo('Un e-mail de réinitialisation vous a été envoyé.')
   }
 
@@ -121,7 +117,7 @@ export default function Login() {
                 {isSignup && <span style={{ fontSize: 13, color: '#475569' }}>6 caractères minimum.</span>}
               </div>
 
-              {error && <p role="alert" style={{ margin: 0, padding: '10px 14px', borderRadius: 10, background: '#FEE2E2', color: '#991B1B', fontSize: 14 }}>{error}</p>}
+              {(error || sessionError) && <p role="alert" style={{ margin: 0, padding: '10px 14px', borderRadius: 10, background: '#FEE2E2', color: '#991B1B', fontSize: 14 }}>{error || sessionError}</p>}
               {info && <p role="status" style={{ margin: 0, padding: '10px 14px', borderRadius: 10, background: '#E8F5EC', color: '#166534', fontSize: 14 }}>{info}</p>}
 
               <button type="submit" className="cta" disabled={busy} style={{ border: 0, cursor: busy ? 'wait' : 'pointer', font: 'inherit', fontWeight: 600, fontSize: 16, opacity: busy ? 0.7 : 1 }}>

@@ -23,22 +23,29 @@ Redémarrer `npm run dev` après toute modification de `.env`.
 ## Structure
 ```
 src/
-├── pages/        Home, Login, Profil, Recherche, Detail, Comparer,
-│                 Favoris, Dashboard, MesAnnonces  (+ un .css par page)
-├── components/   Navbar, ListingCard, ProtectedRoute
-├── context/      AuthContext (session, profil, connexion, déconnexion)
-├── lib/          supabase.js (client Supabase)
+├── pages/        Home, Login, NouveauMotDePasse, Profil, Recherche, Detail,
+│                 Comparer, Favoris, Dashboard, MesAnnonces, NotFound  (+ un .css par page)
+├── components/   Navbar, ListingCard, ProtectedRoute, SplashScreen, Logo
+├── context/      AuthContext (session, profil, connexion, mot de passe)
+├── lib/          supabase.js (client Supabase), authErrors.js (messages d'erreur)
 ├── data/         listings.js (données fictives)
 ├── App.jsx       routes
 └── main.jsx
 ```
 
 ## Routes
-| Route | Accès actuel |
+| Route | Accès |
 |---|---|
-| `/`, `/login`, `/recherche`, `/logement/:id`, `/comparer` | Public |
-| `/profil`, `/favoris`, `/dashboard`, `/mes-annonces` | Connexion requise |
+| `/login`, `/nouveau-mot-de-passe` | Public |
+| `/`, `/recherche`, `/logement/:id`, `/comparer`, `/profil`, `/favoris`, `/dashboard`, `/mes-annonces` | Connexion requise |
+
+Toute autre adresse affiche la page 404 (après connexion).
+La protection côté React ne concerne que la navigation : les données sont protégées par les règles RLS de Supabase.
+
+## Réglage Supabase
+Dans *Authentication → URL Configuration → Redirect URLs*, ajouter
+`http://localhost:5173/nouveau-mot-de-passe` (et l'adresse équivalente en production).
 
 ## État actuel
-- Fonctionnel : navigation, inscription, connexion, déconnexion, tri dans la recherche.
+- Fonctionnel : navigation, inscription, connexion, déconnexion, mot de passe oublié, tri dans la recherche.
 - Fictif : annonces, scores, prix, favoris, comparaison, dashboard. Le profil n'est pas encore enregistré.

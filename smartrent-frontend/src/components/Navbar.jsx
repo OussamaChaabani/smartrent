@@ -1,5 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, initialsOf } from '../context/AuthContext'
+import Logo from './Logo'
 import './Navbar.css'
 
 const LINKS = [
@@ -13,11 +14,12 @@ const LINKS = [
 export default function Navbar({ active = '' }) {
   const { user, displayName, signOut } = useAuth()
   const navigate = useNavigate()
+  // Transmis aux liens visiteurs pour ne pas perdre la page demandée
+  const { state } = useLocation()
   const guest = !user
-  const links = guest ? LINKS.slice(0, 1) : LINKS
   const logout = async () => {
     await signOut()
-    navigate('/')
+    navigate('/login', { replace: true })
   }
   return (
     <header
@@ -28,24 +30,22 @@ export default function Navbar({ active = '' }) {
       }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 28px' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#0F172A', minHeight: 44 }}>
-          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-            <rect width="30" height="30" rx="8" fill="#0F766E" />
-            <path d="M8 14.5 15 8l7 6.5V22a1 1 0 0 1-1 1h-4v-5h-4v5H9a1 1 0 0 1-1-1v-7.5Z" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" />
-          </svg>
-          <span style={{ fontFamily: "'Space Grotesk', Inter, sans-serif", fontWeight: 700, fontSize: 21, letterSpacing: '-0.01em' }}>SmartRent</span>
+        <Link to="/" state={state} style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: '#0F172A', minHeight: 44 }}>
+          <Logo />
         </Link>
-        <nav style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }} aria-label="Navigation principale">
-          {links.map((l) => (
-            <Link key={l.key} to={l.to} className={l.key === active ? 'nl on' : 'nl'}>{l.label}</Link>
-          ))}
-        </nav>
+        {!guest && (
+          <nav style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }} aria-label="Navigation principale">
+            {LINKS.map((l) => (
+              <Link key={l.key} to={l.to} className={l.key === active ? 'nl on' : 'nl'}>{l.label}</Link>
+            ))}
+          </nav>
+        )}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
         {guest ? (
           <>
-            <Link to="/login" className="btn2">Se connecter</Link>
-            <Link to="/login?mode=signup" className="btn1">Créer un compte</Link>
+            <Link to="/login" state={state} className="btn2">Se connecter</Link>
+            <Link to="/login?mode=signup" state={state} className="btn1">Créer un compte</Link>
           </>
         ) : (
           <>
