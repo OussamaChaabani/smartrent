@@ -1,0 +1,22 @@
+# SmartRent
+
+Plateforme web de recommandation et d'aide à la décision pour la location immobilière.
+Projet académique, Tunisie, 2026. Zone pilote : Grand Tunis.
+
+## Fonctionnalités visées
+- Recommandation de logements selon le profil, avec explication du score
+- Estimation du prix par IA et signalement des prix atypiques (aide à la décision)
+- Coût mensuel global : loyer, transport et charges
+- Interface en français, arabe et anglais
+
+## Organisation du dépôt
+| Dossier | Contenu | État |
+|---|---|---|
+| `smartrent-frontend/` | Application React + Vite | En cours (données fictives) |
+| `backend/` | API Express | À créer |
+| Service IA | Python + FastAPI | À créer |
+
+La base de données, l'authentification et le stockage sont assurés par Supabase.
+
+## Démarrage
+Voir [smartrent-frontend/README.md](smartrent-frontend/README.md).
