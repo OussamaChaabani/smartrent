@@ -1,0 +1,7 @@
+.nl{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:#334155;text-decoration:none;font-size:15px}
+.nl:hover{background:#F1F5F9}
+.nl.on{background:#E6F4F1;color:#0B5F58;font-weight:600}
+.btn2{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #CBD5E1;color:#0F172A;text-decoration:none;font-size:15px;font-weight:500;background:#fff}
+.btn2:hover{background:#F1F5F9}
+.btn1{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#0F766E;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+.btn1:hover{background:#115E59}

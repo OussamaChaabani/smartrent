@@ -1,0 +1,6 @@
+:where(.pg-login) a{color:#0F766E}
+:where(.pg-login) .tab{flex:1;min-height:44px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:15px;color:#475569;cursor:pointer}
+:where(.pg-login) .tab.on{background:#fff;color:#0F172A;font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,0.12)}
+:where(.pg-login) .fld{min-height:48px;padding:0 14px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:16px;box-sizing:border-box;width:100%;background:#fff}
+:where(.pg-login) .cta{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#0F766E;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+:where(.pg-login) .cta:hover{background:#115E59}

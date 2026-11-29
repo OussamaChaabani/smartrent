@@ -1,0 +1,9 @@
+:where(.pg-dashboard) a{color:#0F766E}
+:where(.pg-dashboard) .card{background:#fff;border:1px solid #E3E7EC;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+:where(.pg-dashboard) .kpi{flex:1 1 200px;background:#fff;border:1px solid #E3E7EC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#0F172A}
+:where(.pg-dashboard) .kpi:hover{border-color:#94A3B8}
+:where(.pg-dashboard) .kv{font-family:'Space Grotesk',Inter,sans-serif;font-size:36px;font-weight:700;letter-spacing:-0.02em}
+:where(.pg-dashboard) .kl{font-size:14px;color:#475569}
+:where(.pg-dashboard) .track{position:relative;height:14px;border-radius:7px;background:#EEF1F5}
+:where(.pg-dashboard) .track>span{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#0F766E}
+:where(.pg-dashboard) .row{display:flex;justify-content:space-between;gap:12px;font-size:15px}

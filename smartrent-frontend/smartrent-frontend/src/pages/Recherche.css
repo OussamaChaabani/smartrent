@@ -1,0 +1,12 @@
+:where(.pg-recherche) a{color:#0F766E}
+:where(.pg-recherche) .fld{min-height:44px;padding:0 12px;border:1px solid #CBD5E1;border-radius:10px;font:inherit;font-size:15px;box-sizing:border-box;width:100%;background:#fff}
+:where(.pg-recherche) .lab{font-size:14px;font-weight:600;color:#334155}
+:where(.pg-recherche) .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #CBD5E1;border-radius:999px;font-size:15px;background:#fff}
+:where(.pg-recherche) .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;font:inherit;font-size:15px;color:#334155;cursor:pointer}
+:where(.pg-recherche) .chip.on{background:#0F766E;border-color:#0F766E;color:#fff;font-weight:600}
+:where(.pg-recherche) .ad{display:flex;flex-wrap:wrap;background:#fff;border:1px solid #E3E7EC;border-radius:16px;overflow:hidden}
+:where(.pg-recherche) .ad:hover{border-color:#94A3B8}
+:where(.pg-recherche) .ttl{color:#0F172A;text-decoration:none}
+:where(.pg-recherche) .ttl:hover{text-decoration:underline}
+:where(.pg-recherche) .heart{width:44px;height:44px;border-radius:22px;border:1px solid #CBD5E1;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#B91C1C;padding:0}
+:where(.pg-recherche) input[type=range]{width:100%;accent-color:#0F766E}
