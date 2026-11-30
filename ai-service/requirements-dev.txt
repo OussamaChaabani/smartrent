@@ -1,0 +1,2 @@
+# La collecte n'utilise que la bibliothèque standard de Python 3.12
+pytest==9.2.0

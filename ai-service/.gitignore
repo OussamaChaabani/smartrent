@@ -1,0 +1,3 @@
+# Données collectées : jamais versionnées
+data/raw/
+.pytest_cache/

@@ -1,0 +1,124 @@
+"""Client HTTP poli : robots.txt respecté, requêtes espacées, arrêt au premier refus."""
+
+import http.client
+import random
+import re
+import time
+import urllib.error
+import urllib.request
+from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
+
+# Honnête et sans contact personnel
+USER_AGENT = "SmartRentBot/1.0 (projet academique; collecte limitee)"
+HOSTS = {"www.tayara.tn", "tayara.tn"}
+ROBOTS_URL = "https://www.tayara.tn/robots.txt"
+MIN_DELAY = 4.0
+RETRY_WAITS = (30, 90)
+TIMEOUT = 30
+
+NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.DOTALL)
+CHALLENGE = re.compile(r"g-recaptcha|h-captcha|hcaptcha|cf-challenge|challenge-platform|just a moment\.\.\.", re.IGNORECASE)
+
+
+class Stop(Exception):
+    """La collecte doit s'arrêter."""
+
+
+class Blocked(Stop):
+    """Refus du site : il ne faut pas insister."""
+
+
+class Unavailable(Stop):
+    """Site ou réseau indisponible malgré les nouveaux essais."""
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    # Les redirections sont suivies à la main, après contrôle et avec le délai habituel
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def _default_open(request):
+    return urllib.request.build_opener(_NoRedirect).open(request, timeout=TIMEOUT)
+
+
+class PoliteClient:
+    def __init__(self, open_url=_default_open, sleep=time.sleep, clock=time.monotonic, log=print):
+        self._open = open_url
+        self._sleep = sleep
+        self._clock = clock
+        self._log = log
+        self._last = None
+        self._robots = None
+
+    def load_robots(self):
+        status, text, _ = self._follow(ROBOTS_URL, check_robots=False)
+        if status != 200:
+            raise Blocked(f"robots.txt illisible (code {status}) : aucune page n'est demandée.")
+        parser = RobotFileParser()
+        parser.parse(text.splitlines())
+        self._robots = parser
+
+    def get_page(self, url):
+        """Page HTML contenant les données attendues, ou None si elle n'existe plus."""
+        if self._robots is None:
+            self.load_robots()
+        status, text, final_url = self._follow(url, check_robots=True)
+        if status in (404, 410):
+            return None
+        if status != 200:
+            raise Blocked(f"Réponse inattendue (code {status}) pour {final_url}")
+        # Le contenu des annonces est écarté avant de chercher un contrôle anti-robot
+        if CHALLENGE.search(NEXT_DATA.sub("", text)):
+            raise Blocked("CAPTCHA ou contrôle anti-robot détecté.")
+        if not NEXT_DATA.search(text):
+            raise Blocked("Page sans les données attendues (blocage possible, ou site modifié).")
+        return text
+
+    def _follow(self, url, check_robots):
+        for _ in range(4):
+            self._check(url, check_robots)
+            status, body, location = self._request(url)
+            if status in (301, 302, 303, 307, 308) and location:
+                url = urljoin(url, location)
+                continue
+            return status, body, url
+        raise Blocked("Trop de redirections.")
+
+    def _check(self, url, check_robots):
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.hostname not in HOSTS:
+            raise Blocked(f"Adresse hors de tayara.tn refusée : {parts.hostname}")
+        if check_robots and not self._robots.can_fetch(USER_AGENT, url):
+            raise Blocked(f"robots.txt interdit cette adresse : {parts.path}")
+
+    def _wait(self):
+        if self._last is not None:
+            # Un léger supplément aléatoire, jamais moins que le minimum
+            remaining = MIN_DELAY + random.uniform(0, 1) - (self._clock() - self._last)
+            if remaining > 0:
+                self._sleep(remaining)
+
+    def _request(self, url):
+        """(code, texte, adresse de redirection). Refus : arrêt immédiat, sans nouvel essai."""
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "fr"})
+        for attempt in range(len(RETRY_WAITS) + 1):
+            self._wait()
+            try:
+                with self._open(request) as response:
+                    return response.status, response.read().decode("utf-8", errors="replace"), None
+            except urllib.error.HTTPError as error:
+                if error.code in (401, 403, 429, 451):
+                    raise Blocked(f"Le site refuse la requête (code {error.code}).") from None
+                if error.code < 500:
+                    return error.code, "", error.headers.get("Location") if error.headers else None
+                problem = f"erreur {error.code}"
+            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as error:
+                problem = f"réseau : {type(error).__name__}"
+            finally:
+                self._last = self._clock()
+            if attempt < len(RETRY_WAITS):
+                self._log(f"  Problème ({problem}), nouvel essai dans {RETRY_WAITS[attempt]} s.")
+                self._sleep(RETRY_WAITS[attempt])
+        raise Unavailable(f"Site injoignable après plusieurs essais ({problem}).")

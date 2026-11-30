@@ -117,6 +117,15 @@ Décisions de la phase 4 :
 - Une comparaison n'est enregistrée (historique, dashboard) qu'à la demande de la personne.
 - Un coût sans transport connu n'est jamais présenté comme le plus bas.
 
+## Collecte de données (avant la phase 5)
+- `ai-service/scraping/` : annonces de location longue durée de Tayara uniquement (voir son README).
+  Python 3.12, environnement `ai-service/.venv` ; tests : `.venv\Scripts\python -m pytest scraping` depuis `ai-service/`.
+- Données factuelles, usage académique, rien n'est republié. Jamais de nom, téléphone, e-mail, description ni photo.
+  Au moins 4 s entre deux requêtes, arrêt au premier refus ou CAPTCHA.
+- Autorisation demandée à Tayara : en cas de refus, arrêter et supprimer les données (`--purge`).
+- Résultats dans `ai-service/data/raw/` (jamais versionné), aux colonnes du Google Sheet de collecte manuelle.
+- Les essais et la collecte complète sur le site réel sont lancés avec l'accord de l'utilisateur.
+
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
 - Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
