@@ -1,3 +1,4 @@
 # Données collectées : jamais versionnées
 data/raw/
+data/clean/
 .pytest_cache/

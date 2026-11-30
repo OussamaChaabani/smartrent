@@ -131,6 +131,16 @@ Décisions de la phase 4 :
 - Résultats dans `ai-service/data/raw/` (jamais versionné), aux colonnes du Google Sheet de collecte manuelle.
 - Les essais et la collecte complète sur le site réel sont lancés avec l'accord de l'utilisateur.
 
+## Phase 5 (IA)
+Étapes : 5A données, 5B modèles, 5C FastAPI, 5D intégration.
+- « Estimation non disponible » pour les colocations, les foyers et les gouvernorats de moins de 30 lignes
+  (seuil à confirmer en 5B). Fourchette de prix conseillé en plus du prix estimé.
+- La colonne `source` / `nature_prix` distingue loyers payés (formulaire) et prix demandés (annonces).
+- 5D : la clé secrète Supabase sera ajoutée par l'utilisateur dans `backend/.env`.
+- 5A : `ai-service/preparation/` (voir son README) ; `data/clean/` n'est jamais versionné, `ai-service/rapport/`
+  ne contient que des chiffres agrégés. Installation : `requirements-dev.txt` ;
+  tests : `.venv\Scripts\python -m pytest scraping preparation`.
+
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
 - Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
