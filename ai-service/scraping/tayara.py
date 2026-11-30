@@ -6,19 +6,14 @@ Usage, depuis ai-service/ :
     .venv\\Scripts\\python -m scraping.tayara --purge
 """
 
-import argparse
-import csv
-import json
-import os
 import sys
 from collections import Counter
 from datetime import date
-from pathlib import Path
 
-from . import extract
-from .client import PoliteClient, Stop
+from . import common, extract
+from .client import PoliteClient
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
+DATA_DIR = common.DATA_DIR
 CSV_NAME = "tayara.csv"
 STATE_NAME = "tayara_etat.json"
 LIST_URL = "https://www.tayara.tn/listing/c/immobilier/{category}/?page={page}"
@@ -32,49 +27,19 @@ def ad_id(link):
     return link.rstrip("/").rsplit("/", 1)[-1]
 
 
-class Store:
-    """CSV écrit ligne par ligne et état de reprise."""
-
+class Store(common.Store):
     def __init__(self, directory):
-        self.csv_path = Path(directory) / CSV_NAME
-        self.state_path = Path(directory) / STATE_NAME
-        state = json.loads(self.state_path.read_text(encoding="utf-8")) if self.state_path.exists() else {}
-        self.seen = set(state.get("vues", []))
-        self.pages = {category: state.get("pages", {}).get(category, 1) for category in extract.CATEGORIES}
-        self.finished = set(state.get("terminees", []))
-        self.total = 0
-        self.by_governorate = Counter()
-        # Le CSV fait foi : il compte même si l'arrêt a précédé l'enregistrement de l'état
-        if self.csv_path.exists():
-            with self.csv_path.open(encoding="utf-8-sig", newline="") as file:
-                for row in csv.DictReader(file):
-                    self.seen.add(ad_id(row["Lien de l'annonce"]))
-                    self.total += 1
-                    self.by_governorate[row["Gouvernorat"]] += 1
+        super().__init__(directory, CSV_NAME, STATE_NAME, extract.COLUMNS, ad_id)
+        self.pages = {category: self.state.get("pages", {}).get(category, 1) for category in extract.CATEGORIES}
+        self.finished = set(self.state.get("terminees", []))
 
-    def add(self, row):
-        self.csv_path.parent.mkdir(parents=True, exist_ok=True)
-        new = not self.csv_path.exists()
-        # « utf-8-sig » : accents lisibles dans Excel et Google Sheets
-        with self.csv_path.open("a", encoding="utf-8-sig" if new else "utf-8", newline="") as file:
-            writer = csv.DictWriter(file, fieldnames=extract.COLUMNS)
-            if new:
-                writer.writeheader()
-            writer.writerow(row)
-        self.total += 1
-        self.by_governorate[row["Gouvernorat"]] += 1
-
-    def save(self):
-        self.state_path.parent.mkdir(parents=True, exist_ok=True)
-        state = {"vues": sorted(self.seen), "pages": self.pages, "terminees": sorted(self.finished)}
-        temporary = self.state_path.with_suffix(".tmp")
-        temporary.write_text(json.dumps(state), encoding="utf-8")
-        os.replace(temporary, self.state_path)
+    def extra_state(self):
+        return {"pages": self.pages, "terminees": sorted(self.finished)}
 
 
-def collect(client, store, maximum, per_governorate, today, log=print):
+def collect(client, store, maximum, per_governorate, today, log=print, rejected=None):
     """Parcourt les catégories à tour de rôle jusqu'au maximum. Renvoie le bilan des abandons."""
-    rejected = Counter()
+    rejected = Counter() if rejected is None else rejected
     empty_pages = Counter()
     full = lambda governorate: per_governorate and governorate and store.by_governorate[governorate] >= per_governorate
 
@@ -143,86 +108,34 @@ def run_test(client, today, log=print):
             row, reason = extract.judge(extract.ad_details(detail) if detail else None, category, hit["link"], today)
             log("")
             if row:
-                for column, value in row.items():
-                    log(f"  {column:<24} {value}")
+                common.show(row, log)
             else:
                 log(f"  Écartée ({reason}) : {hit['link']}")
 
 
 def purge(directory, confirmed, ask=input, log=print):
-    paths = [Path(directory) / name for name in (CSV_NAME, STATE_NAME)]
-    existing = [path for path in paths if path.exists()]
-    if not existing:
-        log("Aucune donnée collectée à supprimer.")
-        return
-    log("Fichiers à supprimer :\n" + "\n".join(f"  {path}" for path in existing))
-    if not confirmed and ask("Tapez « oui » pour supprimer : ").strip().lower() != "oui":
-        log("Rien n'a été supprimé.")
-        return
-    for path in existing:
-        path.unlink()
-    log("Données supprimées. Pensez aussi aux copies faites ailleurs (Google Sheet, exports).")
-
-
-def positive(value):
-    number = int(value)
-    if number < 1:
-        raise argparse.ArgumentTypeError("doit être au moins 1")
-    return number
-
-
-def natural(value):
-    number = int(value)
-    if number < 0:
-        raise argparse.ArgumentTypeError("ne peut pas être négatif")
-    return number
+    common.purge(directory, (CSV_NAME, STATE_NAME), confirmed, ask, log)
 
 
 def parse_arguments(argv):
-    parser = argparse.ArgumentParser(description="Collecte d'annonces de location Tayara (usage académique).")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--test", action="store_true", help="lit 5 annonces et affiche le résultat, sans rien écrire")
-    mode.add_argument("--purge", action="store_true", help="supprime les données collectées")
-    parser.add_argument("--max", type=positive, default=500, help="nombre total d'annonces dans le CSV (défaut : 500)")
-    parser.add_argument("--max-par-gouvernorat", type=natural, default=60, help="0 : sans limite (défaut : 60)")
-    parser.add_argument("--oui", action="store_true", help="avec --purge : supprime sans demander")
+    parser = common.parser("Collecte d'annonces de location Tayara (usage académique).")
+    parser.add_argument("--max", type=common.positive, default=500, help="nombre total d'annonces dans le CSV (défaut : 500)")
+    parser.add_argument("--max-par-gouvernorat", type=common.natural, default=60, help="0 : sans limite (défaut : 60)")
     return parser.parse_args(argv)
 
 
 def main(argv=None):
-    for stream in (sys.stdout, sys.stderr):
-        stream.reconfigure(encoding="utf-8", errors="replace")
     args = parse_arguments(argv)
-    if args.purge:
-        purge(DATA_DIR, args.oui)
-        return 0
-
     client = PoliteClient()
-    store = None if args.test else Store(DATA_DIR)
-    rejected = Counter()
-    code = 0
-    try:
-        if args.test:
-            run_test(client, date.today())
-        else:
-            print(f"Reprise : {store.total} annonce(s) déjà dans {store.csv_path}")
-            rejected = collect(client, store, args.max, args.max_par_gouvernorat, date.today())
-    except Stop as stop:
-        print(f"\nARRÊT : {stop}")
-        print("Ne relancez pas tout de suite. Si le refus persiste, abandonnez la collecte.")
-        code = 2
-    except KeyboardInterrupt:
-        print("\nInterrompu : la collecte reprendra au même endroit.")
-        code = 130
-    finally:
-        if store:
-            store.save()
-            print(f"\n{store.total} annonce(s) dans {store.csv_path}")
-            for governorate, count in store.by_governorate.most_common():
-                print(f"  {governorate or '(gouvernorat inconnu)':<22} {count}")
-            if rejected:
-                print("Écartées pendant ce lancement : " + ", ".join(f"{k} {v}" for k, v in rejected.most_common()))
-    return code
+    return common.run(
+        args,
+        directory=DATA_DIR,
+        names=(CSV_NAME, STATE_NAME),
+        test=lambda: run_test(client, date.today()),
+        open_store=lambda: Store(DATA_DIR),
+        collect=lambda store, rejected: collect(
+            client, store, args.max, args.max_par_gouvernorat, date.today(), rejected=rejected),
+    )
 
 
 if __name__ == "__main__":

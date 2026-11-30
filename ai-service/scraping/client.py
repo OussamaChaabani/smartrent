@@ -1,5 +1,9 @@
-"""Client HTTP poli : robots.txt respecté, requêtes espacées, arrêt au premier refus."""
+"""Client HTTP poli : robots.txt respecté, requêtes espacées, arrêt au premier refus.
 
+Les réglages par défaut sont ceux de Tayara ; les autres sites passent les leurs.
+"""
+
+import gzip
 import http.client
 import random
 import re
@@ -18,7 +22,7 @@ RETRY_WAITS = (30, 90)
 TIMEOUT = 30
 
 NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.DOTALL)
-CHALLENGE = re.compile(r"g-recaptcha|h-captcha|hcaptcha|cf-challenge|challenge-platform|just a moment\.\.\.", re.IGNORECASE)
+CHALLENGE = re.compile(r"g-recaptcha|recaptcha/api|h-captcha|hcaptcha|cf-challenge|challenge-platform|just a moment\.\.\.", re.IGNORECASE)
 
 
 class Stop(Exception):
@@ -44,7 +48,14 @@ def _default_open(request):
 
 
 class PoliteClient:
-    def __init__(self, open_url=_default_open, sleep=time.sleep, clock=time.monotonic, log=print):
+    def __init__(self, open_url=_default_open, sleep=time.sleep, clock=time.monotonic, log=print,
+                 hosts=HOSTS, robots_url=ROBOTS_URL, marker=NEXT_DATA, ignore=NEXT_DATA):
+        """`marker` : données attendues dans une page ; `ignore` : contenu des annonces,
+        écarté avant de chercher un contrôle anti-robot."""
+        self._hosts = hosts
+        self._robots_url = robots_url
+        self._marker = marker
+        self._ignore = ignore
         self._open = open_url
         self._sleep = sleep
         self._clock = clock
@@ -53,15 +64,19 @@ class PoliteClient:
         self._robots = None
 
     def load_robots(self):
-        status, text, _ = self._follow(ROBOTS_URL, check_robots=False)
+        status, text, _ = self._follow(self._robots_url, check_robots=False)
         if status != 200:
             raise Blocked(f"robots.txt illisible (code {status}) : aucune page n'est demandée.")
         parser = RobotFileParser()
         parser.parse(text.splitlines())
         self._robots = parser
 
-    def get_page(self, url):
-        """Page HTML contenant les données attendues, ou None si elle n'existe plus."""
+    def get_page(self, url, marker=None, redirect_is_gone=False):
+        """Page contenant les données attendues, ou None si elle n'existe plus.
+
+        `redirect_is_gone` : une annonce renvoyée vers une autre page du site, sans ses données,
+        est considérée comme retirée.
+        """
         if self._robots is None:
             self.load_robots()
         status, text, final_url = self._follow(url, check_robots=True)
@@ -70,9 +85,11 @@ class PoliteClient:
         if status != 200:
             raise Blocked(f"Réponse inattendue (code {status}) pour {final_url}")
         # Le contenu des annonces est écarté avant de chercher un contrôle anti-robot
-        if CHALLENGE.search(NEXT_DATA.sub("", text)):
+        if CHALLENGE.search(self._ignore.sub("", text)):
             raise Blocked("CAPTCHA ou contrôle anti-robot détecté.")
-        if not NEXT_DATA.search(text):
+        if not (marker or self._marker).search(text):
+            if redirect_is_gone and final_url != url:
+                return None
             raise Blocked("Page sans les données attendues (blocage possible, ou site modifié).")
         return text
 
@@ -88,8 +105,8 @@ class PoliteClient:
 
     def _check(self, url, check_robots):
         parts = urlsplit(url)
-        if parts.scheme != "https" or parts.hostname not in HOSTS:
-            raise Blocked(f"Adresse hors de tayara.tn refusée : {parts.hostname}")
+        if parts.scheme != "https" or parts.hostname not in self._hosts:
+            raise Blocked(f"Adresse hors du site refusée : {parts.hostname}")
         if check_robots and not self._robots.can_fetch(USER_AGENT, url):
             raise Blocked(f"robots.txt interdit cette adresse : {parts.path}")
 
@@ -107,7 +124,11 @@ class PoliteClient:
             self._wait()
             try:
                 with self._open(request) as response:
-                    return response.status, response.read().decode("utf-8", errors="replace"), None
+                    body = response.read()
+                    # Certains plans de site sont fournis compressés
+                    if body[:2] == b"\x1f\x8b":
+                        body = gzip.decompress(body)
+                    return response.status, body.decode("utf-8", errors="replace"), None
             except urllib.error.HTTPError as error:
                 if error.code in (401, 403, 429, 451):
                     raise Blocked(f"Le site refuse la requête (code {error.code}).") from None

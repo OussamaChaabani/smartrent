@@ -118,11 +118,15 @@ Décisions de la phase 4 :
 - Un coût sans transport connu n'est jamais présenté comme le plus bas.
 
 ## Collecte de données (avant la phase 5)
-- `ai-service/scraping/` : annonces de location longue durée de Tayara uniquement (voir son README).
+- `ai-service/scraping/` : annonces de location longue durée de Tayara et Tecnocasa ; immobiliere.tn (2025-2026,
+  600 au plus, 100 par gouvernorat) puis la déduplication entre sites sont à écrire (voir son README).
   Python 3.12, environnement `ai-service/.venv` ; tests : `.venv\Scripts\python -m pytest scraping` depuis `ai-service/`.
 - Données factuelles, usage académique, rien n'est republié. Jamais de nom, téléphone, e-mail, description ni photo.
   Au moins 4 s entre deux requêtes, arrêt au premier refus ou CAPTCHA.
-- Autorisation demandée à Tayara : en cas de refus, arrêter et supprimer les données (`--purge`).
+- Autorisation demandée à Tayara et Tecnocasa : en cas de refus, arrêter et supprimer les données (`--purge`).
+- Écartés : Mubawab, Menzili, tounesimmo, clavis, limmobilier (extraction interdite : ne plus y accéder),
+  bnb.tn, et lilkre.tn (pas de dates fiables). tunisie-annonce.com et houni.tn : pas de scraper sans leur accord.
+  affare.tn : en attente de la lecture de son règlement.
 - Résultats dans `ai-service/data/raw/` (jamais versionné), aux colonnes du Google Sheet de collecte manuelle.
 - Les essais et la collecte complète sur le site réel sont lancés avec l'accord de l'utilisateur.
 
