@@ -139,7 +139,11 @@ Décisions de la phase 4 :
 - 5D : la clé secrète Supabase sera ajoutée par l'utilisateur dans `backend/.env`.
 - 5A : `ai-service/preparation/` (voir son README) ; `data/clean/` n'est jamais versionné, `ai-service/rapport/`
   ne contient que des chiffres agrégés. Installation : `requirements-dev.txt` ;
-  tests : `.venv\Scripts\python -m pytest scraping preparation`.
+  tests : `.venv\Scripts\python -m pytest scraping preparation modele`.
+- 5B : `ai-service/modele/` (voir son README), `python -m modele.train` ; `models/` n'est jamais versionné.
+  Modèle retenu : Gradient Boosting (règle de parcimonie ; XGBoost est légèrement meilleur).
+  Drapeaux : `high` au-delà de +50 %, `low` sous −35 %, `good` sous la fourchette. En 5D : adapter le score
+  d'Express (`atypicalGap`) et inviter l'annonceur à cocher ses équipements pour une estimation plus fiable.
 
 ## Règles
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.

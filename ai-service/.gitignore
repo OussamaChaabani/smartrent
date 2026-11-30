@@ -1,4 +1,6 @@
 # Données collectées : jamais versionnées
 data/raw/
 data/clean/
+# Modèle entraîné : reconstruit par « python -m modele.train »
+models/
 .pytest_cache/

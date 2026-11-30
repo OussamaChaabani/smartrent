@@ -8,8 +8,6 @@ import csv
 import re
 from pathlib import Path
 
-import openpyxl
-
 from scraping import features
 
 ADS_NAME = "annonces.csv"
@@ -94,6 +92,9 @@ def read_ads(path):
 
 
 def read_form(path):
+    # Importé ici : l'estimation d'une annonce n'a pas besoin de lire un classeur
+    import openpyxl
+
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
         rows = list(book.worksheets[0].iter_rows(values_only=True))
