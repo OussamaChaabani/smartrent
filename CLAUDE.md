@@ -119,7 +119,8 @@ Décisions de la phase 4 :
 
 ## Collecte de données (avant la phase 5)
 - `ai-service/scraping/` : annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026,
-  600 au plus, 100 par gouvernorat) ; la déduplication entre sites est à écrire (voir son README).
+  600 au plus, 100 par gouvernorat) ; déduplication entre sites : `python -m scraping.dedup` (voir son README).
+  Les loyers du Google Form (`data/raw/formulaire.xlsx.xlsx`) seront fusionnés au nettoyage (5A), avec leur source.
   Python 3.12, environnement `ai-service/.venv` ; tests : `.venv\Scripts\python -m pytest scraping` depuis `ai-service/`.
 - Données factuelles, usage académique, rien n'est republié. Jamais de nom, téléphone, e-mail, description ni photo.
   Au moins 4 s entre deux requêtes, arrêt au premier refus ou CAPTCHA.

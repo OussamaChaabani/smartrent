@@ -106,6 +106,24 @@ Communes à tous les sites :
 | Équipements | Cochés sur la fiche, sinon le texte |
 | Meublé, étage, transport | Titre et description |
 
+## Déduplication (sans réseau)
+`.venv\Scripts\python -m scraping.dedup` réunit les fichiers des trois sites sans les modifier.
+
+| Niveau | Critère | Effet |
+|---|---|---|
+| Certain | même référence d'agence, même gouvernorat, loyers proches à 10 % près | une seule ligne gardée |
+| Probable | mêmes gouvernorat, type, pièces, loyer et surface, tous renseignés (surface de 15 m² au moins), **sans indice de différence** | une seule ligne gardée, à vérifier |
+
+- La référence vient de la colonne « Référence agence » ou, pour Tayara, de l'adresse de l'annonce.
+- La ligne la plus complète est gardée ; à égalité : Tecnocasa, immobiliere.tn, Tayara.
+- `data/raw/annonces.csv` : les annonces uniques, avec une colonne « Doublon ».
+- Indices de différence : quartiers différents (un quartier égal au nom du gouvernorat n'en est pas
+  un), meublé « Oui » contre « Non », références d'agence différentes. Les deux lignes sont alors gardées.
+- `data/raw/doublons.csv` : chaque groupe, ligne gardée et lignes retirées. Deux logements d'une même
+  résidence peuvent encore être confondus.
+- Le formulaire n'est pas lu : il sera fusionné au nettoyage.
+- Après un `--purge`, supprimer ou régénérer ces deux fichiers.
+
 ## Limites à traiter au nettoyage
 - Les champs sont saisis par les annonceurs : surfaces ou types de transaction faux, doublons.
 - Les déductions à partir du texte peuvent se tromper : vérifier un échantillon.
