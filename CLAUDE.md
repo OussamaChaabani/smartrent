@@ -118,8 +118,8 @@ Décisions de la phase 4 :
 - Un coût sans transport connu n'est jamais présenté comme le plus bas.
 
 ## Collecte de données (avant la phase 5)
-- `ai-service/scraping/` : annonces de location longue durée de Tayara et Tecnocasa ; immobiliere.tn (2025-2026,
-  600 au plus, 100 par gouvernorat) puis la déduplication entre sites sont à écrire (voir son README).
+- `ai-service/scraping/` : annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026,
+  600 au plus, 100 par gouvernorat) ; la déduplication entre sites est à écrire (voir son README).
   Python 3.12, environnement `ai-service/.venv` ; tests : `.venv\Scripts\python -m pytest scraping` depuis `ai-service/`.
 - Données factuelles, usage académique, rien n'est republié. Jamais de nom, téléphone, e-mail, description ni photo.
   Au moins 4 s entre deux requêtes, arrêt au premier refus ou CAPTCHA.

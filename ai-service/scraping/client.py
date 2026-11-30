@@ -21,6 +21,9 @@ MIN_DELAY = 4.0
 RETRY_WAITS = (30, 90)
 TIMEOUT = 30
 
+# Autant d'annonces qui bouclent à la suite ne sont plus un cas isolé : arrêt
+MAX_LOOPS_IN_A_ROW = 3
+
 NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.DOTALL)
 CHALLENGE = re.compile(r"g-recaptcha|recaptcha/api|h-captcha|hcaptcha|cf-challenge|challenge-platform|just a moment\.\.\.", re.IGNORECASE)
 
@@ -37,6 +40,10 @@ class Unavailable(Stop):
     """Site ou réseau indisponible malgré les nouveaux essais."""
 
 
+class RedirectLoop(Blocked):
+    """Une adresse renvoie vers une adresse déjà visitée."""
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     # Les redirections sont suivies à la main, après contrôle et avec le délai habituel
     def redirect_request(self, *args, **kwargs):
@@ -49,9 +56,12 @@ def _default_open(request):
 
 class PoliteClient:
     def __init__(self, open_url=_default_open, sleep=time.sleep, clock=time.monotonic, log=print,
-                 hosts=HOSTS, robots_url=ROBOTS_URL, marker=NEXT_DATA, ignore=NEXT_DATA):
+                 hosts=HOSTS, robots_url=ROBOTS_URL, marker=NEXT_DATA, ignore=NEXT_DATA,
+                 allow_missing_robots=False):
         """`marker` : données attendues dans une page ; `ignore` : contenu des annonces,
-        écarté avant de chercher un contrôle anti-robot."""
+        écarté avant de chercher un contrôle anti-robot ; `allow_missing_robots` : pour un
+        site sans robots.txt (code 404), qui n'interdit donc rien."""
+        self._allow_missing_robots = allow_missing_robots
         self._hosts = hosts
         self._robots_url = robots_url
         self._marker = marker
@@ -62,10 +72,13 @@ class PoliteClient:
         self._log = log
         self._last = None
         self._robots = None
+        self._loops = 0
 
     def load_robots(self):
         status, text, _ = self._follow(self._robots_url, check_robots=False)
-        if status != 200:
+        if status == 404 and self._allow_missing_robots:
+            text = ""
+        elif status != 200:
             raise Blocked(f"robots.txt illisible (code {status}) : aucune page n'est demandée.")
         parser = RobotFileParser()
         parser.parse(text.splitlines())
@@ -75,11 +88,19 @@ class PoliteClient:
         """Page contenant les données attendues, ou None si elle n'existe plus.
 
         `redirect_is_gone` : une annonce renvoyée vers une autre page du site, sans ses données,
-        est considérée comme retirée.
+        ou qui boucle sur elle-même, est considérée comme retirée.
         """
         if self._robots is None:
             self.load_robots()
-        status, text, final_url = self._follow(url, check_robots=True)
+        try:
+            status, text, final_url = self._follow(url, check_robots=True)
+        except RedirectLoop:
+            self._loops += 1
+            if not redirect_is_gone or self._loops >= MAX_LOOPS_IN_A_ROW:
+                raise
+            self._log("  Annonce qui redirige en boucle : considérée comme retirée.")
+            return None
+        self._loops = 0
         if status in (404, 410):
             return None
         if status != 200:
@@ -94,11 +115,15 @@ class PoliteClient:
         return text
 
     def _follow(self, url, check_robots):
+        visited = set()
         for _ in range(4):
             self._check(url, check_robots)
+            visited.add(url)
             status, body, location = self._request(url)
             if status in (301, 302, 303, 307, 308) and location:
                 url = urljoin(url, location)
+                if url in visited:
+                    raise RedirectLoop("Redirection en boucle.")
                 continue
             return status, body, url
         raise Blocked("Trop de redirections.")

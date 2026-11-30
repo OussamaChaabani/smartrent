@@ -8,6 +8,7 @@ SmartRent. Rien n'est republié.
 |---|---|---|
 | Tayara | `scraping.tayara` | `robots.txt` autorise l'accès ; conditions : pas d'interdiction explicite de l'extraction, mais usage limité à une « utilisation normale du site ». Autorisation demandée |
 | Tecnocasa | `scraping.tecnocasa` | `robots.txt` autorise l'accès ; aucune condition d'utilisation trouvée. Autorisation demandée |
+| immobiliere.tn | `scraping.immobiliere` | pas de `robots.txt` (code 404) ; les conditions d'utilisation, qui s'adressent aux annonceurs, n'interdisent pas l'extraction |
 
 **En cas de refus d'un site : arrêter et lancer son `--purge`.** Les sites dont `robots.txt` ou les
 conditions interdisent l'extraction ne sont pas collectés.
@@ -19,7 +20,7 @@ py -3.12 -m venv .venv
 ```
 
 ## Utilisation (depuis `ai-service/`)
-Remplacer `<site>` par `tayara` ou `tecnocasa`.
+Remplacer `<site>` par `tayara`, `tecnocasa` ou `immobiliere`.
 
 | Commande | Rôle |
 |---|---|
@@ -32,6 +33,7 @@ Remplacer `<site>` par `tayara` ou `tecnocasa`.
 |---|---|---|
 | Tayara | `--max 500 --max-par-gouvernorat 60` (`0` : sans limite par gouvernorat) | environ une heure |
 | Tecnocasa | toutes les annonces (`--max` pour limiter) | environ une heure |
+| immobiliere.tn | `--max 600 --max-par-gouvernorat 100` (`0` : sans limite par gouvernorat) | environ une heure |
 
 - `--max` compte toutes les annonces du fichier, y compris celles d'un lancement précédent.
 - Ctrl+C arrête la collecte ; relancer la même commande reprend au même endroit.
@@ -42,11 +44,14 @@ Remplacer `<site>` par `tayara` ou `tecnocasa`.
 - Arrêt immédiat, sans nouvel essai, sur 401, 403, 429, 451, CAPTCHA, page sans les données attendues
   ou redirection hors du site. Ne pas relancer aussitôt.
 - Erreur du serveur ou du réseau : deux nouveaux essais (30 s puis 90 s), puis arrêt.
+- Annonce qui redirige en boucle (Tecnocasa, immobiliere.tn) : considérée comme retirée ; arrêt à la
+  troisième de suite.
 
 ## Données
 Résultat : `ai-service/data/raw/<site>.csv` (ignoré par Git), avec l'état de reprise `<site>_etat.json`.
-Colonnes du Google Sheet de collecte manuelle, dans le même ordre, puis « Étage » ; Tecnocasa ajoute
-« Référence agence » (code du type `MVL0366` cité dans l'annonce, pour repérer les doublons entre sites).
+Colonnes du Google Sheet de collecte manuelle, dans le même ordre, puis « Étage » ; Tecnocasa et
+immobiliere.tn ajoutent « Référence agence » (code du type `MVL0366` cité dans l'annonce, pour repérer
+les doublons entre sites).
 
 Communes à tous les sites :
 - Le titre et la description sont lus **en mémoire seulement**. Ni nom, ni agence, ni téléphone, ni e-mail,
@@ -84,9 +89,28 @@ Communes à tous les sites :
 | Nombre de pièces | « S+n » du titre ou de la description ; le champ « Pièces » du site, incohérent, est ignoré |
 | Meublé, équipements, étage | Champs de l'annonce, sinon le texte |
 
+### immobiliere.tn
+- Appartements et maisons, **annonces publiées depuis 2025**.
+- En deux temps : toutes les pages de liste (date, loyer, gouvernorat), puis les fiches, en servant
+  d'abord les gouvernorats les moins représentés, annonces les plus récentes en premier.
+- Écartées aussi : date inconnue, loyer non mensuel, et annonces dont le titre contient un numéro de
+  téléphone (l'adresse de l'annonce le reprendrait).
+- Rien n'est lu à partir du bloc de contact de la fiche.
+
+| Colonnes | Origine |
+|---|---|
+| Gouvernorat, quartier, mois | Page de liste |
+| Loyer | Données de la fiche (période vérifiée sur la liste) |
+| Surface | « Superficie Couverte », sinon surface totale (signalée pour les maisons), sinon le texte ; moins de 15 m² : ignorée |
+| Nombre de pièces | « S+n » du titre ou de la description, sinon champ « Chambres » (signalé) |
+| Équipements | Cochés sur la fiche, sinon le texte |
+| Meublé, étage, transport | Titre et description |
+
 ## Limites à traiter au nettoyage
 - Les champs sont saisis par les annonceurs : surfaces ou types de transaction faux, doublons.
 - Les déductions à partir du texte peuvent se tromper : vérifier un échantillon.
 - Vide ne veut pas dire « non » : à prendre en compte avant l'entraînement.
 - Les annonces récentes viennent surtout de quelques gouvernorats.
-- Les annonces d'agences (Tecnocasa) sont plutôt de standing élevé : le modèle devra en tenir compte.
+- Les annonces d'agences (Tecnocasa, immobiliere.tn) sont plutôt de standing élevé : le modèle devra en
+  tenir compte.
+- Certaines surfaces dépassent 500 m² (terrain compris) : à filtrer.
