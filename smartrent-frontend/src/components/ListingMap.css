@@ -1,12 +1,16 @@
 .listing-map {
   position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   min-height: 320px;
   background: var(--color-surface-muted);
 }
+/* La carte remplit tout son cadre (une hauteur en % ne s'applique pas à un parent sans hauteur fixe) */
 .listing-map__canvas {
+  flex: 1 1 auto;
   inline-size: 100%;
-  block-size: 100%;
-  min-block-size: 320px;
+  min-block-size: inherit;
   font-family: inherit;
   z-index: 0;
 }
