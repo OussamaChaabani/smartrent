@@ -1,4 +1,4 @@
-# Preparation des donnees et modeles (la collecte n'utilise que Python 3.12)
+# Preparation des donnees, modeles et service d'estimation (la collecte n'utilise que Python 3.12)
 pandas==3.1.2
 numpy==2.5.5
 openpyxl==3.1.5
@@ -7,3 +7,6 @@ scikit-learn==1.9.1
 scipy==1.18.1
 xgboost==3.4.1
 joblib==1.6.0
+fastapi==0.165.2
+uvicorn==0.56.0
+python-dotenv==1.2.4

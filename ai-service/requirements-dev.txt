@@ -1,3 +1,4 @@
 # La collecte n'utilise que la bibliothèque standard de Python 3.12
 -r requirements.txt
 pytest==9.2.0
+httpx==0.29.0  # client de test de FastAPI

@@ -15,7 +15,7 @@ Projet académique, Tunisie, 2026. Couverture : les 24 gouvernorats de Tunisie.
 | `smartrent-frontend/` | Application React + Vite | Raccordé à l’API |
 | `supabase/` | Schéma, règles RLS, fonctions et données de test (SQL) | En place |
 | `backend/` | API Express | En place |
-| Service IA | Python + FastAPI | À créer |
+| `ai-service/` | Données, modèle et service FastAPI d'estimation (Python) | Service en place, intégration à Express en 5D |
 
 La base de données, l'authentification et le stockage sont assurés par Supabase.
 

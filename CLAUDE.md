@@ -17,7 +17,7 @@ Le cahier des charges complet est dans `SmartRent_Cahier_des_Charges.pdf` (s'il 
 - Frontend : React 18 + Vite 5 + React Router 6 (`smartrent-frontend/`)
 - Backend (`backend/`) : Node.js + Express, architecture en couches : routes → controllers → services → data
 - Base de données / Auth / Storage : Supabase (PostgreSQL, RLS activé)
-- IA (à créer) : Python + FastAPI + scikit-learn / XGBoost, service séparé appelé par Express uniquement
+- IA (`ai-service/`) : Python + FastAPI + scikit-learn / XGBoost, service séparé appelé par Express uniquement
 
 Architecture : monolithe Express en couches + service IA indépendant.
 ```
@@ -136,6 +136,9 @@ Décisions de la phase 4 :
 - « Estimation non disponible » pour les colocations, les foyers et les gouvernorats de moins de 30 lignes
   (seuil à confirmer en 5B). Fourchette de prix conseillé en plus du prix estimé.
 - La colonne `source` / `nature_prix` distingue loyers payés (formulaire) et prix demandés (annonces).
+- 5C : `ai-service/api/` (voir son README), `python -m api` ; `GET /health` libre, `POST /predict` avec la clé partagée
+  `AI_SERVICE_KEY` (`ai-service/.env`, générée par `python -m api.genere_cle`), 127.0.0.1:8000 ; refus d'un modèle d'une autre
+  version de scikit-learn. Tests : `.venv\Scripts\python -m pytest scraping preparation modele api`.
 - 5D : la clé secrète Supabase sera ajoutée par l'utilisateur dans `backend/.env`.
 - 5A : `ai-service/preparation/` (voir son README) ; `data/clean/` n'est jamais versionné, `ai-service/rapport/`
   ne contient que des chiffres agrégés. Installation : `requirements-dev.txt` ;
