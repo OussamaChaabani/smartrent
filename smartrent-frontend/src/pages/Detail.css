@@ -90,3 +90,7 @@
     padding: 18px 18px 0;
   }
 }
+
+.pg-detail .detail__map {
+  min-height: 300px;
+}

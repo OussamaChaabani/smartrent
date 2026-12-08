@@ -1,28 +1,31 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import Collapsible from '../components/Collapsible'
 import CompareActions from '../components/CompareActions'
 import FilterSidebar from '../components/FilterSidebar'
 import ListingCard from '../components/ListingCard'
 import LocationNotice from '../components/LocationNotice'
-import MapPlaceholder from '../components/MapPlaceholder'
+import MapView from '../components/MapView'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
 import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { formatPrice } from '../lib/format'
+import { originOf } from '../lib/mapPoints'
 import { joinFacts } from '../lib/listingText'
 import { NO_FILTERS, SORTS, hasFilters, parseSearch, toSearchParams } from '../lib/searchFilters'
 import { searchListings } from '../services/listings'
 import './Recherche.css'
 
-function Results({ first, query, selection, favorites }) {
+function Results({ first, query, selection, favorites, onListings }) {
   // Pages suivantes, ajoutées à la demande
   const [more, setMore] = useState({ listings: [], page: 1, loading: false, error: '' })
   const known = new Set(first.listings.map((l) => l.id))
   const listings = [...first.listings, ...more.listings.filter((l) => !known.has(l.id))]
   const hasMore = more.page * first.limit < first.total
+  // La carte montre les mêmes logements que la liste, « Voir plus » compris
+  useEffect(() => onListings(listings), [onListings, listings.length]) // eslint-disable-line react-hooks/exhaustive-deps
   const from = query ? `/recherche?${query}` : '/recherche'
 
   const loadMore = async () => {
@@ -68,6 +71,7 @@ export default function Recherche() {
   const query = toSearchParams(filters, sort).toString()
   const load = useCallback(() => searchListings(query), [query])
   const state = useAsync(load)
+  const [mapped, setMapped] = useState([])
   const selection = useCompareSelection()
   const favorites = useFavorites()
   // Change à chaque navigation, même vers des filtres identiques
@@ -141,14 +145,14 @@ export default function Recherche() {
               </EmptyState>
             }
           >
-            {(result) => <Results key={query} first={result} query={query} selection={selection} favorites={favorites} />}
+            {(result) => <Results key={query} first={result} query={query} selection={selection} favorites={favorites} onListings={setMapped} />}
           </AsyncContent>
         </section>
 
         <Collapsible className="search__map-slot" showLabel="Afficher la carte" hideLabel="Masquer la carte">
           <section className="search__map">
             <div className="search__map-title">Carte</div>
-            <MapPlaceholder />
+            <MapView listings={data ? mapped : []} origin={originOf(context)} from={query ? `/recherche?${query}` : '/recherche'} className="search__map-canvas" />
           </section>
         </Collapsible>
       </div>

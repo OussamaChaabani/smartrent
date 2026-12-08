@@ -122,3 +122,14 @@
     flex-basis: 100%;
   }
 }
+
+.pg-recherche .search__map-canvas {
+  min-height: 420px;
+}
+@media (min-width: 960px) {
+  .pg-recherche .search__map-slot {
+    align-self: flex-start;
+    position: sticky;
+    top: var(--space-4);
+  }
+}

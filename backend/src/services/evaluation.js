@@ -6,9 +6,12 @@ export const regionOf = (profile) => (SEARCH_REGIONS.includes(profile.region) ? 
 
 // Rappel des critères du profil, affiché avec les résultats
 export function contextOf(profile, region = regionOf(profile)) {
-  const located = originOf(profile) !== null
+  const origin = originOf(profile)
+  const located = origin !== null
   return {
     place: located ? profile.workplace_name : null,
+    place_lat: origin?.lat ?? null,
+    place_lng: origin?.lng ?? null,
     has_location: located,
     budget_max: profile.budget_max,
     distance_max_km: Number(profile.distance_max_km),

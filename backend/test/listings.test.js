@@ -25,6 +25,8 @@ describe('recherche', () => {
     expect(res.body.listings.map((l) => l.id)).toEqual([ROW.id, OTHER.id])
     expect(res.body.total).toBe(2)
     expect(res.body.context).toMatchObject({ place: 'Université de la Manouba', has_location: true, region: 'Grand Tunis' })
+    expect(res.body.context.place_lat).toEqual(expect.any(Number))
+    expect(res.body.context.place_lng).toEqual(expect.any(Number))
     expect(res.body.listings[0]).toMatchObject({ distance_km: 0, total_cost: 520 })
     expect(res.body.listings[0].compatibility.details).toHaveLength(5)
   })

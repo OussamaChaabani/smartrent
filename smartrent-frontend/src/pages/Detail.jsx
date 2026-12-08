@@ -4,7 +4,7 @@ import AmenityPills from '../components/AmenityPills'
 import CompareActions from '../components/CompareActions'
 import CostBreakdown from '../components/CostBreakdown'
 import LocationNotice from '../components/LocationNotice'
-import MapPlaceholder from '../components/MapPlaceholder'
+import MapView from '../components/MapView'
 import PageLayout from '../components/PageLayout'
 import PriceAnalysis from '../components/PriceAnalysis'
 import ScoreBadge from '../components/ScoreBadge'
@@ -15,6 +15,7 @@ import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { formatBedrooms, formatFloor, formatFurnished, formatPrice } from '../lib/format'
 import { amenitiesOf } from '../lib/listing'
+import { originOf } from '../lib/mapPoints'
 import { areaOf, distanceText, joinFacts, publishedText } from '../lib/listingText'
 import { getListing } from '../services/listings'
 import './Detail.css'
@@ -72,7 +73,7 @@ function ListingDetail({ listing, context }) {
               )}
             </p>
           </div>
-          <MapPlaceholder />
+          <MapView listings={[listing]} origin={originOf(context)} popups={false} className="detail__map" />
         </section>
       </div>
 

@@ -1,9 +1,7 @@
-.map-placeholder {
+.map-view__message {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
   min-height: 220px;
   padding: var(--space-5);
   background: var(--color-surface-muted);

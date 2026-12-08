@@ -104,7 +104,7 @@ Les routes de l’API sont décrites dans `backend/README.md`.
 Décisions de la phase 4 :
 - Étapes 4A (client API, profil), 4B (recherche, fiche, favoris, accueil), 4C (comparaison, annonces, dashboard).
 - Région choisie par la personne, « Toute la Tunisie » par défaut ; lieux dans les grandes villes de tout le pays.
-- Cartes remplacées par un encadré « Carte bientôt disponible » jusqu'à la phase 6.
+- Cartes remplacées par un encadré « Carte bientôt disponible » jusqu'à la phase 6 (remplacé en 6A).
 - Comparaison de 2 à 4 logements, sélection gardée dans le navigateur.
 - Bouton « Contacter l'annonceur » retiré (aucune information de contact en base).
 - Photos masquées jusqu'à la phase 6.
@@ -116,6 +116,15 @@ Décisions de la phase 4 :
 - La sélection à comparer est gardée dans le navigateur, un choix par compte (`lib/compareSelection.js`).
 - Une comparaison n'est enregistrée (historique, dashboard) qu'à la demande de la personne.
 - Un coût sans transport connu n'est jamais présenté comme le plus bas.
+
+## Phase 6 (V2)
+Ordre décidé : 0 (quartier peu représenté), 6A carte, 6B dashboard ; 6C photos remise après le multilingue.
+- Étape 0 : le service IA renvoie `district_known` ; Express enregistre `estimate_status = ok_quartier_peu_represente`
+  (pas de SQL) et l'application affiche « Ce quartier est peu représenté dans nos données : estimation moins précise ».
+- 6A : carte Leaflet 1.9 + react-leaflet 4 + tuiles OpenStreetMap (attribution affichée, usage léger), chargée à la demande
+  (`components/MapView.jsx` → `ListingMap.jsx`). Repères = éléments HTML (`divIcon`, pas d'image). Les annonces à la même position
+  (quartier) sont regroupées en un repère avec leur nombre (`lib/mapPoints.js`) ; fenêtre cliquable vers les fiches. Le contexte
+  de l'API renvoie `place_lat` / `place_lng` (lieu du profil, repère bleu). Recherche : carte = annonces de la liste ; fiche : une annonce.
 
 ## Collecte de données (avant la phase 5)
 - `ai-service/scraping/` : annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026,
