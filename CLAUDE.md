@@ -131,7 +131,7 @@ Décisions de la phase 4 :
 - Résultats dans `ai-service/data/raw/` (jamais versionné), aux colonnes du Google Sheet de collecte manuelle.
 - Les essais et la collecte complète sur le site réel sont lancés avec l'accord de l'utilisateur.
 
-## Phase 5 (IA)
+## Phase 5 (IA) : terminée
 Étapes : 5A données, 5B modèles, 5C FastAPI, 5D intégration.
 - « Estimation non disponible » pour les colocations, les foyers et les gouvernorats de moins de 30 lignes
   (seuil à confirmer en 5B). Fourchette de prix conseillé en plus du prix estimé.
@@ -145,6 +145,9 @@ Décisions de la phase 4 :
   (dans `backend/`) recalcule toutes les annonces. Un échec du service IA n'empêche jamais l'enregistrement.
   Sans équipement coché, « au-dessus de l'estimation » n'est pas affiché et le critère prix est ignoré du score
   (`equipment_missing`) ; `SCORING.atypicalGap` = 0,35 comme le drapeau `low` du modèle.
+- Limite connue : un quartier absent du modèle (« Autre », ex. Le Bardo) ou non précisé donne une estimation différente de la
+  moyenne du gouvernorat (Tunis, 80 m² : 1339 DT sans quartier, 1603 « Autre », 2128 Lac 1). Le formulaire invite à préciser le
+  quartier ; la limite est dans `ai-service/rapport/modeles.md`. Essais de bout en bout faits ; `phase5.sql` exécuté.
 - 5A : `ai-service/preparation/` (voir son README) ; `data/clean/` n'est jamais versionné, `ai-service/rapport/`
   ne contient que des chiffres agrégés. Installation : `requirements-dev.txt` ;
   tests : `.venv\Scripts\python -m pytest scraping preparation modele`.
@@ -179,7 +182,7 @@ Ne jamais commencer une phase sans l'accord de l'utilisateur.
 | 2 | Nettoyage du frontend | fait (29 nov.) |
 | 3 | Backend Express | fait (29 nov.) |
 | 4 | Raccordement à l'API | fait (29 nov.) |
-| 5 | IA | 16 – 20 déc. |
+| 5 | IA | fait (8 déc.) |
 | 6 | V2 (carte, photos, dashboard) | 21 – 23 déc. |
 | 7 | Multilingue | 24 – 25 déc. |
 | 8 | Finalisation | 26 – 30 déc. (31 : rendu) |

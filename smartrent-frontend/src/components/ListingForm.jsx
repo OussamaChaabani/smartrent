@@ -102,6 +102,11 @@ export default function ListingForm({ listing, region, places, onSubmit, onCance
         {districts.map((d) => <option key={d.id} value={d.name} />)}
       </datalist>
       <p className="ui-hint">Choisissez un quartier proposé dans la liste pour que la distance au logement puisse être calculée.</p>
+      {!form.district.trim() && (
+        <p className="ui-hint listing-form__invite">
+          Précisez le quartier : l’estimation du prix en dépend beaucoup, et sans lui elle reste approximative.
+        </p>
+      )}
       {input('address', 'Adresse (facultative)', { maxLength: 200, placeholder: 'Rue, ville' })}
       <div className="listing-form__row listing-form__row--compact">
         {input('price', 'Loyer (DT / mois)', { type: 'number', min: 1 })}

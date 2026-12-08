@@ -48,6 +48,11 @@ export default function PriceAnalysis({ listing }) {
               Aucun équipement n’est indiqué dans cette annonce : l’estimation est moins fiable{listing.is_owner ? ' ; cochez les équipements dans « Mes annonces » pour l’améliorer' : ''}.
             </p>
           )}
+          {!listing.district?.trim() && (
+            <p className="ui-note">
+              Aucun quartier n’est indiqué dans cette annonce : l’estimation est moins précise{listing.is_owner ? ' ; précisez le quartier dans « Mes annonces » pour l’améliorer' : ''}.
+            </p>
+          )}
           {MESSAGES[flag] && <p className={`price-analysis__message ui-badge--${tone}`}>{MESSAGES[flag]}</p>}
         </>
       )}

@@ -148,6 +148,10 @@ def write(study, directory):
             "L'application invitera l'annonceur à cocher ses équipements.",
             "- Les agences, plutôt haut de gamme, pèsent dans certains gouvernorats.",
             "- Les quartiers rares sont regroupés ; leur liste est calculée sur le jeu entier, sans les loyers.",
+            "- Le quartier pèse beaucoup. Un quartier absent du modèle (« Autre », par exemple Le Bardo) ou non précisé "
+            "n'est pas estimé comme la moyenne de son gouvernorat : pour un appartement de 80 m², 3 pièces, meublé avec "
+            "parking, à Tunis, l'estimation est de 1339 DT sans quartier, 1603 DT pour « Autre », 1489 DT à El Menzah, "
+            "1861 DT à La Marsa et 2128 DT au Lac 1. L'application invite l'annonceur à préciser son quartier.",
             "- Le réglage et le choix utilisent la même validation croisée : seul le test est indépendant.",
             "- Les données datent de 2025 et 2026 : le modèle devra être réentraîné.", ""]
     path = directory / REPORT_NAME
