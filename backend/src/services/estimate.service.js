@@ -1,5 +1,5 @@
 // Estimation du loyer par le service IA, enregistrée avec l'annonce
-import { ESTIMATE_FIELDS, toAiInput, toColumns } from '../domain/estimate.js'
+import { ESTIMATE_FIELDS, isComputed, toAiInput, toColumns } from '../domain/estimate.js'
 
 export function createEstimator({ ai, estimates, now = () => new Date() }) {
   async function refresh(listing) {
@@ -22,7 +22,7 @@ export function createEstimator({ ai, estimates, now = () => new Date() }) {
       for (const listing of await estimates.listAll()) {
         try {
           const columns = await refresh(listing)
-          summary[columns.estimate_status === 'ok' ? 'ok' : 'unavailable'] += 1
+          summary[isComputed(columns.estimate_status) ? 'ok' : 'unavailable'] += 1
         } catch (error) {
           summary.failed += 1
           onProgress(listing.id, error)

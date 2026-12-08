@@ -4,7 +4,7 @@ from pathlib import Path
 
 import joblib
 
-from preparation import clean
+from preparation import clean, districts
 
 from . import regles, variables
 
@@ -34,6 +34,7 @@ def estimate(listing, bundle):
         return {"available": False, "reason": UNCOVERED_GOVERNORATE}
 
     value = float(bundle["modele"].predict(variables.from_listing(listing, bundle["quartiers"]))[0])
+    district = variables.district_of(listing["region"], listing.get("district"), bundle["quartiers"])
     factors = card["fourchette"]
     result = {
         "available": True,
@@ -42,6 +43,8 @@ def estimate(listing, bundle):
         "range_high": round(value * factors[1]),
         "price_gap_pct": None,
         "price_flag": None,
+        # Faux : le quartier saisi est rangé dans « Autre » (peu représenté) ; None : aucun quartier saisi
+        "district_known": None if district == districts.UNKNOWN else district != districts.OTHER,
     }
     price = listing.get("price")
     if price:

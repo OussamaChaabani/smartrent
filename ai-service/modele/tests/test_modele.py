@@ -178,6 +178,9 @@ def test_estimate(study):
     assert found["range_low"] < found["estimated_price"] < found["range_high"]
     assert found["price_flag"] == "high" and found["price_gap_pct"] > 50
     assert estimer.estimate({**listing, "price": None}, bundle)["price_flag"] is None
+    assert found["district_known"] is True
+    assert estimer.estimate({**listing, "district": "Quartier inconnu"}, bundle)["district_known"] is False
+    assert estimer.estimate({**listing, "district": ""}, bundle)["district_known"] is None
     assert estimer.estimate({**listing, "region": "Gabès"}, bundle)["reason"] == estimer.UNCOVERED_GOVERNORATE
     assert estimer.estimate({**listing, "property_type": "colocation"}, bundle)["reason"] == estimer.UNCOVERED_TYPE
 

@@ -1,5 +1,5 @@
 import { PRICE_FLAGS, findOption } from '../constants/options'
-import { estimateLabel, estimateState, rangeText, unavailableText } from '../lib/estimate'
+import { RARE_DISTRICT_TEXT, estimateLabel, estimateState, isRareDistrict, rangeText, unavailableText } from '../lib/estimate'
 import { formatGap, formatPrice } from '../lib/format'
 import './PriceAnalysis.css'
 
@@ -48,6 +48,7 @@ export default function PriceAnalysis({ listing }) {
               Aucun équipement n’est indiqué dans cette annonce : l’estimation est moins fiable{listing.is_owner ? ' ; cochez les équipements dans « Mes annonces » pour l’améliorer' : ''}.
             </p>
           )}
+          {isRareDistrict(listing) && <p className="ui-note">{RARE_DISTRICT_TEXT}</p>}
           {!listing.district?.trim() && (
             <p className="ui-note">
               Aucun quartier n’est indiqué dans cette annonce : l’estimation est moins précise{listing.is_owner ? ' ; précisez le quartier dans « Mes annonces » pour l’améliorer' : ''}.

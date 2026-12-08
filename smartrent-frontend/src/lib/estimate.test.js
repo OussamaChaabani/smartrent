@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { estimateLabel, estimateNotice, estimateState, rangeText, unavailableText } from './estimate'
+import { estimateLabel, estimateNotice, estimateState, isRareDistrict, rangeText, unavailableText } from './estimate'
 
 describe('estimation', () => {
   it.each([
     [{ estimate_status: 'ok', estimated_price: 800 }, 'ok'],
+    [{ estimate_status: 'ok_quartier_peu_represente', estimated_price: 800 }, 'ok'],
     [{ estimate_status: 'type_non_couvert', estimated_price: null }, 'unavailable'],
     [{ estimate_status: null, estimated_price: 800 }, 'test'],
     [{ estimate_status: null, estimated_price: null }, 'pending'],
@@ -31,5 +32,14 @@ describe('estimation', () => {
     expect(estimateNotice({ estimate_status: 'ok', estimated_price: 800, estimate_low: 650, estimate_high: 990 })).toMatch(/Prix estimé par l’IA : .*800.*fourchette/)
     expect(estimateNotice({ estimate_status: 'type_non_couvert' })).toMatch(/non disponible/)
     expect(estimateNotice({ estimate_status: null, estimated_price: null })).toBe('')
+  })
+})
+
+describe('quartier peu représenté', () => {
+  const rare = { estimate_status: 'ok_quartier_peu_represente', estimated_price: 800 }
+  it('signale une estimation moins précise', () => {
+    expect(isRareDistrict(rare)).toBe(true)
+    expect(isRareDistrict({ estimate_status: 'ok', estimated_price: 800 })).toBe(false)
+    expect(estimateNotice(rare)).toMatch(/peu représenté.*moins précise/)
   })
 })

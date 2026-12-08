@@ -59,6 +59,15 @@ def test_predict_estimates(client):
     assert body["price_gap_pct"] == 33.3 and body["price_flag"] == "ok"
 
 
+def test_predict_tells_whether_the_district_is_known(client):
+    known = client.post("/predict", json=LISTING, headers=HEADERS).json()
+    unknown = client.post("/predict", json={**LISTING, "district": "Le Bardo"}, headers=HEADERS).json()
+    blank = client.post("/predict", json={**LISTING, "district": None}, headers=HEADERS).json()
+    assert known["district_known"] is True
+    assert unknown["available"] and unknown["district_known"] is False
+    assert blank["district_known"] is None
+
+
 def test_predict_without_price_has_no_flag(client):
     body = client.post("/predict", json={**LISTING, "price": None}, headers=HEADERS).json()
     assert body["available"] and body["price_gap_pct"] is None and body["price_flag"] is None

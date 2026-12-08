@@ -30,3 +30,4 @@ class Estimate(BaseModel):
     range_high: Optional[int] = None
     price_gap_pct: Optional[float] = None
     price_flag: Optional[str] = None
+    district_known: Optional[bool] = None

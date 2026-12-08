@@ -95,7 +95,7 @@ les colonnes de la base (sans le propriétaire) et : `distance_km`, `transport_c
 À la création et à la modification d'une annonce, Express appelle le service IA (`AI_SERVICE_URL`, clé `AI_SERVICE_KEY`)
 puis enregistre le résultat avec la clé secrète Supabase (`SUPABASE_SECRET_KEY`, seul endroit où elle est utilisée).
 Colonnes : `estimated_price`, `estimate_low`, `estimate_high`, `price_gap_pct`, `price_flag`, `estimate_status`
-(`ok` ou la raison d'une estimation non disponible), `estimated_at` (`supabase/phase5.sql`).
+(`ok`, `ok_quartier_peu_represente` quand le quartier saisi n'est pas connu du modèle, ou la raison d'une estimation non disponible), `estimated_at` (`supabase/phase5.sql`).
 Sans les deux clés, l'estimation est désactivée ; si le service IA est arrêté, l'annonce est quand même enregistrée.
 
 ## Calculs

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { EQUIPMENTS, LISTING_ROOMS, PROPERTY_TYPES, REGIONS } from '../constants/options'
-import { estimateLabel, estimateState, rangeText, unavailableText } from '../lib/estimate'
+import { RARE_DISTRICT_TEXT, estimateLabel, estimateState, isRareDistrict, rangeText, unavailableText } from '../lib/estimate'
 import { emptyForm, formOf, toListingPayload } from '../lib/listingForm'
 import { formatPrice } from '../lib/format'
 import { CheckboxPills, SelectOptions } from './form'
@@ -24,7 +24,7 @@ function EstimateSummary({ listing }) {
         <>
           {estimateLabel(listing)} : <strong>{formatPrice(listing.estimated_price)}</strong>
           {range && <> (fourchette conseillée : {range})</>}
-          . Elle est recalculée quand vous enregistrez des modifications.
+          . Elle est recalculée quand vous enregistrez des modifications.{isRareDistrict(listing) && ` ${RARE_DISTRICT_TEXT}`}
         </>
       )}
     </p>

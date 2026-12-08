@@ -18,6 +18,11 @@ export function toAiInput(listing) {
   return Object.fromEntries(INPUT_FIELDS.filter((f) => listing[f] !== null && listing[f] !== undefined).map((f) => [f, listing[f]]))
 }
 
+// Statut d'une estimation calculée ; le second signale un quartier saisi mais peu représenté (rangé dans « Autre »)
+export const OK_STATUS = 'ok'
+export const RARE_DISTRICT_STATUS = 'ok_quartier_peu_represente'
+export const isComputed = (status) => status === OK_STATUS || status === RARE_DISTRICT_STATUS
+
 export const ESTIMATE_COLUMNS = ['estimated_price', 'estimate_low', 'estimate_high', 'price_gap_pct', 'price_flag', 'estimate_status', 'estimated_at']
 
 // Colonnes à enregistrer pour une réponse du service IA
@@ -33,7 +38,7 @@ export function toColumns(result, now = new Date()) {
     estimate_high: Math.round(result.range_high),
     price_gap_pct: result.price_gap_pct ?? null,
     price_flag: result.price_flag ?? null,
-    estimate_status: 'ok',
+    estimate_status: result.district_known === false ? RARE_DISTRICT_STATUS : OK_STATUS,
     estimated_at: estimatedAt,
   }
 }

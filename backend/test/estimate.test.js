@@ -20,6 +20,9 @@ describe('domaine', () => {
     expect(toColumns(OK, NOW)).toMatchObject({ estimated_price: 812, estimate_low: 650, estimate_high: 991, estimate_status: 'ok', estimated_at: NOW.toISOString() })
   })
   it('garde la raison d’une estimation non disponible', () => {
+    expect(toColumns({ ...OK, district_known: true }, NOW).estimate_status).toBe('ok')
+    expect(toColumns({ ...OK, district_known: null }, NOW).estimate_status).toBe('ok')
+    expect(toColumns({ ...OK, district_known: false }, NOW)).toMatchObject({ estimate_status: 'ok_quartier_peu_represente', estimated_price: 812 })
     expect(toColumns(NO, NOW)).toMatchObject({ estimated_price: null, price_flag: null, estimate_status: 'type_non_couvert' })
   })
   it('détecte l’absence d’équipement', () => {

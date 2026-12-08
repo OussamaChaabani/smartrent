@@ -2,10 +2,17 @@
 import { ESTIMATE_LABEL, ESTIMATE_TEST_LABEL, ESTIMATE_UNAVAILABLE } from '../constants/options'
 import { formatPrice } from './format'
 
+const RARE_DISTRICT_STATUS = 'ok_quartier_peu_represente'
+const OK_STATUSES = ['ok', RARE_DISTRICT_STATUS]
+
+// Le quartier saisi est rangé dans « Autre » : l'estimation est moins précise
+export const isRareDistrict = (listing) => listing.estimate_status === RARE_DISTRICT_STATUS && listing.estimated_price != null
+export const RARE_DISTRICT_TEXT = 'Ce quartier est peu représenté dans nos données : estimation moins précise.'
+
 // 'ok' : estimation du modèle · 'unavailable' : le modèle ne couvre pas ce logement
 // 'test' : ancienne valeur de test, jamais recalculée · 'pending' : pas encore calculée
 export function estimateState(listing) {
-  if (listing.estimate_status === 'ok' && listing.estimated_price != null) return 'ok'
+  if (OK_STATUSES.includes(listing.estimate_status) && listing.estimated_price != null) return 'ok'
   if (listing.estimate_status) return 'unavailable'
   return listing.estimated_price != null ? 'test' : 'pending'
 }
@@ -25,7 +32,8 @@ export function estimateNotice(listing) {
   const state = estimateState(listing)
   if (state === 'ok') {
     const range = rangeText(listing)
-    return `${estimateLabel(listing)} : ${formatPrice(listing.estimated_price)}${range ? ` (fourchette conseillée : ${range})` : ''}.`
+    const text = `${estimateLabel(listing)} : ${formatPrice(listing.estimated_price)}${range ? ` (fourchette conseillée : ${range})` : ''}.`
+    return isRareDistrict(listing) ? `${text} ${RARE_DISTRICT_TEXT}` : text
   }
   return state === 'unavailable' ? unavailableText(listing) : ''
 }
