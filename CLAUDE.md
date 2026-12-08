@@ -126,6 +126,10 @@ Ordre décidé : 0 (quartier peu représenté), 6A carte, 6B dashboard ; 6C phot
   (quartier) sont regroupées en un repère avec leur nombre (`lib/mapPoints.js`) ; fenêtre cliquable vers les fiches. Le contexte
   de l'API renvoie `place_lat` / `place_lng` (lieu du profil, repère bleu). Recherche : carte = annonces de la liste ; fiche : une annonce.
 
+- 6B : dashboard vérifié contre la base avec le compte de test (consultations, favoris, comparaisons, loyers par quartier, budget,
+  recommandations, activité : tout concorde). Loyers moyens : colocations exclues (prix par chambre), un même quartier de deux
+  gouvernorats donne deux lignes, le nombre d'annonces est indiqué. Phase 6 : 6A et 6B faites, 6C (photos) après le multilingue.
+
 ## Collecte de données (avant la phase 5)
 - `ai-service/scraping/` : annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026,
   600 au plus, 100 par gouvernorat) ; déduplication entre sites : `python -m scraping.dedup` (voir son README).

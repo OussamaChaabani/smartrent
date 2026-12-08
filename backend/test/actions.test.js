@@ -229,6 +229,19 @@ describe('tableau de bord', () => {
     ])
   })
 
+  it('sépare un même quartier de deux gouvernorats et ignore les colocations', () => {
+    const rows = [
+      { district: 'Centre', region: 'Sfax', price: 400 },
+      { district: 'Centre', region: 'Sousse', price: 600 },
+      { district: 'Centre', region: 'Sousse', price: 800, property_type: 'colocation' },
+      { district: 'Seul', region: 'Sfax', price: 300, property_type: 'colocation' },
+    ]
+    expect(rentsByDistrict(rows)).toEqual([
+      { district: 'Centre (Sfax)', average: 400, count: 1 },
+      { district: 'Centre (Sousse)', average: 600, count: 1 },
+    ])
+  })
+
   it('peut indiquer un dépassement de budget', () => {
     expect(budgetSummary(400, [{ price: 480, total_cost: 520 }]).margin).toBe(-120)
   })

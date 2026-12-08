@@ -3,15 +3,26 @@ import { DASHBOARD } from '../config/dashboard.js'
 
 const average = (values) => Math.round(values.reduce((sum, v) => sum + v, 0) / values.length)
 
-// Loyer moyen par quartier, du moins cher au plus cher
+// Loyer moyen par quartier, du moins cher au plus cher. Un même nom de quartier dans deux gouvernorats
+// donne deux lignes (le gouvernorat est ajouté au nom) ; une colocation, au prix par chambre, n'est pas
+// comparable à un logement entier et n'entre pas dans la moyenne.
 export function rentsByDistrict(listings) {
-  const districts = new Map()
-  for (const { district, price } of listings) {
-    if (!district) continue
-    districts.set(district, [...(districts.get(district) ?? []), price])
+  const places = new Map()
+  for (const { district, region, price, property_type: type } of listings) {
+    if (!district || type === 'colocation') continue
+    const key = `${region ?? ''}|${district}`
+    const place = places.get(key) ?? { district, region, prices: [] }
+    place.prices.push(price)
+    places.set(key, place)
   }
-  return [...districts]
-    .map(([district, prices]) => ({ district, average: average(prices), count: prices.length }))
+  const regionsOf = new Map()
+  for (const { district, region } of places.values()) regionsOf.set(district, (regionsOf.get(district) ?? 0) + (region ? 1 : 0))
+  return [...places.values()]
+    .map(({ district, region, prices }) => ({
+      district: regionsOf.get(district) > 1 ? `${district} (${region})` : district,
+      average: average(prices),
+      count: prices.length,
+    }))
     .sort((a, b) => b.count - a.count || a.district.localeCompare(b.district, 'fr'))
     .slice(0, DASHBOARD.districtsShown)
     .sort((a, b) => a.average - b.average)
