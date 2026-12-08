@@ -190,8 +190,8 @@ Les tests de chaque partie sont écrits avec elle ; le rapport et la documentati
    - onglet de `/login` lu depuis l'URL, barre de navigation réduite pour les visiteurs, appel à l'action de l'accueil adapté aux personnes connectées.
 2. Nettoyage du frontend : composants réutilisables, CSS organisé, responsive mobile, états de chargement et d'erreur, listes (régions, etc.) centralisées.
 3. Backend Express : routes, vérification du JWT Supabase, annonces et filtres, score de compatibilité avec explication, coût global, favoris, profil, CRUD annonces, dashboard.
-   - À traiter : la politique RLS `listings_update_owner` (et l'insertion) laisse un propriétaire écrire `estimated_price`, `price_gap_pct`, `price_flag` et `source` directement via Supabase.
-   - À traiter : `handle_new_user` n'enregistre pas le statut choisi à l'inscription (perdu si la confirmation par e-mail est activée).
+   - Réglé dans `supabase/phase3.sql` : un propriétaire n'écrit plus `estimated_price`, `price_gap_pct`, `price_flag`, `source` (droits par colonne) ; une estimation redevient vide si le logement ou le loyer change (trigger).
+   - Réglé en 3A : `handle_new_user` (`phase3.sql`) enregistre le statut choisi à l'inscription, et le frontend l'envoie (`signUp`) ; testé avec un compte « travailleur ».
 4. Raccordement du frontend à l'API (fin des données fictives).
 5. IA : collecte et nettoyage des données, Linear Regression / Random Forest / Gradient Boosting / XGBoost comparés via MAE / RMSE / R², détection d'anomalies, FastAPI.
    - Le gouvernorat est une variable du modèle de prix (données de toute la Tunisie).
