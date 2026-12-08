@@ -17,7 +17,7 @@ function checkPublishable(listing) {
 const withBedrooms = (values) =>
   values.bedrooms === undefined && values.rooms !== undefined ? { ...values, bedrooms: values.rooms } : values
 
-export function createOwnListingService({ listings, profiles }) {
+export function createOwnListingService({ listings, profiles, estimator = null }) {
   // 404 si l'annonce n'est pas visible, 403 si elle appartient à quelqu'un d'autre
   async function owned(auth, id) {
     const listing = await listings.findById(auth, id)
@@ -26,6 +26,17 @@ export function createOwnListingService({ listings, profiles }) {
       throw new HttpError(403, 'not_owner', 'Cette annonce ne vous appartient pas.')
     }
     return listing
+  }
+
+  // L'estimation ne bloque jamais l'enregistrement : en cas d'échec l'annonce reste sans estimation
+  async function withEstimate(listing, changes) {
+    if (!estimator || !estimator.needsRefresh(listing, changes)) return listing
+    try {
+      return { ...listing, ...(await estimator.refresh(listing)) }
+    } catch (error) {
+      console.warn(`Estimation impossible (annonce ${listing.id}) : ${error.message}`)
+      return listing
+    }
   }
 
   return {
@@ -45,7 +56,7 @@ export function createOwnListingService({ listings, profiles }) {
       checkPublishable(values)
       // L'annonce est liée au profil : il est créé s'il manque
       await profiles.get(auth)
-      return { listing: present(await listings.insert(auth, withBedrooms(values))) }
+      return { listing: present(await withEstimate(await listings.insert(auth, withBedrooms(values)))) }
     },
 
     async update(auth, id, changes) {
@@ -53,7 +64,7 @@ export function createOwnListingService({ listings, profiles }) {
       checkPublishable({ ...current, ...changes })
       const updated = await listings.update(auth, id, withBedrooms(changes))
       if (!updated) throw listingNotFound()
-      return { listing: present(updated) }
+      return { listing: present(await withEstimate(updated, changes)) }
     },
 
     async remove(auth, id) {

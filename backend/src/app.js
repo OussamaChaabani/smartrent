@@ -25,7 +25,7 @@ import { createListingService } from './services/listing.service.js'
 import { createOwnListingService } from './services/ownListing.service.js'
 import { createProfileService } from './services/profile.service.js'
 
-export function createApp({ verifyClaims, repositories, corsOrigins }) {
+export function createApp({ verifyClaims, repositories, corsOrigins, estimator = null }) {
   const app = express()
   app.use(helmet())
   app.use(cors({ origin: corsOrigins }))
@@ -35,7 +35,7 @@ export function createApp({ verifyClaims, repositories, corsOrigins }) {
 
   const authenticated = requireAuth(verifyClaims)
   const profiles = createProfileService(repositories.profiles)
-  const dependencies = { ...repositories, profiles }
+  const dependencies = { ...repositories, profiles, estimator }
 
   const comparison = createComparisonService(dependencies)
   const listing = createListingController(

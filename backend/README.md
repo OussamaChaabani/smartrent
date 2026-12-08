@@ -20,6 +20,7 @@ cp .env.example .env   # puis remplir .env
 | `npm start` | Lance l'API |
 | `npm test` | Tests automatiques, sans connexion à Supabase |
 | `npm run essai` | Vérifie l'API et les protections de la base avec le compte de test de `.env` |
+| `npm run recalcul` | Recalcule l'estimation de toutes les annonces (service IA lancé, clés dans `.env`) |
 
 ## Organisation
 ```
@@ -89,6 +90,13 @@ La recherche examine au plus 1000 annonces.
 Les annonces renvoyées par la recherche, la fiche, la comparaison, les favoris et le tableau de bord contiennent
 les colonnes de la base (sans le propriétaire) et : `distance_km`, `transport_cost_est`, `charges_est`,
 `total_cost`, `compatibility`, `is_favorite`, `is_owner`, `position_precision`, `published_days_ago`.
+
+## Estimation du loyer (phase 5D)
+À la création et à la modification d'une annonce, Express appelle le service IA (`AI_SERVICE_URL`, clé `AI_SERVICE_KEY`)
+puis enregistre le résultat avec la clé secrète Supabase (`SUPABASE_SECRET_KEY`, seul endroit où elle est utilisée).
+Colonnes : `estimated_price`, `estimate_low`, `estimate_high`, `price_gap_pct`, `price_flag`, `estimate_status`
+(`ok` ou la raison d'une estimation non disponible), `estimated_at` (`supabase/phase5.sql`).
+Sans les deux clés, l'estimation est désactivée ; si le service IA est arrêté, l'annonce est quand même enregistrée.
 
 ## Calculs
 - **Score** (`src/domain/score.js`, réglages dans `src/config/scoring.js`) : moyenne pondérée par les poids du profil

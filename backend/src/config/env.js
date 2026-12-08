@@ -26,5 +26,15 @@ export function readConfig(env = process.env) {
     .map((origin) => origin.trim())
     .filter(Boolean)
 
-  return { supabaseUrl, supabaseKey, port, corsOrigins }
+  // Estimation par l'IA : facultative, active seulement si la clé secrète et la clé du service IA sont là
+  const secretKey = env.SUPABASE_SECRET_KEY?.trim()
+  const aiKey = env.AI_SERVICE_KEY?.trim()
+  if (secretKey && !secretKey.startsWith('sb_secret_')) {
+    throw new Error('SUPABASE_SECRET_KEY doit être la clé secrète (sb_secret_…).')
+  }
+  const estimation = secretKey && aiKey
+    ? { secretKey, ai: { url: env.AI_SERVICE_URL?.trim() || 'http://127.0.0.1:8000', key: aiKey } }
+    : null
+
+  return { supabaseUrl, supabaseKey, port, corsOrigins, estimation }
 }
