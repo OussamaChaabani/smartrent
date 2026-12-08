@@ -23,4 +23,6 @@ La base de données, l'authentification et le stockage sont assurés par Supabas
 L'application a besoin des deux serveurs, chacun dans son terminal :
 `npm run dev` dans `backend/`, puis `npm run dev` dans `smartrent-frontend/`.
 
+Déploiement (Vercel, Render, conteneur unique Express + IA) : voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+
 Voir [smartrent-frontend/README.md](smartrent-frontend/README.md) et [backend/README.md](backend/README.md).

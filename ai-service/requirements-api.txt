@@ -1,0 +1,10 @@
+# Dépendances du service d'estimation seul (image de déploiement). Mêmes versions que requirements.txt :
+# la version de scikit-learn doit être celle du modèle (modele_prix.json), sinon le service refuse de démarrer.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+fastapi==0.165.2
+uvicorn==0.56.0
+python-dotenv==1.2.4

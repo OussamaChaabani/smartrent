@@ -40,6 +40,15 @@ describe('client IA', () => {
     expect(seen[0]).toBe('http://ia/predict')
     expect(seen[1].headers['X-API-Key']).toBe('k')
   })
+  it('sait si le service répond', async () => {
+    const calls = []
+    const up = createAiClient({ url: 'http://ia/', key: 'k', fetchImpl: async (url, init) => (calls.push([url, init]), { ok: true }) })
+    expect(await up.isAlive()).toBe(true)
+    expect(calls[0][0]).toBe('http://ia/health')
+    expect(calls[0][1].headers).toBeUndefined()
+    expect(await createAiClient({ url: 'http://ia', key: 'k', fetchImpl: reply(503, {}) }).isAlive()).toBe(false)
+    expect(await createAiClient({ url: 'http://ia', key: 'k', fetchImpl: async () => { throw new Error('refus') } }).isAlive()).toBe(false)
+  })
   it.each([[reply(503, {})], [reply(200, { x: 1 })], [async () => { throw new Error('refus') }]])('échoue proprement', async (fetchImpl) => {
     await expect(createAiClient({ url: 'http://ia', key: 'k', fetchImpl }).predict({})).rejects.toThrow(/Service IA/)
   })

@@ -1,6 +1,9 @@
 # Données collectées : jamais versionnées
 data/raw/
 data/clean/
-# Modèle entraîné : reconstruit par « python -m modele.train »
-models/
+# Modèle entraîné : reconstruit par « python -m modele.train ». Seuls le modèle et sa fiche sont versionnés
+# (fichiers dérivés, sans donnée brute) : l'image de déploiement les embarque.
+models/*
+!models/modele_prix.joblib
+!models/modele_prix.json
 .pytest_cache/

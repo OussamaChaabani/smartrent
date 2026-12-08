@@ -1,6 +1,7 @@
 import { Router } from 'express'
-import { getHealth } from '../controllers/health.controller.js'
+import { createHealthController } from '../controllers/health.controller.js'
 
-export function healthRoutes() {
-  return Router().get('/', getHealth)
+// checkAi : fonction asynchrone (vrai si le service IA répond) ou null quand l'estimation est désactivée
+export function healthRoutes(checkAi = null) {
+  return Router().get('/', createHealthController(checkAi))
 }

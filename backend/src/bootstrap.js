@@ -11,9 +11,8 @@ import { createEstimator } from './services/estimate.service.js'
 
 export function buildApp(config) {
   const gateway = createSupabaseGateway(config)
-  const estimator = config.estimation
-    ? createEstimator({ ai: createAiClient(config.estimation.ai), estimates: createEstimateRepository(gateway) })
-    : null
+  const ai = config.estimation ? createAiClient(config.estimation.ai) : null
+  const estimator = ai ? createEstimator({ ai, estimates: createEstimateRepository(gateway) }) : null
   return createApp({
     verifyClaims: gateway.verifyClaims,
     repositories: {
@@ -23,6 +22,7 @@ export function buildApp(config) {
       comparisons: createComparisonRepository(gateway),
     },
     estimator,
+    checkAi: ai ? ai.isAlive : null,
     corsOrigins: config.corsOrigins,
   })
 }

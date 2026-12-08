@@ -119,11 +119,13 @@ export function testApp({
   favorites = fakeFavorites(),
   comparisons = fakeComparisons(),
   estimator = null,
+  checkAi = null,
 } = {}) {
   return createApp({
     verifyClaims,
     repositories: { profiles, listings, favorites, comparisons },
     corsOrigins: [ORIGIN],
     estimator,
+    checkAi,
   })
 }

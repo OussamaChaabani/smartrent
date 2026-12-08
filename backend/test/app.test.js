@@ -8,7 +8,15 @@ describe('routes publiques', () => {
   it('répond sur /api/health sans connexion', async () => {
     const res = await request(testApp()).get('/api/health')
     expect(res.status).toBe(200)
-    expect(res.body).toEqual({ status: 'ok' })
+    expect(res.body).toEqual({ status: 'ok', ai: 'non_configuree' })
+  })
+
+  it('signale l’état du service IA sans jamais échouer', async () => {
+    const up = await request(testApp({ checkAi: async () => true })).get('/api/health')
+    const down = await request(testApp({ checkAi: async () => false })).get('/api/health')
+    expect(up.body).toEqual({ status: 'ok', ai: 'ok' })
+    expect(down.status).toBe(200)
+    expect(down.body).toEqual({ status: 'ok', ai: 'injoignable' })
   })
 
   it('renvoie une erreur JSON pour une adresse inconnue', async () => {

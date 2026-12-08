@@ -1,0 +1,27 @@
+# Plan Render (Blueprint) : un seul service web, construit avec le Dockerfile de la racine.
+# Les valeurs secrètes ne sont jamais écrites ici : « sync: false » = à saisir dans le tableau de bord.
+services:
+  - type: web
+    name: smartrent-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      # Adresse du frontend sur Vercel (sans « / » final), à renseigner une fois le frontend déployé
+      - key: CORS_ORIGIN
+        sync: false
+      # Clé partagée entre Express et le service IA : générée par Render, jamais à recopier
+      - key: AI_SERVICE_KEY
+        generateValue: true
+      - key: AI_SERVICE_URL
+        value: http://127.0.0.1:8000

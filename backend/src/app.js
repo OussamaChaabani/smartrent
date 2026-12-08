@@ -25,13 +25,13 @@ import { createListingService } from './services/listing.service.js'
 import { createOwnListingService } from './services/ownListing.service.js'
 import { createProfileService } from './services/profile.service.js'
 
-export function createApp({ verifyClaims, repositories, corsOrigins, estimator = null }) {
+export function createApp({ verifyClaims, repositories, corsOrigins, estimator = null, checkAi = null }) {
   const app = express()
   app.use(helmet())
   app.use(cors({ origin: corsOrigins }))
   app.use(express.json({ limit: '100kb' }))
 
-  app.use('/api/health', healthRoutes())
+  app.use('/api/health', healthRoutes(checkAi))
 
   const authenticated = requireAuth(verifyClaims)
   const profiles = createProfileService(repositories.profiles)

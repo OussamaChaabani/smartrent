@@ -130,6 +130,13 @@ Ordre décidé : 0 (quartier peu représenté), 6A carte, 6B dashboard ; 6C phot
   recommandations, activité : tout concorde). Loyers moyens : colocations exclues (prix par chambre), un même quartier de deux
   gouvernorats donne deux lignes, le nombre d'annonces est indiqué. Phase 6 : 6A et 6B faites, 6C (photos) après le multilingue.
 
+## Déploiement (phase 8, préparé tôt)
+Frontend sur Vercel ; Express + service IA dans un seul conteneur sur Render gratuit (réveil avant la soutenance) ; Azure for
+Students en secours (même conteneur). Voir `DEPLOIEMENT.md`, `Dockerfile`, `deploy/start.sh`, `render.yaml`,
+`smartrent-frontend/vercel.json`, `ai-service/requirements-api.txt`. Le modèle (`modele_prix.joblib` + `.json`) est versionné
+(fichier dérivé, sans donnée brute) ; scikit-learn est fixé à la version du modèle. `GET /api/health` : 200 avec l'état de l'IA.
+Docker n'est pas installé sur l'ordinateur de l'utilisateur : Render construit l'image (non testée en local).
+
 ## Collecte de données (avant la phase 5)
 - `ai-service/scraping/` : annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026,
   600 au plus, 100 par gouvernorat) ; déduplication entre sites : `python -m scraping.dedup` (voir son README).

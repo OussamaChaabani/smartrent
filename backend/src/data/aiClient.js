@@ -1,9 +1,20 @@
 // Appel du service IA (FastAPI), jamais depuis le frontend
 const TIMEOUT_MS = 5000
+const HEALTH_TIMEOUT_MS = 2000
 
 export function createAiClient({ url, key, fetchImpl = fetch }) {
   const base = url.replace(/\/+$/, '')
   return {
+    // Le service répond-il ? (GET /health est libre, sans clé)
+    async isAlive() {
+      try {
+        const response = await fetchImpl(`${base}/health`, { signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS) })
+        return response.ok
+      } catch {
+        return false
+      }
+    },
+
     async predict(input) {
       let response
       try {

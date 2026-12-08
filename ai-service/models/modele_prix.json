@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "algorithme": "Gradient Boosting",
+  "reglages": {
+    "n_estimators": 400,
+    "learning_rate": 0.08,
+    "max_depth": 2
+  },
+  "lignes": 1513,
+  "mesures_test": {
+    "mae": 382.6685114553367,
+    "rmse": 699.4032194013578,
+    "r2": 0.674399385820937,
+    "mdape": 0.18592802996665514
+  },
+  "mesure_test_note": "mesurées sur un modèle entraîné sans le jeu de test",
+  "fourchette": [
+    0.8072113252400506,
+    1.2223153230494117
+  ],
+  "seuils_atypiques": {
+    "haut": 0.5,
+    "bas": 0.35
+  },
+  "gouvernorats_couverts": [
+    "Tunis",
+    "Nabeul",
+    "Ariana",
+    "Sousse",
+    "Monastir",
+    "Mahdia",
+    "Ben Arous",
+    "Sfax",
+    "Bizerte",
+    "Manouba"
+  ],
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
