@@ -16,7 +16,7 @@ const FEATURES = [
   },
   {
     title: ESTIMATE_LABEL,
-    text: 'Le loyer attendu est comparé au prix de l’annonce. L’estimation par un modèle de Machine Learning arrive prochainement.',
+    text: 'Le loyer attendu est comparé au prix de l’annonce. Le prix est estimé par un modèle de Machine Learning entraîné sur des annonces de plusieurs gouvernorats.',
     icon: <><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="8.5" r="1.3" /></>,
   },
   {

@@ -112,9 +112,15 @@ export const DISTANCE_RANGE = { min: 1, max: 30, step: 1 }
 
 export const MIN_PASSWORD_LENGTH = 6
 
-// Les estimations actuelles sont inventées pour les tests : à remplacer quand le modèle
-// de la phase 5 les calculera
-export const ESTIMATE_LABEL = 'Prix estimé (données de test)'
+// Estimation du modèle de la phase 5 ; une annonce jamais recalculée garde sa valeur de test
+export const ESTIMATE_LABEL = 'Prix estimé par l’IA'
+export const ESTIMATE_TEST_LABEL = 'Prix estimé (données de test)'
+// Raison renvoyée par le service IA quand il ne couvre pas le logement
+export const ESTIMATE_UNAVAILABLE = {
+  type_non_couvert: 'Estimation non disponible pour ce type de logement (colocation, foyer).',
+  gouvernorat_non_couvert: 'Estimation non disponible pour ce gouvernorat : pas assez de données.',
+  default: 'Estimation non disponible pour ce logement.',
+}
 
 export const findOption = (options, value) => options.find((o) => o.value === value)
 export const labelOf = (options, value) => findOption(options, value)?.label ?? ''

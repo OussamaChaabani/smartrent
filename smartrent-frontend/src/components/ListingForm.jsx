@@ -1,11 +1,35 @@
 import { useState } from 'react'
 import { EQUIPMENTS, LISTING_ROOMS, PROPERTY_TYPES, REGIONS } from '../constants/options'
+import { estimateLabel, estimateState, rangeText, unavailableText } from '../lib/estimate'
 import { emptyForm, formOf, toListingPayload } from '../lib/listingForm'
+import { formatPrice } from '../lib/format'
 import { CheckboxPills, SelectOptions } from './form'
 import './ListingForm.css'
 
 const CHECKBOXES = [{ column: 'furnished', label: 'Meublé' }, ...EQUIPMENTS]
 const REGION_OPTIONS = [{ value: '', label: 'Choisir un gouvernorat' }, ...REGIONS]
+
+// Équipements pris en compte par le modèle d'estimation
+const MODEL_EQUIPMENTS = ['furnished', 'parking', 'air_conditioning', 'heating', 'elevator']
+
+// Estimation enregistrée de l'annonce modifiée (recalculée à l'enregistrement)
+function EstimateSummary({ listing }) {
+  const state = estimateState(listing)
+  const range = rangeText(listing)
+  return (
+    <p className="ui-note listing-form__estimate" aria-live="polite">
+      {state === 'unavailable' && unavailableText(listing)}
+      {state === 'pending' && 'Estimation du prix : elle sera calculée à l’enregistrement.'}
+      {(state === 'ok' || state === 'test') && (
+        <>
+          {estimateLabel(listing)} : <strong>{formatPrice(listing.estimated_price)}</strong>
+          {range && <> (fourchette conseillée : {range})</>}
+          . Elle est recalculée quand vous enregistrez des modifications.
+        </>
+      )}
+    </p>
+  )
+}
 
 // Boutons selon l'annonce : le premier est l'action principale (touche Entrée)
 function actionsFor(listing) {
@@ -91,6 +115,12 @@ export default function ListingForm({ listing, region, places, onSubmit, onCance
         items={CHECKBOXES.map((e) => ({ key: e.column, label: e.label, checked: form[e.column] }))}
         onToggle={(column) => set(column, !form[column])}
       />
+      {!MODEL_EQUIPMENTS.some((column) => form[column]) && (
+        <p className="ui-hint listing-form__invite">
+          Cochez les équipements du logement (meublé, parking, climatisation, chauffage, ascenseur) : l’estimation du prix est plus fiable et ne compare pas votre loyer à un logement sans équipement.
+        </p>
+      )}
+      {listing && <EstimateSummary listing={listing} />}
       <div className="ui-field">
         <label className="ui-label" htmlFor="a-description">Description</label>
         <textarea className="ui-input listing-form__description" maxLength={3000} placeholder="Décrivez le logement" {...field('description')} />

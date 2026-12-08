@@ -43,3 +43,7 @@
     flex: 1 1 100%;
   }
 }
+.listing-form .listing-form__invite,
+.listing-form .listing-form__estimate {
+  margin: 0;
+}

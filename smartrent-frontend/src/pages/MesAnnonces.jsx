@@ -4,6 +4,7 @@ import MyListingItem from '../components/MyListingItem'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
 import { useAuth } from '../context/AuthContext'
+import { estimateNotice } from '../lib/estimate'
 import { useAsync } from '../hooks/useAsync'
 import { createListing, deleteListing, getMyListings, updateListing } from '../services/myListings'
 import { getPlaces } from '../services/places'
@@ -23,6 +24,8 @@ const SAVED = {
   draft: 'Annonce enregistrée en brouillon.',
   archived: 'Annonce retirée de la recherche.',
 }
+
+const savedMessage = (listing) => [SAVED[listing.status], estimateNotice(listing)].filter(Boolean).join(' ')
 
 function Manager({ initial, places }) {
   const { profile } = useAuth()
@@ -47,7 +50,7 @@ function Manager({ initial, places }) {
       if (Object.keys(payload).length) {
         const saved = await updateListing(editing.id, payload)
         setListings((all) => all.map((l) => (l.id === saved.id ? { ...saved, views: l.views } : l)))
-        setMessage(SAVED[saved.status])
+        setMessage(savedMessage(saved))
       } else {
         setMessage('Aucune modification à enregistrer.')
       }
@@ -57,7 +60,7 @@ function Manager({ initial, places }) {
     const created = await createListing(payload)
     // « views » reste inconnu si le comptage n'est pas disponible
     setListings((all) => [{ ...created, views: all.some((l) => l.views === null) ? null : 0 }, ...all])
-    setMessage(SAVED[created.status])
+    setMessage(savedMessage(created))
     setBlank((n) => n + 1)
   }
 

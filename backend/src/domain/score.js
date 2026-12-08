@@ -1,6 +1,7 @@
 // Score de compatibilité entre un profil et un logement, avec la raison de chaque note.
 // « code » et « params » serviront aux traductions ; « label » est le texte français.
 import { SCORING } from '../config/scoring.js'
+import { hasEquipment } from './estimate.js'
 
 const clamp = (value) => Math.max(0, Math.min(100, value))
 const number = (value) => String(value).replace('.', ',')
@@ -68,8 +69,11 @@ function equipment(listing, profile) {
 }
 
 // Aide à la décision : un écart n'est jamais présenté comme une anomalie volontaire
-function price({ price: rent, estimated_price: estimate }) {
+function price(listing) {
+  const { price: rent, estimated_price: estimate } = listing
   if (!estimate) return ignore('price', 'estimate_missing')
+  // Sans équipement indiqué, le modèle estime bas : comparer le loyer à cette estimation serait trompeur
+  if (!hasEquipment(listing)) return ignore('price', 'equipment_missing')
   const gap = (rent - estimate) / estimate
   const farBelow = gap < -SCORING.atypicalGap
   const score = farBelow ? SCORING.farBelowScore : 100 - Math.max(0, gap) * SCORING.pricePenalty

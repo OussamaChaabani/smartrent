@@ -49,7 +49,7 @@ function ListingDetail({ listing, context }) {
 
         <ScoreExplanation details={listing.compatibility.details} ignored={listing.compatibility.ignored} context={context} />
 
-        <PriceAnalysis price={listing.price} estimate={listing.estimated_price} gap={listing.price_gap_pct} flag={listing.price_flag} />
+        <PriceAnalysis listing={listing} />
 
         <section className="ui-card">
           <h2 className="ui-card__title">Description</h2>

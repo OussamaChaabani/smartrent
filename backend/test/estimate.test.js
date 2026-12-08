@@ -3,6 +3,8 @@ import { readConfig } from '../src/config/env.js'
 import { createAiClient } from '../src/data/aiClient.js'
 import { hasEquipment, toAiInput, toColumns } from '../src/domain/estimate.js'
 import { createEstimator } from '../src/services/estimate.service.js'
+import { evaluateListing } from '../src/domain/listing.js'
+import { compatibility } from '../src/domain/score.js'
 import { fakeListings, testApp, TOKEN, USER_ID } from './helpers.js'
 
 const OK = { available: true, estimated_price: 812.4, range_low: 650.2, range_high: 990.6, price_gap_pct: 10.5, price_flag: 'ok' }
@@ -114,5 +116,23 @@ describe('annonces avec estimation', () => {
   })
   it('fonctionne sans estimateur', async () => {
     expect((await run('patch', `/api/listings/${MINE.id}`, { price: 650 }, null)).res.status).toBe(200)
+  })
+})
+
+describe('annonce sans équipement indiqué', () => {
+  const base = { id: 'x', price: 900, estimated_price: 500, price_gap_pct: '80.0', price_flag: 'high', created_at: '2026-12-01T00:00:00Z' }
+  const profile = { budget_max: 1000 }
+
+  it('ne présente pas « au-dessus de l’estimation »', () => {
+    const view = evaluateListing(base, profile, 'u')
+    expect(view).toMatchObject({ price_flag: null, price_gap_pct: null, equipment_declared: false, estimated_price: 500 })
+  })
+  it('garde le drapeau quand un équipement est coché', () => {
+    const view = evaluateListing({ ...base, parking: true }, profile, 'u')
+    expect(view).toMatchObject({ price_flag: 'high', price_gap_pct: 80, equipment_declared: true })
+  })
+  it('n’entre pas dans le score', () => {
+    const { ignored } = compatibility(base, profile, null)
+    expect(ignored).toContainEqual({ key: 'price', reason: 'equipment_missing' })
   })
 })

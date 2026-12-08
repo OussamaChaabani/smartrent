@@ -1,6 +1,7 @@
 // Annonce telle que renvoyée par l'API : données de la base et valeurs calculées pour ce profil
 import { findDistrict } from '../constants/places.js'
 import { monthlyCost } from './cost.js'
+import { hasEquipment } from './estimate.js'
 import { distanceKm, hasCoordinates } from './geo.js'
 import { compatibility } from './score.js'
 
@@ -31,10 +32,16 @@ export function evaluateListing(listing, profile, userId, now = Date.now()) {
   const km = origin && position.position_precision ? distanceKm(origin, position) : null
   const created = Date.parse(listing.created_at)
 
+  // Sans équipement indiqué, l'estimation est basse : « au-dessus de l'estimation » serait trompeur
+  const equipmentDeclared = hasEquipment(listing)
+  const hideGap = !equipmentDeclared && listing.price_flag === 'high'
+
   return {
     ...fields,
     ...position,
-    price_gap_pct: listing.price_gap_pct == null ? null : Number(listing.price_gap_pct),
+    equipment_declared: equipmentDeclared,
+    price_flag: hideGap ? null : listing.price_flag,
+    price_gap_pct: listing.price_gap_pct == null || hideGap ? null : Number(listing.price_gap_pct),
     distance_km: km,
     ...monthlyCost(listing, km),
     compatibility: compatibility(listing, profile, km),

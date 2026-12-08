@@ -106,12 +106,12 @@ describe('score de compatibilité', () => {
     expect(detail(score({ surface }), 'surface').score).toBe(expected)
   })
 
-  it.each([[200, 70], [349, 70], [350, 100], [400, 100], [500, 100], [650, 40], [750, 0]])('prix %s DT pour 500 estimés → %s', (price, expected) => {
-    expect(detail(score({ price, estimated_price: 500 }), 'price').score).toBe(expected)
+  it.each([[200, 70], [324, 70], [325, 100], [400, 100], [500, 100], [650, 40], [750, 0]])('prix %s DT pour 500 estimés → %s', (price, expected) => {
+    expect(detail(score({ price, estimated_price: 500, furnished: true }), 'price').score).toBe(expected)
   })
 
   it('présente un écart de prix sans accuser', () => {
-    const labels = [200, 460, 500, 700].map((price) => detail(score({ price, estimated_price: 500 }), 'price').label)
+    const labels = [200, 460, 500, 700].map((price) => detail(score({ price, estimated_price: 500, furnished: true }), 'price').label)
     expect(labels[0]).toContain('à vérifier')
     expect(labels.join(' ')).not.toMatch(/fraude|arnaque|suspect/i)
   })

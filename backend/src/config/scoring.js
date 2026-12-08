@@ -11,7 +11,8 @@ export const SCORING = {
   // Au-delà de cet écart, le libellé parle d'un prix différent de l'estimation
   priceTolerance: 0.05,
   // Loyer inférieur de plus de cette proportion à l'estimation : à vérifier, note réduite
-  atypicalGap: 0.3,
+  // (même seuil que le drapeau « low » du modèle de la phase 5B)
+  atypicalGap: 0.35,
   farBelowScore: 70,
   // Seuils d'appréciation d'une note
   goodFrom: 80,

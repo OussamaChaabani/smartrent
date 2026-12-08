@@ -107,9 +107,9 @@ Décisions de la phase 4 :
 - Cartes remplacées par un encadré « Carte bientôt disponible » jusqu'à la phase 6.
 - Comparaison de 2 à 4 logements, sélection gardée dans le navigateur.
 - Bouton « Contacter l'annonceur » retiré (aucune information de contact en base).
-- Prix conseillé par l'IA masqué jusqu'à la phase 5, photos jusqu'à la phase 6.
-- Jusqu'au modèle de la phase 5, les estimations s'affichent « Prix estimé (données de test) »
-  (`ESTIMATE_LABEL` dans `constants/options.js`) : ne rien attribuer à l'IA avant.
+- Photos masquées jusqu'à la phase 6.
+- Une annonce jamais recalculée par le modèle garde « Prix estimé (données de test) » (`ESTIMATE_TEST_LABEL`) ;
+  les autres affichent « Prix estimé par l'IA » (`lib/estimate.js`).
 - Graphique du dashboard renommé « Loyers moyens par quartier ».
 - Filtres de recherche conservés dans l’adresse de la page ; seuls les filtres choisis excluent des annonces.
 - Le lieu et le budget saisis sur l’accueil sont enregistrés dans le profil.
@@ -139,7 +139,12 @@ Décisions de la phase 4 :
 - 5C : `ai-service/api/` (voir son README), `python -m api` ; `GET /health` libre, `POST /predict` avec la clé partagée
   `AI_SERVICE_KEY` (`ai-service/.env`, générée par `python -m api.genere_cle`), 127.0.0.1:8000 ; refus d'un modèle d'une autre
   version de scikit-learn. Tests : `.venv\Scripts\python -m pytest scraping preparation modele api`.
-- 5D : la clé secrète Supabase sera ajoutée par l'utilisateur dans `backend/.env`.
+- 5D : Express appelle le service IA à la création et à la modification d'une annonce et enregistre l'estimation avec la clé
+  secrète Supabase (ajoutée par l'utilisateur dans `backend/.env`, avec `AI_SERVICE_KEY`). `supabase/phase5.sql` ajoute
+  `estimate_low`, `estimate_high`, `estimate_status` (`ok` ou raison d'indisponibilité), `estimated_at`. `npm run recalcul`
+  (dans `backend/`) recalcule toutes les annonces. Un échec du service IA n'empêche jamais l'enregistrement.
+  Sans équipement coché, « au-dessus de l'estimation » n'est pas affiché et le critère prix est ignoré du score
+  (`equipment_missing`) ; `SCORING.atypicalGap` = 0,35 comme le drapeau `low` du modèle.
 - 5A : `ai-service/preparation/` (voir son README) ; `data/clean/` n'est jamais versionné, `ai-service/rapport/`
   ne contient que des chiffres agrégés. Installation : `requirements-dev.txt` ;
   tests : `.venv\Scripts\python -m pytest scraping preparation modele`.

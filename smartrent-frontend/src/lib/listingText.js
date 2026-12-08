@@ -35,6 +35,7 @@ export function ignoredText({ key, reason }, context) {
     surface_missing: 'la superficie n’est pas indiquée',
     no_preference: 'votre profil n’exprime aucun souhait',
     estimate_missing: 'aucune estimation du prix pour le moment',
+    equipment_missing: 'aucun équipement n’est indiqué, l’estimation serait trop basse',
   }
   return `${CRITERIA[key] ?? key} : ${reasons[reason] ?? 'donnée indisponible'}`
 }
