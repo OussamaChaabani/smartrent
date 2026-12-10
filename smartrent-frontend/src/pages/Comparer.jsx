@@ -4,7 +4,7 @@ import ListingPhoto from '../components/ListingPhoto'
 import LocationNotice from '../components/LocationNotice'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState, ErrorMessage } from '../components/states'
-import { t } from '../i18n'
+import { isolate, t } from '../i18n'
 import { estimateLabelBase } from '../lib/estimate'
 import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
@@ -29,7 +29,7 @@ const rowsFor = (context) => [
   { key: 'bedrooms', label: t('comparer.rows.bedrooms'), value: (l) => l.bedrooms, format: (n) => (n == null ? '—' : String(n)), best: 'max' },
   { key: 'floor', label: t('comparer.rows.floor'), value: (l) => l.floor, format: formatFloor },
   context.has_location && {
-    key: 'distance', label: t('comparer.rows.distance', { place: context.place || t('comparer.rows.yourPlace') }), value: (l) => l.distance_km, format: formatDistance, best: 'min',
+    key: 'distance', label: t('comparer.rows.distance', { place: isolate(context.place) || t('comparer.rows.yourPlace') }), value: (l) => l.distance_km, format: formatDistance, best: 'min',
   },
   { key: 'furnished', label: t('comparer.rows.furnished'), value: (l) => l.furnished, format: formatFurnished },
   { key: 'equipment', label: t('comparer.rows.equipment'), value: (l) => amenitiesOf(l).join(', '), format: (text) => text || '—' },

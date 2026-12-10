@@ -1,5 +1,5 @@
 // Phrases affichées à propos d'une annonce renvoyée par l'API
-import { t } from '../i18n'
+import { isolate, t } from '../i18n'
 import { formatArea, formatDistance, formatPrice } from './format'
 
 const present = (items) => items.filter((item) => item && item !== '—')
@@ -11,7 +11,7 @@ export const areaOf = (listing) => (listing.surface == null ? '' : formatArea(li
 export function distanceText(listing, context) {
   if (!context.has_location) return ''
   if (listing.distance_km == null) return t('listingText.distanceUnknown')
-  return t('listingText.distanceFrom', { distance: formatDistance(listing.distance_km), place: context.place || t('listingText.yourPlace') })
+  return t('listingText.distanceFrom', { distance: formatDistance(listing.distance_km), place: isolate(context.place) || t('listingText.yourPlace') })
 }
 
 export function totalText(listing) {

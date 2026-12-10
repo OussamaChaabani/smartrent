@@ -9,7 +9,7 @@ import MapView from '../components/MapView'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
 import { useAsync } from '../hooks/useAsync'
-import { t } from '../i18n'
+import { isolate, t } from '../i18n'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { formatPrice } from '../lib/format'
@@ -90,7 +90,7 @@ export default function Recherche() {
           {context && (
             <p className="ui-text search__subtitle">
               {joinFacts(
-                context.place && t('search.around', { place: context.place }),
+                context.place && t('search.around', { place: isolate(context.place) }),
                 context.region,
                 t('search.budgetMax', { price: formatPrice(context.budget_max) }),
                 t('search.ranked'),

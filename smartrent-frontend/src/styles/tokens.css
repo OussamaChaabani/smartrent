@@ -27,8 +27,8 @@
   --color-error-bg: #fee2e2;
   --color-error-text: #991b1b;
 
-  --font-body: Inter, system-ui, sans-serif;
-  --font-title: 'Space Grotesk', Inter, sans-serif;
+  --font-body: Inter, 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-title: 'Space Grotesk', Inter, 'Noto Sans Arabic', sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 10px;

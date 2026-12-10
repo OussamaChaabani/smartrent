@@ -1,5 +1,5 @@
 // Affichage des valeurs. Aucun calcul métier ici : le score et le coût global viennent du backend.
-import { currentLocale, t } from '../i18n'
+import { currentLocale, ltr, t } from '../i18n'
 
 const EMPTY = '—'
 const MINUS = '−'
@@ -20,7 +20,10 @@ function withUnit(value, unit, options) {
 export const formatPrice = (value) => withUnit(value, t('format.unit.price'), { maximumFractionDigits: 0 })
 export const formatDistance = (value) => withUnit(value, t('format.unit.km'), { maximumFractionDigits: 1 })
 export const formatArea = (value) => withUnit(value, t('format.unit.area'), { maximumFractionDigits: 0 })
-export const formatPercent = (value) => withUnit(value, '%', { maximumFractionDigits: 0 })
+export const formatPercent = (value) => {
+  const text = withUnit(value, '%', { maximumFractionDigits: 0 })
+  return text === EMPTY ? text : ltr(text)
+}
 
 export function formatBedrooms(value) {
   const n = toNumber(value)
@@ -48,6 +51,6 @@ export function formatGap(value) {
   const n = toNumber(value)
   if (n === null) return EMPTY
   const rounded = Math.round(Math.abs(n))
-  if (rounded === 0) return '0 %'
-  return `${n > 0 ? '+' : MINUS}${rounded.toLocaleString(currentLocale())} %`
+  if (rounded === 0) return ltr('0 %')
+  return ltr(`${n > 0 ? '+' : MINUS}${rounded.toLocaleString(currentLocale())} %`)
 }

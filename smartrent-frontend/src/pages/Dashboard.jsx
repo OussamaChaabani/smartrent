@@ -5,7 +5,7 @@ import ScoreBadge from '../components/ScoreBadge'
 import { AsyncContent } from '../components/states'
 import { useAuth } from '../context/AuthContext'
 import { useAsync } from '../hooks/useAsync'
-import { t } from '../i18n'
+import { isolate, t } from '../i18n'
 import { activityText } from '../lib/activity'
 import { barPercent } from '../lib/chart'
 import { regionLabel } from '../constants/options'
@@ -81,7 +81,7 @@ function Overview({ data }) {
           <section className="ui-card">
             <div>
               <h2 className="ui-card__title">{t('dashboard.chartTitle')}</h2>
-              <p className="dashboard__hint">{t('dashboard.chartHint', { region: regionLabel(data.region), budget: formatPrice(data.budget_max) })}</p>
+              <p className="dashboard__hint">{t('dashboard.chartHint', { region: isolate(regionLabel(data.region)), budget: formatPrice(data.budget_max) })}</p>
             </div>
             {data.rents_by_district.length ? (
               <RentChart rows={data.rents_by_district} budget={data.budget_max} />
