@@ -15,6 +15,8 @@ const flag = z.enum(['true', 'false']).transform((v) => v === 'true')
 export const searchSchema = z.strictObject({
   region: z.enum(SEARCH_REGIONS).optional(),
   price_max: queryInteger(1, 100000).optional(),
+  // « show » : afficher aussi les annonces au-dessus du budget du profil (masquées par défaut)
+  over_budget: z.enum(['show']).optional(),
   distance_max_km: numeric(z.number().min(0.1).max(1000)).optional(),
   surface_min: queryInteger(0, 10000).optional(),
   bedrooms: queryInteger(1, 3).optional(),

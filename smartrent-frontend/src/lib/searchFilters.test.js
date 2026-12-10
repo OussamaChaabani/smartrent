@@ -22,6 +22,14 @@ describe('filtres de recherche', () => {
     expect(parse(toSearchParams(filters, sort).toString())).toEqual({ filters, sort })
   })
 
+  it('garde le choix d’afficher les annonces au-dessus du budget', () => {
+    const { filters } = parse('over_budget=show')
+    expect(filters.over_budget).toBe(true)
+    expect(toSearchParams(filters).toString()).toBe('over_budget=show')
+    expect(hasFilters(filters)).toBe(true)
+    expect(parse('over_budget=oui').filters.over_budget).toBe(false)
+  })
+
   it('ignore les valeurs que l’API refuserait', () => {
     const query =
       'region=Paris&price_max=abc&distance_max_km=0&surface_min=-3&bedrooms=9&furnished=x&parking=oui&sort=hasard&page=4&etat=vide'

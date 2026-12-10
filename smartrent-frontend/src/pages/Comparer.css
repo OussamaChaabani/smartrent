@@ -89,7 +89,7 @@
   font-weight: 700;
 }
 .pg-comparer .compare__remove {
-  width: 100%;
+  margin-block-start: var(--space-3);
   color: var(--color-text);
 }
 .pg-comparer .compare__notice {

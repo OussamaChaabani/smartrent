@@ -68,6 +68,7 @@ Les requêtes à la base sont faites au nom de la personne connectée : les règ
 |---|---|
 | `region` | `Toute la Tunisie`, `Grand Tunis` ou un gouvernorat ; par défaut celle du profil |
 | `price_max`, `surface_min`, `distance_max_km` | nombres |
+| `over_budget` | `show` : affiche aussi les annonces au-dessus du budget du profil (masquées par défaut, leur nombre est dans `hidden_over_budget`) ; un `price_max` choisi remplace le budget |
 | `bedrooms` | `1`, `2` ou `3` (3 et plus) |
 | `furnished` | `oui`, `non`, `peu_importe` |
 | `parking`, `near_transport`, `air_conditioning`, `heating`, `elevator`, `garden` | `true` ou `false` |

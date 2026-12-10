@@ -64,7 +64,7 @@ describe('favoris', () => {
 
   it('est signalé dans la recherche et la fiche', async () => {
     const { call } = setup({ favorites: [{ listing_id: OTHER.id }] })
-    const search = await call('get', '/api/listings')
+    const search = await call('get', '/api/listings?over_budget=show')
     expect(search.body.listings.find((l) => l.id === OTHER.id).is_favorite).toBe(true)
     expect(search.body.listings.find((l) => l.id === ROW.id).is_favorite).toBe(false)
     expect((await call('get', `/api/listings/${OTHER.id}`)).body.listing.is_favorite).toBe(true)
@@ -260,6 +260,14 @@ describe('tableau de bord', () => {
     // Sa propre annonce n'est pas recommandée
     expect(res.body.recommended.map((l) => l.id)).toEqual([ROW.id])
     expect(res.body.activity.map((e) => e.type)).toEqual(['view', 'favorite', 'comparison', 'view'])
+  })
+
+  it('compte le même nombre de recommandations que la recherche, quel que soit le score', async () => {
+    const { call } = setup()
+    const search = (await call('get', '/api/listings')).body
+    const dashboard = (await call('get', '/api/dashboard')).body
+    expect(dashboard.stats.recommendations).toBe(search.total)
+    expect(dashboard.recommended.map((l) => l.id)).toEqual(search.listings.map((l) => l.id))
   })
 
   it('fonctionne pour un compte sans activité', async () => {

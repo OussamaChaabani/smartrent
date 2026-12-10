@@ -50,6 +50,15 @@ export function evaluateListing(listing, profile, userId, now = Date.now()) {
   }
 }
 
+// Budget du profil : par défaut les annonces plus chères sont masquées (« show » ou un loyer maximum choisi les affiche)
+export function splitByBudget(results, profile, query) {
+  if (query.over_budget === 'show' || query.price_max !== undefined || !(profile.budget_max > 0)) {
+    return { visible: results, hidden: 0 }
+  }
+  const visible = results.filter((l) => l.price <= profile.budget_max)
+  return { visible, hidden: results.length - visible.length }
+}
+
 const unknownLast = (a, b, compare) => {
   if (a === null || b === null) return (a === null) - (b === null)
   return compare(a, b)

@@ -318,6 +318,7 @@
     "priceMax": "Loyer maximum",
     "distanceMax": "Distance max",
     "unlimited": "Sans limite",
+    "myBudget": "Ton budget : {{price}}",
     "surfaceMin": "Surface minimale (m²)",
     "surfacePlaceholder": "Sans minimum",
     "bedrooms": "Chambres",
@@ -531,6 +532,9 @@
   "login": {
     "benefits": {
       "ranked": "Recommandations classées par compatibilité",
+      "hiddenOverBudget_one": "{{count}} logement au-dessus de ton budget ({{price}}) est caché.",
+      "hiddenOverBudget_other": "{{count}} logements au-dessus de ton budget ({{price}}) sont cachés.",
+      "showHidden": "Les afficher",
       "estimate": "Prix estimé comparé au prix de l’annonce",
       "cost": "Coût mensuel global avec le transport",
       "compare": "Comparaison de plusieurs logements"
@@ -634,7 +638,6 @@
   "search": {
     "title": "Logements recommandés pour vous",
     "around": "Autour de {{place}}",
-    "budgetMax": "budget {{price}} max",
     "ranked": "classés selon votre profil",
     "loading": "Chargement…",
     "more": "Voir plus de logements",
@@ -676,7 +679,11 @@
     "emptyTitle": "Aucun favori pour le moment",
     "emptyText": "Ajoutez des logements à vos favoris pour les retrouver ici.",
     "find": "Trouver des logements",
-    "findMore": "Trouver d’autres logements"
+    "compareTitle": "Tu hésites ?",
+    "compareText": "Compare tes favoris côte à côte : prix, coût réel et trajet.",
+    "compareFirst": "Comparer mes {{count}} premiers favoris",
+    "compareAll_one": "Comparer mon favori",
+    "compareAll_other": "Comparer mes {{count}} favoris"
   },
   "dashboard": {
     "views": "Annonces consultées",

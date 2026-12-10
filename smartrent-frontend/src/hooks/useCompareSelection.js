@@ -22,6 +22,11 @@ export function useCompareSelection() {
       setMessage(next.full ? t('compareSelection.full', { count: MAX_COMPARED }) : '')
       if (!next.full) save(next.ids)
     },
+    // Remplace la sélection (au plus MAX_COMPARED logements)
+    select(next) {
+      setMessage('')
+      save(next.slice(0, MAX_COMPARED))
+    },
     clear() {
       setMessage('')
       save([])

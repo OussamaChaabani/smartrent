@@ -318,6 +318,7 @@
     "priceMax": "Maximum rent",
     "distanceMax": "Maximum distance",
     "unlimited": "No limit",
+    "myBudget": "Your budget: {{price}}",
     "surfaceMin": "Minimum area (m²)",
     "surfacePlaceholder": "No minimum",
     "bedrooms": "Bedrooms",
@@ -531,6 +532,9 @@
   "login": {
     "benefits": {
       "ranked": "Recommendations ranked by compatibility",
+      "hiddenOverBudget_one": "{{count}} home above your budget ({{price}}) is hidden.",
+      "hiddenOverBudget_other": "{{count}} homes above your budget ({{price}}) are hidden.",
+      "showHidden": "Show them",
       "estimate": "Estimated price compared with the listing price",
       "cost": "Total monthly cost including transport",
       "compare": "Comparison of several homes"
@@ -634,7 +638,6 @@
   "search": {
     "title": "Homes recommended for you",
     "around": "Around {{place}}",
-    "budgetMax": "budget {{price}} max",
     "ranked": "ranked according to your profile",
     "loading": "Loading…",
     "more": "See more homes",
@@ -676,7 +679,11 @@
     "emptyTitle": "No favourites yet",
     "emptyText": "Add homes to your favourites to find them here.",
     "find": "Find homes",
-    "findMore": "Find more homes"
+    "compareTitle": "Can't decide?",
+    "compareText": "Compare your favorites side by side: price, real cost and commute.",
+    "compareFirst": "Compare my first {{count}} favorites",
+    "compareAll_one": "Compare my favorite",
+    "compareAll_other": "Compare my {{count}} favorites"
   },
   "dashboard": {
     "views": "Listings viewed",

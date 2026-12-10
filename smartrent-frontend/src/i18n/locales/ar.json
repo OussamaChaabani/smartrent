@@ -326,6 +326,7 @@
     "priceMax": "أقصى إيجار",
     "distanceMax": "أقصى مسافة",
     "unlimited": "بلا حد",
+    "myBudget": "ميزانيتك: {{price}}",
     "surfaceMin": "أدنى مساحة (م²)",
     "surfacePlaceholder": "بلا حد أدنى",
     "bedrooms": "الغرف",
@@ -551,6 +552,13 @@
   "login": {
     "benefits": {
       "ranked": "توصيات مرتّبة حسب التوافق",
+      "hiddenOverBudget_zero": "لا توجد مساكن مخفية فوق ميزانيتك ({{price}}).",
+      "hiddenOverBudget_one": "مسكن واحد أعلى من ميزانيتك ({{price}}) مخفي.",
+      "hiddenOverBudget_two": "مسكنان أعلى من ميزانيتك ({{price}}) مخفيان.",
+      "hiddenOverBudget_few": "{{count}} مساكن أعلى من ميزانيتك ({{price}}) مخفية.",
+      "hiddenOverBudget_many": "{{count}} مسكنًا أعلى من ميزانيتك ({{price}}) مخفية.",
+      "hiddenOverBudget_other": "{{count}} مسكن أعلى من ميزانيتك ({{price}}) مخفية.",
+      "showHidden": "إظهارها",
       "estimate": "السعر المقدَّر مقارنةً بسعر الإعلان",
       "cost": "التكلفة الشهرية الإجمالية مع النقل",
       "compare": "مقارنة عدة مساكن"
@@ -654,7 +662,6 @@
   "search": {
     "title": "مساكن موصى بها لك",
     "around": "بالقرب من {{place}}",
-    "budgetMax": "الميزانية القصوى {{price}}",
     "ranked": "مرتّبة حسب ملفك الشخصي",
     "loading": "جارٍ التحميل…",
     "more": "عرض المزيد من المساكن",
@@ -704,7 +711,15 @@
     "emptyTitle": "لا توجد مفضلات حاليًا",
     "emptyText": "أضف مساكن إلى مفضلتك لتجدها هنا.",
     "find": "البحث عن مساكن",
-    "findMore": "البحث عن مساكن أخرى"
+    "compareTitle": "هل أنت متردد؟",
+    "compareText": "قارن مفضلتك جنبًا إلى جنب: السعر والتكلفة الفعلية والمسافة.",
+    "compareFirst": "مقارنة أول {{count}} من مفضلتي",
+    "compareAll_zero": "مقارنة مفضلتي",
+    "compareAll_one": "مقارنة مفضلتي",
+    "compareAll_two": "مقارنة مفضلتيَّ الاثنتين",
+    "compareAll_few": "مقارنة مفضلاتي الـ {{count}}",
+    "compareAll_many": "مقارنة مفضلاتي الـ {{count}}",
+    "compareAll_other": "مقارنة مفضلاتي الـ {{count}}"
   },
   "dashboard": {
     "views": "الإعلانات المطّلع عليها",

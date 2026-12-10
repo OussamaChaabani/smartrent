@@ -12,8 +12,12 @@ import './FilterSidebar.css'
 const regionOptions = () => [{ value: '', label: t('filters.regionProfile') }, ...SEARCH_REGIONS]
 
 // Curseur dont la dernière position signifie « sans limite »
-function LimitField({ id, label, range, value, onChange, format }) {
+// `fallback` : valeur par défaut tant que rien n'est choisi (le budget du profil), avec son libellé `fallbackDisplay`
+function LimitField({ id, label, range, value, onChange, format, unlimitedChosen = false, fallback = null, fallbackDisplay }) {
   const unlimited = range.max + range.step
+  const showing = value ?? (unlimitedChosen ? null : fallback)
+  const position = showing === null ? unlimited : Math.min(Math.max(showing, range.min), unlimited)
+  const display = value !== null ? format(value) : unlimitedChosen || fallback === null ? t('filters.unlimited') : fallbackDisplay
   return (
     <RangeField
       id={id}
@@ -21,15 +25,15 @@ function LimitField({ id, label, range, value, onChange, format }) {
       min={range.min}
       max={unlimited}
       step={range.step}
-      value={value ?? unlimited}
+      value={position}
       onChange={(n) => onChange(n >= unlimited ? null : n)}
-      display={value === null ? t('filters.unlimited') : format(value)}
+      display={display}
     />
   )
 }
 
 // Les résultats ne changent qu'après « Appliquer les filtres »
-export default function FilterSidebar({ filters, onApply }) {
+export default function FilterSidebar({ filters, onApply, budget = null }) {
   const [draft, setDraft] = useState(filters)
   const set = (key) => (value) => setDraft((current) => ({ ...current, [key]: value }))
   const field = (key) => ({ value: draft[key], onChange: (e) => set(key)(e.target.value) })
@@ -53,7 +57,17 @@ export default function FilterSidebar({ filters, onApply }) {
         <label className="ui-label" htmlFor="f-region">{t('filters.region')}</label>
         <select id="f-region" className="ui-input ui-input--sm" {...field('region')}><SelectOptions options={regionOptions()} /></select>
       </div>
-      <LimitField id="f-prix" label={t('filters.priceMax')} range={BUDGET_RANGE} value={draft.price_max} onChange={set('price_max')} format={formatPrice} />
+      <LimitField
+        id="f-prix"
+        label={t('filters.priceMax')}
+        range={BUDGET_RANGE}
+        value={draft.price_max}
+        unlimitedChosen={draft.over_budget}
+        fallback={budget}
+        fallbackDisplay={t('filters.myBudget', { price: formatPrice(budget) })}
+        onChange={(n) => setDraft((current) => ({ ...current, price_max: n, over_budget: n === null }))}
+        format={formatPrice}
+      />
       <LimitField id="f-distance" label={t('filters.distanceMax')} range={DISTANCE_RANGE} value={draft.distance_max_km} onChange={set('distance_max_km')} format={formatDistance} />
       <div className="ui-field">
         <label className="ui-label" htmlFor="f-surface">{t('filters.surfaceMin')}</label>

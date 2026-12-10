@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import CompareActions from '../components/CompareActions'
 import FavoriteCard from '../components/FavoriteCard'
 import LocationNotice from '../components/LocationNotice'
 import PageLayout from '../components/PageLayout'
@@ -8,6 +7,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { t } from '../i18n'
+import { MAX_COMPARED, MIN_COMPARED } from '../lib/compareSelection'
 import { getFavorites } from '../services/listings'
 import './Favoris.css'
 
@@ -28,7 +28,6 @@ export default function Favoris() {
           <h1 className="ui-title favorites__title">{t('favorites.title')}</h1>
           {state.data && <p className="ui-text">{countLabel(listings.length)}</p>}
         </div>
-        {listings.length > 0 && <CompareActions selection={selection} />}
       </div>
 
       <div className="favorites__messages" aria-live="polite">
@@ -36,6 +35,21 @@ export default function Favoris() {
         {selection.message && <p className="ui-alert ui-alert--error">{selection.message}</p>}
         {favorites.error && <p className="ui-alert ui-alert--error">{favorites.error}</p>}
       </div>
+
+      {listings.length >= MIN_COMPARED && (
+        <section className="favorites__compare" aria-label={t('favorites.compareTitle')}>
+          <p className="favorites__compare-text"><strong>{t('favorites.compareTitle')}</strong> {t('favorites.compareText')}</p>
+          <Link
+            to="/comparer"
+            className="favorites__compare-button"
+            onClick={() => selection.select(listings.map((l) => l.id))}
+          >
+            {listings.length > MAX_COMPARED
+              ? t('favorites.compareFirst', { count: MAX_COMPARED })
+              : t('favorites.compareAll', { count: listings.length })}
+          </Link>
+        </section>
+      )}
 
       <AsyncContent
         state={state}
@@ -60,10 +74,6 @@ export default function Favoris() {
                 onToggleCompare={() => selection.toggle(listing.id)}
               />
             ))}
-            <Link to="/recherche" className="favorites__more">
-              <span aria-hidden="true">+</span>
-              {t('favorites.findMore')}
-            </Link>
           </div>
         )}
       </AsyncContent>

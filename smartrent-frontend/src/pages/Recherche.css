@@ -133,3 +133,6 @@
     top: var(--space-4);
   }
 }
+.pg-recherche .search__hidden {
+  margin: 0;
+}

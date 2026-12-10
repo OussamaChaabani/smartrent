@@ -92,7 +92,6 @@ export default function Recherche() {
               {joinFacts(
                 context.place && t('search.around', { place: isolate(context.place) }),
                 context.region,
-                t('search.budgetMax', { price: formatPrice(context.budget_max) }),
                 t('search.ranked'),
               )}
             </p>
@@ -110,7 +109,7 @@ export default function Recherche() {
       <div className="search__columns">
         {/* La clé remet les champs à jour et referme le panneau après chaque recherche */}
         <Collapsible key={visit} className="search__filters" showLabel={t('search.filters')} hideLabel={t('search.hideFilters')}>
-          <FilterSidebar filters={filters} onApply={apply} />
+          <FilterSidebar filters={filters} onApply={apply} budget={context?.budget_max ?? null} />
         </Collapsible>
 
         <section className="search__results">
@@ -130,6 +129,12 @@ export default function Recherche() {
               </button>
             ))}
           </div>
+          {data?.hidden_over_budget > 0 && (
+            <p className="ui-alert search__hidden" role="status">
+              {t('search.hiddenOverBudget', { count: data.hidden_over_budget, price: formatPrice(context.budget_max) })}{' '}
+              <button type="button" className="ui-link-button" onClick={() => apply({ ...filters, over_budget: true })}>{t('search.showHidden')}</button>
+            </p>
+          )}
           <AsyncContent
             state={state}
             isEmpty={(result) => result.listings.length === 0}

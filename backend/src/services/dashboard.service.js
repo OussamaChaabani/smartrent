@@ -1,7 +1,7 @@
 import { DASHBOARD } from '../config/dashboard.js'
 import { governoratesFor } from '../constants/regions.js'
 import { budgetSummary, recentActivity, rentsByDistrict } from '../domain/dashboard.js'
-import { sortListings } from '../domain/listing.js'
+import { sortListings, splitByBudget } from '../domain/listing.js'
 import { evaluator, findInOrder, regionOf } from './evaluation.js'
 
 export function createDashboardService({ comparisons, favorites, listings, profiles }) {
@@ -24,10 +24,9 @@ export function createDashboardService({ comparisons, favorites, listings, profi
 
       const evaluate = evaluator(profile, auth.userId, saved)
       const favoriteListings = saved.map((f) => listingsById.get(f.listing_id)).filter(Boolean).map(evaluate)
-      const recommended = sortListings(
-        active.filter((row) => row.owner_id !== auth.userId).map(evaluate),
-        'score',
-      ).filter((l) => l.compatibility.score >= DASHBOARD.recommendedFrom)
+      // Mêmes annonces que la recherche sans filtre (région et budget du profil, hors vos annonces) : même nombre aux deux endroits
+      const { visible } = splitByBudget(active.filter((row) => row.owner_id !== auth.userId).map(evaluate), profile, {})
+      const recommended = sortListings(visible, 'score')
 
       return {
         region,

@@ -95,22 +95,15 @@ function Comparison({ listings, summary, context, onRemove }) {
                   <ListingPhoto photo={listing.photos?.[0]} tone={i} className="compare__photo" />
                   <Link to={`/logement/${listing.id}`} state={{ from: '/comparer' }} className="compare__name">{listing.title}</Link>
                   <div className="compare__place">{listing.district || listing.region}</div>
+                  <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm compare__remove" onClick={() => onRemove(listing.id)} aria-label={t('comparer.removeLabel', { title: listing.title })}>
+                    {t('comparer.remove')}
+                  </button>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rowsFor(context).map((row) => <ComparisonRow key={row.key} row={row} listings={listings} />)}
-            <tr>
-              <th scope="row" />
-              {listings.map((listing) => (
-                <td key={listing.id}>
-                  <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm compare__remove" onClick={() => onRemove(listing.id)} aria-label={t('comparer.removeLabel', { title: listing.title })}>
-                    {t('comparer.remove')}
-                  </button>
-                </td>
-              ))}
-            </tr>
           </tbody>
         </table>
       </div>

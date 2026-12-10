@@ -20,7 +20,7 @@ describe('recherche', () => {
   })
 
   it('classe par compatibilité et rappelle les critères', async () => {
-    const res = await setup().get('/api/listings')
+    const res = await setup().get('/api/listings?over_budget=show')
     expect(res.status).toBe(200)
     expect(res.body.listings.map((l) => l.id)).toEqual([ROW.id, OTHER.id])
     expect(res.body.total).toBe(2)
@@ -62,14 +62,28 @@ describe('recherche', () => {
 
   it('signale un lieu manquant sans appliquer le filtre de distance', async () => {
     const { get } = setup({ profile: { workplace_lat: null, workplace_lng: null } })
-    const res = await get('/api/listings?distance_max_km=3')
+    const res = await get('/api/listings?distance_max_km=3&over_budget=show')
     expect(res.body.total).toBe(2)
     expect(res.body.warnings).toEqual(['location_missing'])
     expect(res.body.context.place).toBeNull()
   })
 
+  it('masque par défaut les annonces au-dessus du budget et en donne le nombre', async () => {
+    const res = await setup().get('/api/listings')
+    expect(res.body.listings.map((l) => l.id)).toEqual([ROW.id])
+    expect(res.body).toMatchObject({ total: 1, hidden_over_budget: 1 })
+    expect(res.body.context.budget_max).toBe(600)
+  })
+
+  it('affiche tout avec over_budget=show, et un loyer maximum choisi remplace le budget', async () => {
+    const { get } = setup()
+    expect(await get('/api/listings?over_budget=show').then((r) => r.body)).toMatchObject({ total: 2, hidden_over_budget: 0 })
+    expect(await get('/api/listings?price_max=1000').then((r) => r.body)).toMatchObject({ total: 2, hidden_over_budget: 0 })
+    expect((await get('/api/listings?over_budget=hide')).status).toBe(400)
+  })
+
   it('trie et pagine', async () => {
-    const res = await setup().get('/api/listings?sort=price&page=2&limit=1')
+    const res = await setup().get('/api/listings?sort=price&page=2&limit=1&over_budget=show')
     expect(res.body.listings.map((l) => l.price)).toEqual([900])
     expect(res.body).toMatchObject({ total: 2, page: 2, limit: 1 })
   })

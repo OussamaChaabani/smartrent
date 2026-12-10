@@ -14,7 +14,8 @@ export const ALL_BEDROOMS = 'toutes'
 
 export const NO_FILTERS = {
   region: '', // vide : la région du profil
-  price_max: null,
+  price_max: null, // null : le budget du profil (les annonces plus chères sont masquées)
+  over_budget: false, // vrai : afficher aussi les annonces au-dessus du budget
   distance_max_km: null,
   surface_min: '',
   bedrooms: ALL_BEDROOMS,
@@ -40,6 +41,7 @@ export function parseSearch(params) {
     filters: {
       region: SEARCH_REGIONS.some((r) => r.value === region) ? region : '',
       price_max: numberIn(params.get('price_max'), 1, 100000),
+      over_budget: params.get('over_budget') === 'show',
       distance_max_km: numberIn(params.get('distance_max_km'), 0.1, 1000, false),
       surface_min: surface === null ? '' : String(surface),
       bedrooms: ['1', '2', '3'].includes(bedrooms) ? bedrooms : ALL_BEDROOMS,
@@ -57,6 +59,7 @@ export function toSearchParams(filters, sort = DEFAULT_SORT) {
   }
   set('region', filters.region, '')
   set('price_max', filters.price_max, null)
+  if (filters.over_budget) params.set('over_budget', 'show')
   set('distance_max_km', filters.distance_max_km, null)
   set('surface_min', String(filters.surface_min).trim(), '')
   set('bedrooms', filters.bedrooms, ALL_BEDROOMS)

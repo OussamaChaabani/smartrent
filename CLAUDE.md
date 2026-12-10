@@ -112,7 +112,9 @@ Décisions de la phase 4 :
 - Une annonce jamais recalculée par le modèle garde « Prix estimé (données de test) » (`ESTIMATE_TEST_LABEL`) ;
   les autres affichent « Prix estimé par l'IA » (`lib/estimate.js`).
 - Graphique du dashboard renommé « Loyers moyens par quartier ».
-- Filtres de recherche conservés dans l’adresse de la page ; seuls les filtres choisis excluent des annonces.
+- Filtres de recherche conservés dans l’adresse de la page ; seuls les filtres choisis excluent des annonces, sauf le budget (règle changée le 11 déc.) :
+  les annonces au-dessus du budget du profil sont masquées par défaut (« N logements au-dessus de ton budget sont cachés » + lien `over_budget=show` ; un loyer maximum choisi remplace le budget ;
+  l'API renvoie `hidden_over_budget`). Vos propres annonces ne sont pas proposées. « Recommandations » du dashboard = nombre de résultats de la recherche par défaut (même nombre aux deux endroits).
 - Le lieu et le budget saisis sur l’accueil sont enregistrés dans le profil.
 - La sélection à comparer est gardée dans le navigateur, un choix par compte (`lib/compareSelection.js`).
 - Une comparaison n'est enregistrée (historique, dashboard) qu'à la demande de la personne.
@@ -166,7 +168,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 
 ## Phase 8 : avancement
 - Tests (fait le 10 déc.) : essais de bout en bout sur le site en ligne (estimation, CORS, 401, IA non exposée, routes de lecture) ;
-  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux (après la phase 6C) : frontend 146, backend 210, IA 369.
+  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux : frontend 150, backend 213, IA 369.
 - Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : captures, essai téléphone, conclusion).
 - Données de démonstration : `supabase/seed_realistes.sql` (prix des annonces `seed` ramenés à ±10 % de l'estimation, 3 gardées
   pour montrer les drapeaux ; à exécuter dans Supabase puis `npm run recalcul`). Données de démonstration, pas de vraies annonces.

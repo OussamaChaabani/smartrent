@@ -2,12 +2,14 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
+import FilterSidebar from './FilterSidebar'
 import ListingForm from './ListingForm'
 import ListingPhoto from './ListingPhoto'
 import PhotoGallery from './PhotoGallery'
 import MapView from './MapView'
 import PriceAnalysis from './PriceAnalysis'
 import RentChart from './RentChart'
+import { NO_FILTERS } from '../lib/searchFilters'
 
 afterEach(cleanup)
 
@@ -105,5 +107,28 @@ describe('photos', () => {
     render(<ListingForm region="Tunis" places={[]} onSubmit={async () => {}} />)
     expect(screen.getByText(/Photos \(0\/10\)/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Ajouter des photos' })).toBeTruthy()
+  })
+})
+
+describe('FilterSidebar : budget', () => {
+  const sidebar = (filters, budget = 700) => render(
+    <MemoryRouter><FilterSidebar filters={{ ...NO_FILTERS, ...filters }} onApply={() => {}} budget={budget} /></MemoryRouter>,
+  )
+
+  it('affiche le budget du profil au lieu de « Sans limite » tant que rien n’est choisi', () => {
+    sidebar({})
+    expect(screen.getByText('Ton budget : 700 DT')).toBeTruthy()
+    expect(screen.queryByText('Sans limite')).toBeTruthy() // la distance
+    expect(document.querySelector('#f-prix').value).toBe('700')
+  })
+
+  it('affiche « Sans limite » quand les annonces au-dessus du budget sont demandées', () => {
+    sidebar({ over_budget: true })
+    expect(screen.getAllByText('Sans limite')).toHaveLength(2)
+  })
+
+  it('affiche le loyer maximum choisi', () => {
+    sidebar({ price_max: 900 })
+    expect(screen.getByText('900 DT')).toBeTruthy()
   })
 })
