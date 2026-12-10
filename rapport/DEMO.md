@@ -31,7 +31,7 @@ Document de travail pour l'auteur du projet, qui présente SmartRent (soutenance
 
 ### 2.3 Prix estimé par l'IA (2 min)
 - Sur la fiche : prix estimé, fourchette conseillée, jauge de prix.
-- Montrer les trois annonces qui gardent un drapeau (voir `supabase/seed_realistes.sql`) : Raoued (au-dessus de l'estimation), Le Bardo S+1 (nettement en dessous), Lac 2 (bonne affaire).
+- Montrer les annonces qui gardent un écart (voir `supabase/seed_realistes.sql`) : Le Bardo S+1 à 480 DT (estimé 1 400 DT, « en dessous de l'estimation », −66 %), Lac 2 (estimé 1 978 DT pour 1 400 DT, « bonne affaire », −29 %), et Raoued (1 100 DT pour 701 DT estimés) : **Raoued n'affiche volontairement aucun drapeau**, car l'annonce n'a aucun équipement déclaré et une estimation sans équipement est trop basse (l'application n'affiche pas « au-dessus de l'estimation » dans ce cas). C'est un bon exemple de prudence à citer. Pour montrer « au-dessus de l'estimation », publier en direct une annonce de démonstration avec des équipements cochés et un loyer très élevé (à essayer avant la soutenance).
 - À dire : modèle Gradient Boosting, MAE de 383 DT et R² de 0,67 sur le jeu de test ; estimation calculée une seule fois à la publication et stockée ; **aide à la décision, jamais une accusation**. Un quartier peu représenté ou une annonce sans équipement déclaré le signale.
 - Montrer une annonce d'un gouvernorat non couvert (Gabès, Gafsa, Kairouan ou Médenine) : « Estimation non disponible », c'est volontaire (au moins 30 lignes et 30 % d'erreur médiane au plus).
 
@@ -83,8 +83,8 @@ Largeur 1280 px sauf mention ; compte de démonstration, français sauf mention 
 5. [05-formulaire] « Mes annonces » : formulaire avec 2 ou 3 photos ajoutées (couverture visible).
 6. [06-dashboard] Tableau de bord complet.
 7. [07-comparaison] Comparaison de 3 logements.
-8. [08-drapeau-haut] Annonce « au-dessus de l'estimation » (Raoued).
-9. [09-drapeau-bas] Annonce « en dessous de l'estimation » (Le Bardo S+1).
+8. [08-drapeau-haut] Annonce « au-dessus de l'estimation » (à créer avec équipements et loyer élevé ; Raoued n'affiche pas de drapeau, voir 2.3).
+9. [09-drapeau-bas] Annonce « en dessous de l'estimation » (Le Bardo S+1, 480 DT).
 10. [10-non-couvert] « Estimation non disponible » (gouvernorat non couvert).
 11. [11-profil] Profil avec les poids du score.
 12. [12-arabe-recherche] Recherche en arabe (de droite à gauche).
