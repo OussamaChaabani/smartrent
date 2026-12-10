@@ -193,6 +193,9 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 | `validation.coordinates_together` | La latitude et la longitude doivent être fournies ensemble. | يجب إدخال خط العرض وخط الطول معًا. |
 | `validation.ids_distinct` | Choisissez des annonces différentes. | اختر إعلانات مختلفة. |
 | `validation.no_change` | Aucune modification fournie. | لم يتم تقديم أي تعديل. |
+| `validation.surface_required` | La superficie est obligatoire pour publier une annonce. | المساحة مطلوبة لنشر الإعلان. |
+| `validation.photo_not_own` | Cette photo n’appartient pas à votre compte. | هذه الصورة لا تخص حسابك. |
+| `validation.photos_distinct` | Une même photo est ajoutée deux fois. | تمت إضافة الصورة نفسها مرتين. |
 | `validation.generic` | Valeur invalide. | قيمة غير صالحة. |
 | `validation.line` | {{field}} : {{message}} | {{field}}: {{message}} |
 | `validation.fields.full_name` | nom complet | الاسم الكامل |
@@ -221,6 +224,7 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 | `validation.fields.charges_est` | charges estimées | المصاريف التقديرية |
 | `validation.fields.ids` | annonces | الإعلانات |
 | `validation.fields.listing_ids` | annonces | الإعلانات |
+| `validation.fields.photos` | photos | الصور |
 
 ## Résumé du profil
 
@@ -237,6 +241,27 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 | `profile.summary.areaMin` | {{area}} min | {{area}} كحد أدنى |
 | `profile.summary.amenities` | Équipements | التجهيزات |
 | `profile.summary.none` | Aucun | لا شيء |
+
+## Photos des annonces (formulaire et galerie)
+
+| Clé | Français | العربية |
+|---|---|---|
+| `photos.legend` | Photos ({{count}}/{{max}}) | الصور ({{count}}/{{max}}) |
+| `photos.hint` | JPEG, PNG ou WebP. Les photos sont réduites avant l’envoi (2 Mo au plus par fichier). La première est la photo de couverture. | JPEG أو PNG أو WebP. يتم تصغير الصور قبل الرفع (2 ميغابايت كحد أقصى للملف). الصورة الأولى هي صورة الغلاف. |
+| `photos.add` | Ajouter des photos | إضافة صور |
+| `photos.uploading` | Envoi en cours… | جارٍ الرفع… |
+| `photos.cover` | Couverture | الغلاف |
+| `photos.makeCover` | Mettre en couverture | جعلها الغلاف |
+| `photos.remove` | Retirer la photo {{n}} | حذف الصورة {{n}} |
+| `photos.alt` | Photo {{n}} de l’annonce | صورة الإعلان {{n}} |
+| `photos.errors.type` | « {{name}} » n’est pas une image JPEG, PNG ou WebP. | الملف «{{name}}» ليس صورة بصيغة JPEG أو PNG أو WebP. |
+| `photos.errors.unreadable` | « {{name}} » n’a pas pu être lue. | تعذّرت قراءة الملف «{{name}}». |
+| `photos.errors.too_big` | « {{name}} » reste trop lourde après réduction (2 Mo au plus). | الملف «{{name}}» ما زال كبيرًا بعد التصغير (2 ميغابايت كحد أقصى). |
+| `photos.errors.upload` | L’envoi de « {{name}} » a échoué. Réessayez. | فشل رفع الملف «{{name}}». أعد المحاولة. |
+| `photos.errors.max` | Une annonce a au plus {{max}} photos : les photos en trop n’ont pas été ajoutées. | للإعلان {{max}} صور على الأكثر: لم تتم إضافة الصور الزائدة. |
+| `gallery.label` | Photos du logement | صور المسكن |
+| `gallery.photo` | Photo {{n}} sur {{total}} | الصورة {{n}} من {{total}} |
+| `gallery.show` | Afficher la photo {{n}} sur {{total}} | عرض الصورة {{n}} من {{total}} |
 
 ## Formulaire d’annonce
 

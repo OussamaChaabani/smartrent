@@ -152,8 +152,8 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
 
 | Partie | Outil | Nombre de tests |
 |---|---|---|
-| API Express (routes, score, coût, sécurité, estimation) | Vitest + Supertest | 200 |
-| Frontend (fonctions, services, composants, carte) | Vitest + Testing Library (jsdom) | 117 |
+| API Express (routes, score, coût, sécurité, estimation) | Vitest + Supertest | 210 |
+| Frontend (fonctions, services, composants, carte) | Vitest + Testing Library (jsdom) | 146 |
 | Service IA (collecte, nettoyage, modèles, API) | pytest | 369 |
 
 Essais de bout en bout avec un compte de test, en local puis sur le site en ligne : création, modification, colocation,
