@@ -559,15 +559,10 @@
     "busy": "يرجى الانتظار…"
   },
   "login": {
+    "google": "المتابعة باستخدام Google",
+    "or": "أو",
     "benefits": {
       "ranked": "توصيات مرتّبة حسب التوافق",
-      "hiddenOverBudget_zero": "لا توجد مساكن مخفية فوق ميزانيتك ({{price}}).",
-      "hiddenOverBudget_one": "مسكن واحد أعلى من ميزانيتك ({{price}}) مخفي.",
-      "hiddenOverBudget_two": "مسكنان أعلى من ميزانيتك ({{price}}) مخفيان.",
-      "hiddenOverBudget_few": "{{count}} مساكن أعلى من ميزانيتك ({{price}}) مخفية.",
-      "hiddenOverBudget_many": "{{count}} مسكنًا أعلى من ميزانيتك ({{price}}) مخفية.",
-      "hiddenOverBudget_other": "{{count}} مسكن أعلى من ميزانيتك ({{price}}) مخفية.",
-      "showHidden": "إظهارها",
       "estimate": "السعر المقدَّر مقارنةً بسعر الإعلان",
       "cost": "التكلفة الشهرية الإجمالية مع النقل",
       "compare": "مقارنة عدة مساكن"
@@ -672,6 +667,13 @@
     "title": "مساكن موصى بها لك",
     "around": "بالقرب من {{place}}",
     "ranked": "مرتّبة حسب ملفك الشخصي",
+    "hiddenOverBudget_zero": "لا توجد مساكن مخفية فوق ميزانيتك ({{price}}).",
+    "hiddenOverBudget_one": "مسكن واحد أعلى من ميزانيتك ({{price}}) مخفي.",
+    "hiddenOverBudget_two": "مسكنان أعلى من ميزانيتك ({{price}}) مخفيان.",
+    "hiddenOverBudget_few": "{{count}} مساكن أعلى من ميزانيتك ({{price}}) مخفية.",
+    "hiddenOverBudget_many": "{{count}} مسكنًا أعلى من ميزانيتك ({{price}}) مخفية.",
+    "hiddenOverBudget_other": "{{count}} مسكن أعلى من ميزانيتك ({{price}}) مخفية.",
+    "showHidden": "إظهارها",
     "loading": "جارٍ التحميل…",
     "more": "عرض المزيد من المساكن",
     "filters": "التصفية",

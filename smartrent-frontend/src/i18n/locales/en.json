@@ -539,11 +539,10 @@
     "busy": "Please wait…"
   },
   "login": {
+    "google": "Continue with Google",
+    "or": "or",
     "benefits": {
       "ranked": "Recommendations ranked by compatibility",
-      "hiddenOverBudget_one": "{{count}} home above your budget ({{price}}) is hidden.",
-      "hiddenOverBudget_other": "{{count}} homes above your budget ({{price}}) are hidden.",
-      "showHidden": "Show them",
       "estimate": "Estimated price compared with the listing price",
       "cost": "Total monthly cost including transport",
       "compare": "Comparison of several homes"
@@ -648,6 +647,9 @@
     "title": "Homes recommended for you",
     "around": "Around {{place}}",
     "ranked": "ranked according to your profile",
+    "hiddenOverBudget_one": "{{count}} home above your budget ({{price}}) is hidden.",
+    "hiddenOverBudget_other": "{{count}} homes above your budget ({{price}}) are hidden.",
+    "showHidden": "Show them",
     "loading": "Loading…",
     "more": "See more homes",
     "filters": "Filters",

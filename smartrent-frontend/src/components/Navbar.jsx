@@ -90,7 +90,7 @@ export default function Navbar({ active = '' }) {
           <ChevronIcon width={16} height={16} className="navbar__chevron" />
         </button>
         <div className="navbar__spacer" />
-        <LanguageSwitcher />
+        <span className="navbar__lang navbar__lang--bar"><LanguageSwitcher /></span>
         <Link to="/mes-annonces" className="navbar__publish">{t('nav.publishShort')}</Link>
         <Link to="/profil" className={active === 'profile' ? 'navbar__avatar navbar__avatar--on' : 'navbar__avatar'} aria-label={t('nav.profile')} title={displayName}>
           {initialsOf(displayName)}
@@ -112,6 +112,7 @@ export default function Navbar({ active = '' }) {
               </Link>
             ))}
             <div className="navbar__rule" />
+            <span className="navbar__lang navbar__lang--panel"><LanguageSwitcher /></span>
             <Link to="/mes-annonces" onClick={close} className="navbar__panel-publish">+ {t('nav.publish')}</Link>
             <button type="button" className="navbar__logout" onClick={logout}>{t('nav.logout')}</button>
           </nav>

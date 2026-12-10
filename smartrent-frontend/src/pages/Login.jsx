@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import GoogleButton from '../components/GoogleButton'
 import PageLayout from '../components/PageLayout'
 import { MIN_PASSWORD_LENGTH, PROFILE_DEFAULTS, USER_STATUSES } from '../constants/options'
 import { useAuth } from '../context/AuthContext'
@@ -17,7 +18,7 @@ const benefits = () => [
 ]
 
 export default function Login() {
-  const { user, sessionError, signIn, signUp, resetPassword } = useAuth()
+  const { user, sessionError, signIn, signInWithGoogle, signUp, resetPassword } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [params, setParams] = useSearchParams()
@@ -74,6 +75,18 @@ export default function Login() {
     }
   }
 
+  const onGoogle = async () => {
+    setError('')
+    setInfo('')
+    setBusy(true)
+    const { error } = await signInWithGoogle(redirectTo)
+    // En cas de succès la page est quittée ; sinon le bouton redevient disponible
+    if (error) {
+      setError(translateAuthError(error.message))
+      setBusy(false)
+    }
+  }
+
   const onReset = async () => {
     setError('')
     setInfo('')
@@ -99,6 +112,9 @@ export default function Login() {
             <button type="button" className="login__tab" onClick={() => switchMode('login')} role="tab" aria-selected={isLogin}>{t('login.tabLogin')}</button>
             <button type="button" className="login__tab" onClick={() => switchMode('signup')} role="tab" aria-selected={isSignup}>{t('login.tabSignup')}</button>
           </div>
+
+          <GoogleButton onClick={onGoogle} disabled={busy} />
+          <div className="google-divider" aria-hidden="true">{t('login.or')}</div>
 
           <form className="ui-stack" onSubmit={onSubmit} noValidate>
             {isSignup && (

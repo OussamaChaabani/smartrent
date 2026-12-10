@@ -232,14 +232,27 @@
   background: var(--color-surface-hover);
 }
 
+/* Le sélecteur de langue est dans le menu sur téléphone, dans la barre ailleurs */
+.navbar__lang--panel {
+  display: none;
+}
+.navbar__lang--panel .language-switcher {
+  width: calc(100% - 8px);
+  margin: 0 4px;
+}
+
 /* Téléphone : barre étroite, le nom de la page reste à côté du logo ; la barre d'onglets prend le relais en bas */
 @media (max-width: 639.98px) {
   .navbar__inner {
     gap: var(--space-2);
     padding-block: 8px;
   }
-  .navbar__publish {
+  .navbar__publish,
+  .navbar__lang--bar {
     display: none;
+  }
+  .navbar__lang--panel {
+    display: block;
   }
   .navbar .btn1,
   .navbar .btn2 {

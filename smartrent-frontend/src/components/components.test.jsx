@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import FilterSidebar from './FilterSidebar'
+import GoogleButton from './GoogleButton'
 import ListingForm from './ListingForm'
 import ListingPhoto from './ListingPhoto'
 import PhotoGallery from './PhotoGallery'
@@ -130,5 +131,20 @@ describe('FilterSidebar : budget', () => {
   it('affiche le loyer maximum choisi', () => {
     sidebar({ price_max: 900 })
     expect(screen.getByText('900 DT')).toBeTruthy()
+  })
+})
+
+describe('GoogleButton', () => {
+  it('affiche « Continuer avec Google » avec le logo G et appelle l’action au clic', () => {
+    let clicks = 0
+    const { container } = render(<GoogleButton onClick={() => { clicks += 1 }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Continuer avec Google' }))
+    expect(clicks).toBe(1)
+    expect(container.querySelectorAll('svg path')).toHaveLength(4)
+  })
+
+  it('est inactif pendant une connexion en cours', () => {
+    render(<GoogleButton onClick={() => {}} disabled />)
+    expect(screen.getByRole('button', { name: 'Continuer avec Google' }).disabled).toBe(true)
   })
 })

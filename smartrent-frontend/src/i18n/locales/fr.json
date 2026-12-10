@@ -539,11 +539,10 @@
     "busy": "Patientez…"
   },
   "login": {
+    "google": "Continuer avec Google",
+    "or": "ou",
     "benefits": {
       "ranked": "Recommandations classées par compatibilité",
-      "hiddenOverBudget_one": "{{count}} logement au-dessus de ton budget ({{price}}) est caché.",
-      "hiddenOverBudget_other": "{{count}} logements au-dessus de ton budget ({{price}}) sont cachés.",
-      "showHidden": "Les afficher",
       "estimate": "Prix estimé comparé au prix de l’annonce",
       "cost": "Coût mensuel global avec le transport",
       "compare": "Comparaison de plusieurs logements"
@@ -648,6 +647,9 @@
     "title": "Logements recommandés pour vous",
     "around": "Autour de {{place}}",
     "ranked": "classés selon votre profil",
+    "hiddenOverBudget_one": "{{count}} logement au-dessus de ton budget ({{price}}) est caché.",
+    "hiddenOverBudget_other": "{{count}} logements au-dessus de ton budget ({{price}}) sont cachés.",
+    "showHidden": "Les afficher",
     "loading": "Chargement…",
     "more": "Voir plus de logements",
     "filters": "Filtres",

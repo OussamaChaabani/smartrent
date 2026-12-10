@@ -59,6 +59,11 @@ export function AuthProvider({ children }) {
   const signUp = ({ email, password, fullName, status }) =>
     supabase.auth.signUp({ email, password, options: { data: { full_name: fullName, status } } })
 
+  // Connexion Google (fournisseur « google » de Supabase Auth) : la page est quittée puis retrouvée à `path`
+  // (adresse sûre, vérifiée par l'appelant). Le profil est créé par handle_new_user, avec le nom fourni par Google.
+  const signInWithGoogle = (path = '/recherche') =>
+    supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + path } })
+
   // Déconnexion de cet appareil seulement (les autres sessions restent ouvertes)
   const signOut = () => {
     setSignedOut(true)
@@ -84,7 +89,7 @@ export function AuthProvider({ children }) {
       value={{
         session, user, profile, setProfile, displayName,
         loading, sessionError, recovery, signedOut,
-        signIn, signUp, signOut, resetPassword, updatePassword,
+        signIn, signInWithGoogle, signUp, signOut, resetPassword, updatePassword,
       }}
     >
       {children}
