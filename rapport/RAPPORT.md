@@ -146,7 +146,7 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
 - **Le service IA** n'est joignable que depuis le conteneur et exige une clé partagée ; il refuse un modèle entraîné avec une autre
   version de scikit-learn.
 - **CORS** limité à l'adresse du frontend ; en-têtes de sécurité (Helmet) ; corps de requête limité.
-- Aucune information de contact n'est stockée (le bouton « Contacter l'annonceur » a été retiré) ; les photos sont masquées en attendant leur module.
+- Aucune information de contact n'est stockée (le bouton « Contacter l'annonceur » a été retiré) ; les photos des annonces (6 au plus, 2 Mo par fichier) sont réduites dans le navigateur puis envoyées à Supabase Storage, dans le dossier de leur auteur ; l'API n'enregistre que leurs chemins et supprime les fichiers retirés. Limites : pas de recadrage ni de modération automatique.
 
 ## 8. Tests
 
@@ -177,7 +177,7 @@ ramenés à ±10 % de l'estimation du modèle, sauf trois annonces gardées pour
 démonstration alignées sur le modèle** (raisonnement circulaire assumé), pas de vraies annonces. L'application n'a donc pas été
 validée sur des annonces réelles d'utilisateurs.
 
-**Perspectives.** Davantage de données par gouvernorat, notamment hors de la côte ; réentraînement régulier ; photos des annonces ;
+**Perspectives.** Davantage de données par gouvernorat, notamment hors de la côte ; réentraînement régulier ; modération et recadrage des photos ;
 traduction des noms de lieux (quartiers, gouvernorats, universités) en arabe, aujourd'hui écrits en lettres latines dans les trois langues ;
 traduction des textes saisis par les annonceurs ; fond de carte dédié pour un trafic important ; temps de trajet réels à la place de la distance.
 

@@ -108,7 +108,7 @@ Décisions de la phase 4 :
 - Cartes remplacées par un encadré « Carte bientôt disponible » jusqu'à la phase 6 (remplacé en 6A).
 - Comparaison de 2 à 4 logements, sélection gardée dans le navigateur.
 - Bouton « Contacter l'annonceur » retiré (aucune information de contact en base).
-- Photos masquées jusqu'à la phase 6.
+- Photos masquées jusqu'à la phase 6 (faites en 6C).
 - Une annonce jamais recalculée par le modèle garde « Prix estimé (données de test) » (`ESTIMATE_TEST_LABEL`) ;
   les autres affichent « Prix estimé par l'IA » (`lib/estimate.js`).
 - Graphique du dashboard renommé « Loyers moyens par quartier ».
@@ -119,7 +119,7 @@ Décisions de la phase 4 :
 - Un coût sans transport connu n'est jamais présenté comme le plus bas.
 
 ## Phase 6 (V2)
-Ordre décidé : 0 (quartier peu représenté), 6A carte, 6B dashboard ; 6C photos remise après le multilingue.
+Ordre décidé : 0 (quartier peu représenté), 6A carte, 6B dashboard ; 6C photos faite après le multilingue.
 - Étape 0 : le service IA renvoie `district_known` ; Express enregistre `estimate_status = ok_quartier_peu_represente`
   (pas de SQL) et l'application affiche « Ce quartier est peu représenté dans nos données : estimation moins précise ».
 - 6A : carte Leaflet 1.9 + react-leaflet 4 + tuiles OpenStreetMap (attribution affichée, usage léger), chargée à la demande
@@ -146,6 +146,14 @@ Français (défaut), anglais, arabe (droite à gauche). Étapes : 7A noyau, 7B c
 - Relecture de l'arabe par l'utilisateur : `rapport/TEXTES_ARABES.md` (tableau français / arabe, une ligne par clé).
 - Tests du backend : `npm test` lance vitest avec `--pool=forks` (le pool par défaut plante avec Node 26).
 
+## Phase 6C (photos) : faite
+- Bucket Supabase `listing-photos` (public en lecture ; envoi et suppression dans son dossier `<id utilisateur>/`), limites de `supabase/phase6c.sql` : 2 Mo, JPEG / PNG / WebP, 6 photos par annonce.
+- Le navigateur réduit la photo (1600 px, JPEG) puis l'envoie à Supabase Storage (`lib/photos.js`, `components/PhotoPicker.jsx`) ; l'API ne reçoit que les chemins (`photos`,
+  validés : forme, doublons, dossier de la personne ; `photo_not_own`) et efface les fichiers retirés ou d'une annonce supprimée. La première photo est la couverture.
+- Affichage : `ListingPhoto photo=…` (cartes, favoris, comparaison), `PhotoGallery` sur la fiche ; sans photo, l'emplacement coloré. Pas de photo pour les annonces `seed`.
+- Limites : pas de recadrage ni de glisser-déposer, pas de modération ; un fichier envoyé puis abandonné (formulaire fermé sans enregistrer) reste dans le bucket.
+- Essai réel en ligne (annonce de test supprimée ensuite) : envoi, refus GIF / > 2 Mo / dossier d'autrui, 7 photos refusées, suppression des fichiers.
+
 ## Déploiement (phase 8, préparé tôt)
 Frontend sur Vercel ; Express + service IA dans un seul conteneur sur Render gratuit (réveil avant la soutenance) ; Azure for
 Students en secours (même conteneur). Voir `DEPLOIEMENT.md`, `Dockerfile`, `deploy/start.sh`, `render.yaml`,
@@ -158,7 +166,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 
 ## Phase 8 : avancement
 - Tests (fait le 10 déc.) : essais de bout en bout sur le site en ligne (estimation, CORS, 401, IA non exposée, routes de lecture) ;
-  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux (après la phase 7) : frontend 139, backend 201, IA 369.
+  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux (après la phase 6C) : frontend 146, backend 210, IA 369.
 - Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : captures, essai téléphone, conclusion).
 - Données de démonstration : `supabase/seed_realistes.sql` (prix des annonces `seed` ramenés à ±10 % de l'estimation, 3 gardées
   pour montrer les drapeaux ; à exécuter dans Supabase puis `npm run recalcul`). Données de démonstration, pas de vraies annonces.
