@@ -198,19 +198,19 @@ describe('mes annonces', () => {
 })
 
 describe('photos des annonces', () => {
-  const mine = (n) => `${USER_ID}/00000000-0000-4000-8000-00000000000${n}.jpg`
+  const mine = (n) => `${USER_ID}/00000000-0000-4000-8000-${String(n).padStart(12, '0')}.jpg`
   const foreign = '22222222-2222-4222-8222-222222222222/00000000-0000-4000-8000-000000000001.jpg'
   const patch = (call, photos) => call('patch', `/api/listings/${MINE.id}`, { photos })
 
-  it('enregistre jusqu’à 6 photos de son dossier', async () => {
+  it('enregistre jusqu’à 10 photos de son dossier', async () => {
     const { call, listings } = setup()
-    const photos = [1, 2, 3, 4, 5, 6].map(mine)
+    const photos = Array.from({ length: 10 }, (_, n) => mine(n))
     expect((await patch(call, photos)).status).toBe(200)
     expect(listings.writes[0][2]).toEqual({ photos })
   })
 
   it.each([
-    ['7 photos', () => [1, 2, 3, 4, 5, 6, 7].map(mine)],
+    ['11 photos', () => Array.from({ length: 11 }, (_, n) => mine(n))],
     ['deux fois la même', () => [mine(1), mine(1)]],
     ['un chemin quelconque', () => ['../../x.jpg']],
     ['un fichier non image', () => [`${USER_ID}/00000000-0000-4000-8000-000000000001.exe`]],

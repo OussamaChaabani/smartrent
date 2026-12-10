@@ -2,7 +2,7 @@
 import { supabase } from './supabase'
 
 export const BUCKET = 'listing-photos'
-export const MAX_PHOTOS = 6
+export const MAX_PHOTOS = 10
 export const MAX_SIDE = 1600
 export const MAX_BYTES = 2 * 1024 * 1024
 export const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp']

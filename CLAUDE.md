@@ -147,12 +147,12 @@ Français (défaut), anglais, arabe (droite à gauche). Étapes : 7A noyau, 7B c
 - Tests du backend : `npm test` lance vitest avec `--pool=forks` (le pool par défaut plante avec Node 26).
 
 ## Phase 6C (photos) : faite
-- Bucket Supabase `listing-photos` (public en lecture ; envoi et suppression dans son dossier `<id utilisateur>/`), limites de `supabase/phase6c.sql` : 2 Mo, JPEG / PNG / WebP, 6 photos par annonce.
+- Bucket Supabase `listing-photos` (public en lecture ; envoi et suppression dans son dossier `<id utilisateur>/`), limites de `supabase/phase6c.sql` : 2 Mo, JPEG / PNG / WebP, 10 photos par annonce.
 - Le navigateur réduit la photo (1600 px, JPEG) puis l'envoie à Supabase Storage (`lib/photos.js`, `components/PhotoPicker.jsx`) ; l'API ne reçoit que les chemins (`photos`,
   validés : forme, doublons, dossier de la personne ; `photo_not_own`) et efface les fichiers retirés ou d'une annonce supprimée. La première photo est la couverture.
 - Affichage : `ListingPhoto photo=…` (cartes, favoris, comparaison), `PhotoGallery` sur la fiche ; sans photo, l'emplacement coloré. Pas de photo pour les annonces `seed`.
 - Limites : pas de recadrage ni de glisser-déposer, pas de modération ; un fichier envoyé puis abandonné (formulaire fermé sans enregistrer) reste dans le bucket.
-- Essai réel en ligne (annonce de test supprimée ensuite) : envoi, refus GIF / > 2 Mo / dossier d'autrui, 7 photos refusées, suppression des fichiers.
+- Essai réel en ligne (annonce de test supprimée ensuite) : envoi, refus GIF / > 2 Mo / dossier d'autrui, 11 photos refusées, suppression des fichiers.
 
 ## Déploiement (phase 8, préparé tôt)
 Frontend sur Vercel ; Express + service IA dans un seul conteneur sur Render gratuit (réveil avant la soutenance) ; Azure for

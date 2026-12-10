@@ -103,7 +103,7 @@ describe('photos', () => {
 
   it('le formulaire propose d’ajouter des photos', () => {
     render(<ListingForm region="Tunis" places={[]} onSubmit={async () => {}} />)
-    expect(screen.getByText(/Photos \(0\/6\)/)).toBeTruthy()
+    expect(screen.getByText(/Photos \(0\/10\)/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Ajouter des photos' })).toBeTruthy()
   })
 })

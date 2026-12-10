@@ -123,6 +123,6 @@ Les erreurs ont la forme `{ "error": { "code", "message", "details" } }`.
 
 ## Photos des annonces (phase 6C)
 Les fichiers vont directement du navigateur au bucket Supabase `listing-photos` (JPEG, PNG ou WebP, 2 Mo au plus, règles RLS : dossier `<id utilisateur>/`).
-L'API ne reçoit que les chemins, dans `photos` (6 au plus, forme `<id utilisateur>/<uuid>.jpg|png|webp`, sans doublon) ; un chemin d'un autre dossier
+L'API ne reçoit que les chemins, dans `photos` (10 au plus, forme `<id utilisateur>/<uuid>.jpg|png|webp`, sans doublon) ; un chemin d'un autre dossier
 est refusé (`photo_not_own`). Les fichiers retirés d'une annonce, ou d'une annonce supprimée, sont effacés du bucket (un échec n'empêche pas la réponse).
-SQL : `supabase/phase6c.sql` (limites du bucket, au plus 6 photos par annonce).
+SQL : `supabase/phase6c.sql` (limites du bucket, au plus 10 photos par annonce).

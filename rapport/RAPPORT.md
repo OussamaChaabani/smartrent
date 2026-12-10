@@ -146,7 +146,7 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
 - **Le service IA** n'est joignable que depuis le conteneur et exige une clé partagée ; il refuse un modèle entraîné avec une autre
   version de scikit-learn.
 - **CORS** limité à l'adresse du frontend ; en-têtes de sécurité (Helmet) ; corps de requête limité.
-- Aucune information de contact n'est stockée (le bouton « Contacter l'annonceur » a été retiré) ; les photos des annonces (6 au plus, 2 Mo par fichier) sont réduites dans le navigateur puis envoyées à Supabase Storage, dans le dossier de leur auteur ; l'API n'enregistre que leurs chemins et supprime les fichiers retirés. Limites : pas de recadrage ni de modération automatique.
+- Aucune information de contact n'est stockée (le bouton « Contacter l'annonceur » a été retiré) ; les photos des annonces (10 au plus, 2 Mo par fichier) sont réduites dans le navigateur puis envoyées à Supabase Storage, dans le dossier de leur auteur ; l'API n'enregistre que leurs chemins et supprime les fichiers retirés. Limites : pas de recadrage ni de modération automatique.
 
 ## 8. Tests
 
