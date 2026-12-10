@@ -41,9 +41,10 @@ smartrent-frontend/src/
 │                 FilterSidebar, états (states.jsx), ErrorBoundary, etc. (un .css par composant)
 ├── hooks/        useAsync.js, useFavorites.js, useCompareSelection.js
 ├── services/     accès aux données : tous les appels à l'API Express
+├── i18n/         index.js (t, setLanguage, useLanguage…), locales/fr.json, en.json, ar.json (voir « Phase 7 »)
 ├── constants/    options.js (listes communes, alignées sur supabase/schema.sql, vérifiées par un test)
 ├── context/      AuthContext.jsx (session, profil, signIn, signUp, signOut, resetPassword, updatePassword)
-├── lib/          api.js et apiClient.js (appels à l'API), supabase.js, authErrors.js (messages d'erreur en français), format.js (affichage),
+├── lib/          api.js et apiClient.js (appels à l'API), supabase.js, authErrors.js (messages d'erreur traduits), format.js (affichage),
 │                 redirect.js (retour sûr après connexion) ; tests Vitest dans les fichiers *.test.js
 ├── styles/       tokens.css (variables), base.css (classes « ui- », propriétés CSS logiques)
 ├── App.jsx       routes
@@ -130,6 +131,21 @@ Ordre décidé : 0 (quartier peu représenté), 6A carte, 6B dashboard ; 6C phot
   recommandations, activité : tout concorde). Loyers moyens : colocations exclues (prix par chambre), un même quartier de deux
   gouvernorats donne deux lignes, le nombre d'annonces est indiqué. Phase 6 : 6A et 6B faites, 6C (photos) après le multilingue.
 
+## Phase 7 (multilingue) : faite
+Français (défaut), anglais, arabe (droite à gauche). Étapes : 7A noyau, 7B codes dans l'API, 7C anglais et sélecteur, 7D arabe et RTL, 7E tests.
+- `i18next` seul (pas `react-i18next`) : `src/i18n/index.js` exporte `t()` (utilisable partout, y compris dans `lib/`), `setLanguage`, `useLanguage`,
+  `isRtl`, `isolate` (texte latin dans une phrase arabe), `ltr` (nombre signé ou en % lu de gauche à droite). Langue mémorisée dans
+  `localStorage` (`smartrent.lang`) ; `<html lang dir>` mis à jour ; `App.jsx` recrée tout l'arbre des pages quand la langue change
+  (`key={language}`), donc les textes calculés au rendu suffisent. Les listes de `constants/options.js` ont des libellés en accesseurs (`get label()`).
+- Ajouter un texte : une clé dans les TROIS fichiers (le test `i18n.test.jsx` échoue sinon : mêmes clés, mêmes `{{variables}}`, pluriels arabes
+  à six formes `_zero/_one/_two/_few/_many/_other`).
+- API : aucune phrase destinée à l'écran. Erreurs : `code` traduit par `errors.<code>` (`lib/apiError.js`) ; validation : `details[] = { field, code, params }`
+  (`lib/apiDetails.js`) ; score : `code` + `params` (`lib/scoreText.js`) ; résumé de comparaison et activité du dashboard : données seules (`lib/activity.js`).
+- Arabe : chiffres occidentaux (`ar-u-nu-latn`), police Noto Sans Arabic en repli d'Inter, CSS en propriétés logiques, jauge de prix en `dir="ltr"`,
+  flèches « retour » inversées dans la traduction. Noms de lieux en lettres latines (traduction = perspective du rapport).
+- Relecture de l'arabe par l'utilisateur : `rapport/TEXTES_ARABES.md` (tableau français / arabe, une ligne par clé).
+- Tests du backend : `npm test` lance vitest avec `--pool=forks` (le pool par défaut plante avec Node 26).
+
 ## Déploiement (phase 8, préparé tôt)
 Frontend sur Vercel ; Express + service IA dans un seul conteneur sur Render gratuit (réveil avant la soutenance) ; Azure for
 Students en secours (même conteneur). Voir `DEPLOIEMENT.md`, `Dockerfile`, `deploy/start.sh`, `render.yaml`,
@@ -142,7 +158,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 
 ## Phase 8 : avancement
 - Tests (fait le 10 déc.) : essais de bout en bout sur le site en ligne (estimation, CORS, 401, IA non exposée, routes de lecture) ;
-  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux : frontend 117, backend 200, IA 369.
+  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux (après la phase 7) : frontend 139, backend 201, IA 369.
 - Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : captures, essai téléphone, conclusion).
 - Données de démonstration : `supabase/seed_realistes.sql` (prix des annonces `seed` ramenés à ±10 % de l'estimation, 3 gardées
   pour montrer les drapeaux ; à exécuter dans Supabase puis `npm run recalcul`). Données de démonstration, pas de vraies annonces.
@@ -193,7 +209,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 - Ne pas lancer `npm audit fix --force` (casse les versions de Vite/esbuild).
 - Garder le design actuel (couleur principale #0F766E, polices Space Grotesk pour les titres et Inter pour le texte).
 - Affichage adapté : seuils 640 px (téléphone), 960 px (tablette), 1100 px (menu repliable) ; zones tactiles de 44 px ; titres et marges réglés dans `styles/tokens.css`.
-- Textes de l'interface en français jusqu'à la phase 7. À partir de la phase 7, tout nouveau texte passe par les fichiers de traduction (fr, ar, en).
+- Tout texte de l'interface passe par les fichiers de traduction (`src/i18n/locales/fr.json`, `en.json`, `ar.json`) : jamais de texte en dur dans les composants, et l'API ne renvoie que des codes.
 - Le score de compatibilité et le coût global sont calculés côté backend, pas dans React.
 - Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
 - La détection de prix atypique est présentée comme une aide à la décision, jamais comme une accusation de fraude.
@@ -215,7 +231,7 @@ Ne jamais commencer une phase sans l'accord de l'utilisateur.
 | 4 | Raccordement à l'API | fait (29 nov.) |
 | 5 | IA | fait (8 déc.) |
 | 6 | V2 (carte, photos, dashboard) | 21 – 23 déc. |
-| 7 | Multilingue | 24 – 25 déc. |
+| 7 | Multilingue | fait (10 déc.) |
 | 8 | Finalisation | 26 – 30 déc. (31 : rendu) |
 
 En cas de retard, reporter dans cet ordre : multilingue (absent du cahier des charges), photos, puis le reste de la V2.

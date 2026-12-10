@@ -1,14 +1,15 @@
-import { LANGUAGES, currentLanguage, setLanguage, t } from '../i18n'
+import { LANGUAGES, setLanguage, t, useLanguage } from '../i18n'
 import './LanguageSwitcher.css'
 
 // Noms écrits dans leur propre langue : on les reconnaît même sans lire la langue courante
 const NAMES = { fr: 'Français', en: 'English', ar: 'العربية' }
 
 export default function LanguageSwitcher() {
+  const language = useLanguage()
   return (
     <select
       className="language-switcher"
-      value={currentLanguage()}
+      value={language}
       aria-label={t('nav.language')}
       onChange={(event) => setLanguage(event.target.value)}
     >

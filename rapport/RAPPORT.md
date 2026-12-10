@@ -20,8 +20,8 @@ SmartRent répond à quatre besoins :
 3. **Signaler** les prix atypiques, comme aide à la décision et jamais comme accusation de fraude ;
 4. **Calculer le coût mensuel global** : loyer + transport + charges.
 
-Périmètre : application web uniquement, avec un affichage adapté au téléphone. Interface en français ; l'anglais et l'arabe
-(écriture de droite à gauche) sont prévus selon le temps disponible.
+Périmètre : application web uniquement, avec un affichage adapté au téléphone. Interface en français (par défaut), en anglais et en arabe
+(écriture de droite à gauche), au choix de la personne.
 
 ## 2. Architecture
 
@@ -129,6 +129,11 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
 - **Favoris et comparaison** de 2 à 4 logements, enregistrée à la demande.
 - **Annonces personnelles** : publication, modification, retrait ; estimation recalculée à chaque changement.
 - **Tableau de bord** : indicateurs, loyers moyens par quartier, budget face aux favoris, recommandations, activité récente.
+- **Trois langues** (français, anglais, arabe) : sélecteur dans la barre de navigation, langue mémorisée dans le navigateur. L'arabe
+  passe l'interface de droite à gauche (carte, graphiques et jauge de prix compris) et garde les chiffres occidentaux. Choix de
+  conception : l'API ne renvoie aucune phrase, seulement des codes et des paramètres (score, résumé de comparaison, activité,
+  erreurs) ; le frontend les traduit avec `i18next`. Un test vérifie que les trois fichiers de traduction ont les mêmes clés,
+  les mêmes variables et, pour l'arabe, les six formes de pluriel. [À COMPLÉTER : relecture du texte arabe par l'auteur du projet.]
 
 [À COMPLÉTER : captures d'écran de la recherche, de la fiche, de la carte, du formulaire d'annonce et du tableau de bord.]
 
@@ -173,7 +178,8 @@ démonstration alignées sur le modèle** (raisonnement circulaire assumé), pas
 validée sur des annonces réelles d'utilisateurs.
 
 **Perspectives.** Davantage de données par gouvernorat, notamment hors de la côte ; réentraînement régulier ; photos des annonces ;
-interface en arabe et en anglais ; fond de carte dédié pour un trafic important ; temps de trajet réels à la place de la distance.
+traduction des noms de lieux (quartiers, gouvernorats, universités) en arabe, aujourd'hui écrits en lettres latines dans les trois langues ;
+traduction des textes saisis par les annonceurs ; fond de carte dédié pour un trafic important ; temps de trajet réels à la place de la distance.
 
 ## 11. Conclusion
 

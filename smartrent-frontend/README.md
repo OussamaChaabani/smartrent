@@ -62,4 +62,5 @@ Dans *Authentication → URL Configuration → Redirect URLs*, ajouter
 ## État actuel
 - Fonctionnel : navigation, inscription, connexion, déconnexion, mot de passe oublié, tri dans la recherche.
 - Réel, par l’API : profil, accueil, recherche, fiche, favoris, comparaison, dashboard et « mes annonces ».
-- À venir : estimation des prix par l’IA (phase 5), carte et photos (phase 6), arabe et anglais (phase 7).
+- Estimation des prix par l’IA (phase 5), carte (phase 6), français, anglais et arabe (phase 7) : faits. À venir : photos (6C).
+- Langues : `src/i18n/` (fichiers `locales/fr.json`, `en.json`, `ar.json`). Voir `CLAUDE.md`, section « Phase 7 ».
