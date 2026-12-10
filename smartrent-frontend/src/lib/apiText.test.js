@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { setLanguage } from '../i18n'
-import { activityText, summaryText } from './activity'
+import { activityLink, activityText, summaryText } from './activity'
 import { detailText } from './apiDetails'
 import { scoreLine } from './scoreText'
 
@@ -26,6 +26,10 @@ describe('textes écrits d’après les codes de l’API', () => {
   it('écrit les événements du dashboard', () => {
     expect(activityText({ type: 'view', name: 'A', count: 2 })).toBe('Vous avez consulté « A » (2 fois)')
     expect(activityText({ type: 'comparison', size: 3 })).toBe('Comparaison de 3 logements enregistrée')
+    expect(activityLink({ type: 'view', listing_id: 'abc' })).toBe('/logement/abc')
+    expect(activityLink({ type: 'favorite', listing_id: 'abc' })).toBe('/logement/abc')
+    expect(activityLink({ type: 'comparison', size: 2 })).toBe('/comparer')
+    expect(activityLink({ type: 'profile' })).toBe('/profil')
     setLanguage('en')
     expect(activityText({ type: 'favorite', name: 'A' })).toBe('You added “A” to your favourites')
   })

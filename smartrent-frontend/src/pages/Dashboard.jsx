@@ -6,7 +6,7 @@ import { AsyncContent } from '../components/states'
 import { useAuth } from '../context/AuthContext'
 import { useAsync } from '../hooks/useAsync'
 import { isolate, t } from '../i18n'
-import { activityText } from '../lib/activity'
+import { activityLink, activityText } from '../lib/activity'
 import { barPercent } from '../lib/chart'
 import { regionLabel } from '../constants/options'
 import { formatDay, formatDistance, formatPrice } from '../lib/format'
@@ -120,7 +120,7 @@ function Overview({ data }) {
                 {/* Liste figée, sans identifiant propre : la position suffit */}
                 {data.activity.map((entry, i) => (
                   <li key={i}>
-                    {activityText(entry)}
+                    <Link to={activityLink(entry)} state={{ from: '/dashboard' }} className="dashboard__activity-link">{activityText(entry)}</Link>
                     <span className="dashboard__date">{formatDay(entry.date)}</span>
                   </li>
                 ))}

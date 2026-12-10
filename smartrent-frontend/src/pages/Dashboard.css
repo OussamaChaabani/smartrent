@@ -129,6 +129,16 @@
   color: var(--color-text-secondary);
   font-size: 15px;
 }
+.pg-dashboard .dashboard__activity-link {
+  display: block;
+  min-height: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+.pg-dashboard .dashboard__activity-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
 .pg-dashboard .dashboard__date {
   display: block;
   color: var(--color-text-muted);

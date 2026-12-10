@@ -10,6 +10,12 @@ export function activityText({ type, name, count, size }) {
   }
 }
 
+// Page où mène un événement : la fiche du logement, la comparaison ou le profil
+export function activityLink({ type, listing_id: listingId }) {
+  if (listingId) return `/logement/${listingId}`
+  return type === 'comparison' ? '/comparer' : '/profil'
+}
+
 // Résumé d'une comparaison : liste { key, name, value } renvoyée par le backend
 export function summaryText(summary, { formatPrice, formatPercent, formatDistance, formatArea }) {
   const format = { lowest_total: formatPrice, best_score: formatPercent, nearest: formatDistance, largest: formatArea }
