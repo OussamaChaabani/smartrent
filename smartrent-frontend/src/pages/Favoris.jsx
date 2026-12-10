@@ -7,10 +7,11 @@ import { AsyncContent, EmptyState } from '../components/states'
 import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
+import { t } from '../i18n'
 import { getFavorites } from '../services/listings'
 import './Favoris.css'
 
-const countLabel = (n) => `${n} ${n > 1 ? 'logements sauvegardés' : 'logement sauvegardé'}`
+const countLabel = (n) => t('favorites.count', { count: n })
 
 export default function Favoris() {
   const state = useAsync(getFavorites)
@@ -24,7 +25,7 @@ export default function Favoris() {
     <PageLayout active="fav" className="pg-favoris">
       <div className="favorites__header">
         <div>
-          <h1 className="ui-title favorites__title">Mes favoris</h1>
+          <h1 className="ui-title favorites__title">{t('favorites.title')}</h1>
           {state.data && <p className="ui-text">{countLabel(listings.length)}</p>}
         </div>
         {listings.length > 0 && <CompareActions selection={selection} />}
@@ -40,8 +41,8 @@ export default function Favoris() {
         state={state}
         isEmpty={() => listings.length === 0}
         empty={
-          <EmptyState title="Aucun favori pour le moment" text="Ajoutez des logements à vos favoris pour les retrouver ici.">
-            <Link to="/recherche" className="ui-btn ui-btn--primary">Trouver des logements</Link>
+          <EmptyState title={t('favorites.emptyTitle')} text={t('favorites.emptyText')}>
+            <Link to="/recherche" className="ui-btn ui-btn--primary">{t('favorites.find')}</Link>
           </EmptyState>
         }
       >
@@ -61,7 +62,7 @@ export default function Favoris() {
             ))}
             <Link to="/recherche" className="favorites__more">
               <span aria-hidden="true">+</span>
-              Trouver d’autres logements
+              {t('favorites.findMore')}
             </Link>
           </div>
         )}

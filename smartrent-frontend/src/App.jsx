@@ -15,6 +15,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import ProtectedRoute from './components/ProtectedRoute'
 import SplashScreen from './components/SplashScreen'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { useLanguage } from './i18n'
 
 const NEW_PASSWORD_PATH = '/nouveau-mot-de-passe'
 
@@ -61,10 +62,12 @@ function AppRoutes() {
 }
 
 export default function App() {
+  // Changer de langue recrée les pages : tous les textes sont relus dans la nouvelle langue
+  const language = useLanguage()
   return (
     <AuthProvider>
       <ScrollToTop />
-      <AppRoutes />
+      <AppRoutes key={language} />
     </AuthProvider>
   )
 }

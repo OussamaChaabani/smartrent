@@ -82,7 +82,7 @@ describe('client de l’API', () => {
   it('ne boucle pas si l’API refuse aussi le nouveau jeton', async () => {
     const error = { code: 'unauthorized', message: 'Session invalide.' }
     const { api, fetcher, signOut } = setup([reply(401, { error }), reply(401, { error })])
-    await expect(api.get('/x')).rejects.toMatchObject(error)
+    await expect(api.get('/x')).rejects.toMatchObject({ code: 'unauthorized' })
     expect(fetcher).toHaveBeenCalledTimes(2)
     expect(signOut).not.toHaveBeenCalled()
   })

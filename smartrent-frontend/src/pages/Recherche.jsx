@@ -9,6 +9,7 @@ import MapView from '../components/MapView'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
 import { useAsync } from '../hooks/useAsync'
+import { t } from '../i18n'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { formatPrice } from '../lib/format'
@@ -58,7 +59,7 @@ function Results({ first, query, selection, favorites, onListings }) {
       {more.error && <p className="ui-alert ui-alert--error" role="alert">{more.error}</p>}
       {hasMore && (
         <button type="button" className="ui-btn ui-btn--secondary" onClick={loadMore} disabled={more.loading}>
-          {more.loading ? 'Chargement…' : 'Voir plus de logements'}
+          {more.loading ? t('search.loading') : t('search.more')}
         </button>
       )}
     </>
@@ -85,14 +86,14 @@ export default function Recherche() {
     <PageLayout active="search" className="pg-recherche" mainClassName="search">
       <div className="search__header">
         <div>
-          <h1 className="ui-title search__title">Logements recommandés pour vous</h1>
+          <h1 className="ui-title search__title">{t('search.title')}</h1>
           {context && (
             <p className="ui-text search__subtitle">
               {joinFacts(
-                context.place && `Autour de ${context.place}`,
+                context.place && t('search.around', { place: context.place }),
                 context.region,
-                `budget ${formatPrice(context.budget_max)} max`,
-                'classés selon votre profil',
+                t('search.budgetMax', { price: formatPrice(context.budget_max) }),
+                t('search.ranked'),
               )}
             </p>
           )}
@@ -108,14 +109,14 @@ export default function Recherche() {
 
       <div className="search__columns">
         {/* La clé remet les champs à jour et referme le panneau après chaque recherche */}
-        <Collapsible key={visit} className="search__filters" showLabel="Filtres" hideLabel="Masquer les filtres">
+        <Collapsible key={visit} className="search__filters" showLabel={t('search.filters')} hideLabel={t('search.hideFilters')}>
           <FilterSidebar filters={filters} onApply={apply} />
         </Collapsible>
 
         <section className="search__results">
           <div className="search__sort">
             <span className="search__count">
-              {data && <><strong>{data.total} {data.total > 1 ? 'logements' : 'logement'}</strong> · </>}trier par
+              {data && <><strong>{t('search.count', { count: data.total })}</strong> · </>}{t('search.sortBy')}
             </span>
             {SORTS.map(({ key, label }) => (
               <button
@@ -134,13 +135,13 @@ export default function Recherche() {
             isEmpty={(result) => result.listings.length === 0}
             empty={
               <EmptyState
-                title="Aucun logement trouvé"
-                text={filtered ? 'Élargissez vos filtres pour voir davantage d’annonces.' : 'Aucune annonce dans la région de votre profil pour le moment.'}
+                title={t('search.emptyTitle')}
+                text={filtered ? t('search.emptyFiltered') : t('search.emptyPlain')}
               >
                 {filtered ? (
-                  <button type="button" className="ui-btn ui-btn--primary" onClick={() => apply(NO_FILTERS)}>Réinitialiser les filtres</button>
+                  <button type="button" className="ui-btn ui-btn--primary" onClick={() => apply(NO_FILTERS)}>{t('search.resetFilters')}</button>
                 ) : (
-                  <Link to="/profil" className="ui-btn ui-btn--primary">Modifier mon profil</Link>
+                  <Link to="/profil" className="ui-btn ui-btn--primary">{t('search.editProfile')}</Link>
                 )}
               </EmptyState>
             }
@@ -149,9 +150,9 @@ export default function Recherche() {
           </AsyncContent>
         </section>
 
-        <Collapsible className="search__map-slot" showLabel="Afficher la carte" hideLabel="Masquer la carte">
+        <Collapsible className="search__map-slot" showLabel={t('search.showMap')} hideLabel={t('search.hideMap')}>
           <section className="search__map">
-            <div className="search__map-title">Carte</div>
+            <div className="search__map-title">{t('search.map')}</div>
             <MapView listings={data ? mapped : []} origin={originOf(context)} from={query ? `/recherche?${query}` : '/recherche'} className="search__map-canvas" />
           </section>
         </Collapsible>

@@ -3,16 +3,17 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import PageLayout from '../components/PageLayout'
 import { MIN_PASSWORD_LENGTH, PROFILE_DEFAULTS, USER_STATUSES } from '../constants/options'
 import { useAuth } from '../context/AuthContext'
+import { t } from '../i18n'
 import { translateAuthError } from '../lib/authErrors'
 import { safeReturnPath } from '../lib/redirect'
 import { emailError } from '../lib/validation'
 import './Login.css'
 
-const BENEFITS = [
-  'Recommandations classées par compatibilité',
-  'Prix estimé comparé au prix de l’annonce',
-  'Coût mensuel global avec le transport',
-  'Comparaison de plusieurs logements',
+const benefits = () => [
+  t('login.benefits.ranked'),
+  t('login.benefits.estimate'),
+  t('login.benefits.cost'),
+  t('login.benefits.compare'),
 ]
 
 export default function Login() {
@@ -48,7 +49,7 @@ export default function Login() {
     e.preventDefault()
     setError('')
     setInfo('')
-    if (isSignup && !form.fullName.trim()) return setError('Indiquez votre nom complet.')
+    if (isSignup && !form.fullName.trim()) return setError(t('login.nameRequired'))
     const invalidEmail = emailError(form.email)
     if (invalidEmail) return setError(invalidEmail)
     setBusy(true)
@@ -66,7 +67,7 @@ export default function Login() {
         })
         if (error) return setError(translateAuthError(error.message))
         if (data.session) navigate(redirectTo, { replace: true })
-        else setInfo('Compte créé. Vérifiez votre boîte mail pour confirmer votre adresse, puis connectez-vous.')
+        else setInfo(t('login.created'))
       }
     } finally {
       setBusy(false)
@@ -80,7 +81,7 @@ export default function Login() {
     if (invalidEmail) return setError(invalidEmail)
     const { error } = await resetPassword(form.email.trim())
     if (error) setError(translateAuthError(error.message))
-    else setInfo('Un e-mail de réinitialisation vous a été envoyé.')
+    else setInfo(t('login.resetSent'))
   }
 
   const shownError = error || sessionError
@@ -90,24 +91,24 @@ export default function Login() {
       <section className="login__form-side">
         <div className="login__content">
           <div>
-            <h1 className="ui-title login__title">Bienvenue sur SmartRent</h1>
-            <p className="ui-text">Accédez à vos recommandations et à vos favoris.</p>
+            <h1 className="ui-title login__title">{t('login.welcome')}</h1>
+            <p className="ui-text">{t('login.intro')}</p>
           </div>
 
           <div className="login__tabs" role="tablist">
-            <button type="button" className="login__tab" onClick={() => switchMode('login')} role="tab" aria-selected={isLogin}>Connexion</button>
-            <button type="button" className="login__tab" onClick={() => switchMode('signup')} role="tab" aria-selected={isSignup}>Inscription</button>
+            <button type="button" className="login__tab" onClick={() => switchMode('login')} role="tab" aria-selected={isLogin}>{t('login.tabLogin')}</button>
+            <button type="button" className="login__tab" onClick={() => switchMode('signup')} role="tab" aria-selected={isSignup}>{t('login.tabSignup')}</button>
           </div>
 
           <form className="ui-stack" onSubmit={onSubmit} noValidate>
             {isSignup && (
               <>
                 <div className="ui-field">
-                  <label htmlFor="nom" className="ui-label">Nom complet</label>
+                  <label htmlFor="nom" className="ui-label">{t('login.fullName')}</label>
                   <input id="nom" className="ui-input" type="text" autoComplete="name" value={form.fullName} onChange={set('fullName')} />
                 </div>
                 <div className="ui-field">
-                  <label htmlFor="statut" className="ui-label">Je suis</label>
+                  <label htmlFor="statut" className="ui-label">{t('login.iAm')}</label>
                   <select id="statut" className="ui-input" value={form.status} onChange={set('status')}>
                     {USER_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                   </select>
@@ -115,29 +116,29 @@ export default function Login() {
               </>
             )}
             <div className="ui-field">
-              <label htmlFor="mail" className="ui-label">Adresse e-mail</label>
+              <label htmlFor="mail" className="ui-label">{t('login.email')}</label>
               <input id="mail" className="ui-input" type="email" autoComplete="email" required value={form.email} onChange={set('email')} />
             </div>
             <div className="ui-field">
-              <label htmlFor="mdp" className="ui-label">Mot de passe</label>
+              <label htmlFor="mdp" className="ui-label">{t('login.password')}</label>
               <input id="mdp" className="ui-input" type="password" autoComplete={isLogin ? 'current-password' : 'new-password'} required minLength={MIN_PASSWORD_LENGTH} value={form.password} onChange={set('password')} />
-              {isSignup && <span className="ui-hint">{MIN_PASSWORD_LENGTH} caractères minimum.</span>}
+              {isSignup && <span className="ui-hint">{t('login.minChars', { count: MIN_PASSWORD_LENGTH })}</span>}
             </div>
 
             {shownError && <p role="alert" className="ui-alert ui-alert--error">{shownError}</p>}
             {info && <p role="status" className="ui-alert ui-alert--success">{info}</p>}
 
             <button type="submit" className="ui-btn ui-btn--primary" disabled={busy}>
-              {busy ? 'Patientez…' : isLogin ? 'Se connecter' : 'Créer mon compte'}
+              {busy ? t('common.busy') : isLogin ? t('login.submitLogin') : t('login.submitSignup')}
             </button>
 
             {isLogin ? (
               <span className="login__note">
-                Mot de passe oublié ?{' '}
-                <button type="button" className="ui-link-button" onClick={onReset}>Réinitialiser</button>
+                {t('login.forgot')}{' '}
+                <button type="button" className="ui-link-button" onClick={onReset}>{t('login.reset')}</button>
               </span>
             ) : (
-              <span className="login__note">Étape suivante : définir votre profil de recherche.</span>
+              <span className="login__note">{t('login.next')}</span>
             )}
           </form>
         </div>
@@ -145,9 +146,9 @@ export default function Login() {
 
       <aside className="login__aside">
         <div className="login__aside-content">
-          <h2>Une recherche plus rapide, plus claire, plus juste.</h2>
+          <h2>{t('login.asideTitle')}</h2>
           <div className="login__benefits">
-            {BENEFITS.map((benefit) => <span key={benefit}>✓ {benefit}</span>)}
+            {benefits().map((benefit) => <span key={benefit}>✓ {benefit}</span>)}
           </div>
         </div>
       </aside>

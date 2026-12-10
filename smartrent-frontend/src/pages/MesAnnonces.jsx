@@ -6,6 +6,7 @@ import { AsyncContent, EmptyState } from '../components/states'
 import { useAuth } from '../context/AuthContext'
 import { estimateNotice } from '../lib/estimate'
 import { useAsync } from '../hooks/useAsync'
+import { t } from '../i18n'
 import { createListing, deleteListing, getMyListings, updateListing } from '../services/myListings'
 import { getPlaces } from '../services/places'
 import './MesAnnonces.css'
@@ -19,13 +20,9 @@ const load = async () => {
   return { listings, places }
 }
 
-const SAVED = {
-  active: 'Annonce enregistrée : elle est en ligne.',
-  draft: 'Annonce enregistrée en brouillon.',
-  archived: 'Annonce retirée de la recherche.',
-}
+const SAVED = ['active', 'draft', 'archived']
 
-const savedMessage = (listing) => [SAVED[listing.status], estimateNotice(listing)].filter(Boolean).join(' ')
+const savedMessage = (listing) => [SAVED.includes(listing.status) ? t(`mine.saved.${listing.status}`) : '', estimateNotice(listing)].filter(Boolean).join(' ')
 
 function Manager({ initial, places }) {
   const { profile } = useAuth()
@@ -52,7 +49,7 @@ function Manager({ initial, places }) {
         setListings((all) => all.map((l) => (l.id === saved.id ? { ...saved, views: l.views } : l)))
         setMessage(savedMessage(saved))
       } else {
-        setMessage('Aucune modification à enregistrer.')
+        setMessage(t('mine.noChange'))
       }
       setEditingId(null)
       return
@@ -68,7 +65,7 @@ function Manager({ initial, places }) {
     await deleteListing(id)
     setListings((all) => all.filter((l) => l.id !== id))
     if (id === editingId) setEditingId(null)
-    setMessage('Annonce supprimée.')
+    setMessage(t('mine.deleted'))
   }
 
   return (
@@ -78,9 +75,9 @@ function Manager({ initial, places }) {
       </div>
       <div className="my__columns">
         <section className="ui-card my__list">
-          <h2 className="ui-card__title">Mes annonces ({listings.length})</h2>
+          <h2 className="ui-card__title">{t('mine.listTitle', { count: listings.length })}</h2>
           {listings.length === 0 ? (
-            <EmptyState title="Aucune annonce" text="Ajoutez votre première annonce avec le formulaire." />
+            <EmptyState title={t('mine.emptyTitle')} text={t('mine.emptyText')} />
           ) : (
             listings.map((listing) => (
               <MyListingItem
@@ -94,7 +91,7 @@ function Manager({ initial, places }) {
           )}
         </section>
         <section className="ui-card my__form" ref={formSection}>
-          <h2 className="ui-card__title">{editing ? 'Modifier l’annonce' : 'Ajouter une annonce'}</h2>
+          <h2 className="ui-card__title">{editing ? t('mine.edit') : t('mine.add')}</h2>
           <ListingForm
             key={editingId ?? `nouvelle-${blank}`}
             listing={editing}
@@ -114,8 +111,8 @@ export default function MesAnnonces() {
 
   return (
     <PageLayout active="mine" className="pg-mesannonces">
-      <h1 className="ui-title my__title">Mes annonces</h1>
-      <p className="ui-text my__subtitle">Publiez, modifiez ou retirez vos annonces.</p>
+      <h1 className="ui-title my__title">{t('mine.title')}</h1>
+      <p className="ui-text my__subtitle">{t('mine.subtitle')}</p>
       <AsyncContent state={state}>
         {(data) => <Manager initial={data.listings} places={data.places} />}
       </AsyncContent>

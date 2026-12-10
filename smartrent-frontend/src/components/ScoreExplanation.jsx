@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { formatPercent } from '../lib/format'
 import { ignoredText } from '../lib/listingText'
 import './ScoreExplanation.css'
@@ -6,7 +7,7 @@ import './ScoreExplanation.css'
 export default function ScoreExplanation({ details, ignored, context }) {
   return (
     <section className="ui-card">
-      <h2 className="ui-card__title">Comment ce score est obtenu</h2>
+      <h2 className="ui-card__title">{t('score.title')}</h2>
       <div className="score-explanation">
         {details.map((criterion) => (
           <div key={criterion.key}>
@@ -17,13 +18,13 @@ export default function ScoreExplanation({ details, ignored, context }) {
       </div>
       {ignored.length > 0 && (
         <div className="score-explanation__ignored">
-          <p className="ui-note">Critères non notés, sans effet sur le score :</p>
+          <p className="ui-note">{t('score.ignoredIntro')}</p>
           <ul>
             {ignored.map((criterion) => <li key={criterion.key}>{ignoredText(criterion, context)}</li>)}
           </ul>
         </div>
       )}
-      <p className="ui-note">Le score pondère les critères notés selon les priorités de votre profil.</p>
+      <p className="ui-note">{t('score.footnote')}</p>
     </section>
   )
 }

@@ -1,4 +1,5 @@
 // Passage entre le profil de l'API et les champs du formulaire
+import { t } from '../i18n'
 import { ALL_TUNISIA, EQUIPMENTS, PROFILE_DEFAULTS, REGIONS, SCORE_WEIGHTS, SEARCH_REGIONS } from '../constants/options'
 
 const PREFERENCES = EQUIPMENTS.map((e) => e.preference)
@@ -30,10 +31,10 @@ export function toForm(profile) {
 // { payload } si le formulaire est valide, sinon { error }
 export function toPayload(form) {
   const fullName = form.full_name.trim()
-  if (!fullName) return { error: 'Indiquez votre nom complet.' }
+  if (!fullName) return { error: t('login.nameRequired') }
   const surface = Number(form.surface_min)
   if (String(form.surface_min).trim() === '' || !Number.isInteger(surface) || surface < 0 || surface > 10000) {
-    return { error: 'La superficie minimale doit être un nombre entier de m².' }
+    return { error: t('profileForm.errors.surface') }
   }
   const numbers = Object.fromEntries(WEIGHTS.map((column) => [column, Number(form[column])]))
   return { payload: { ...form, ...numbers, full_name: fullName, surface_min: surface } }

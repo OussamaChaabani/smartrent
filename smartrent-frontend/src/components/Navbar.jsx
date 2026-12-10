@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, initialsOf } from '../context/AuthContext'
+import { t } from '../i18n'
+import LanguageSwitcher from './LanguageSwitcher'
 import Logo from './Logo'
 import './Navbar.css'
 
 const LINKS = [
-  { key: 'search', label: 'Rechercher', to: '/recherche' },
-  { key: 'compare', label: 'Comparer', to: '/comparer' },
-  { key: 'fav', label: 'Favoris', to: '/favoris' },
-  { key: 'dash', label: 'Tableau de bord', to: '/dashboard' },
-  { key: 'mine', label: 'Mes annonces', to: '/mes-annonces' },
+  { key: 'search', label: 'nav.search', to: '/recherche' },
+  { key: 'compare', label: 'nav.compare', to: '/comparer' },
+  { key: 'fav', label: 'nav.favorites', to: '/favoris' },
+  { key: 'dash', label: 'nav.dashboard', to: '/dashboard' },
+  { key: 'mine', label: 'nav.mine', to: '/mes-annonces' },
 ]
 
 export default function Navbar({ active = '' }) {
@@ -49,8 +51,9 @@ export default function Navbar({ active = '' }) {
 
       {guest ? (
         <div className="navbar__guest">
-          <Link to="/login" state={state} className="btn2">Se connecter</Link>
-          <Link to="/login?mode=signup" state={state} className="btn1">Créer un compte</Link>
+          <LanguageSwitcher />
+          <Link to="/login" state={state} className="btn2">{t('nav.login')}</Link>
+          <Link to="/login?mode=signup" state={state} className="btn1">{t('nav.signup')}</Link>
         </div>
       ) : (
         <>
@@ -58,21 +61,22 @@ export default function Navbar({ active = '' }) {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
-            Menu
+            {t('nav.menu')}
           </button>
           <div id="navbar-menu" className={open ? 'navbar__menu navbar__menu--open' : 'navbar__menu'}>
-            <nav className="navbar__links" aria-label="Navigation principale">
+            <nav className="navbar__links" aria-label={t('nav.main')}>
               {LINKS.map((l) => (
-                <Link key={l.key} to={l.to} onClick={close} className={l.key === active ? 'nl on' : 'nl'}>{l.label}</Link>
+                <Link key={l.key} to={l.to} onClick={close} className={l.key === active ? 'nl on' : 'nl'}>{t(l.label)}</Link>
               ))}
             </nav>
             <div className="navbar__actions">
-              <Link to="/mes-annonces" onClick={close} className="btn2">Publier une annonce</Link>
-              <Link to="/profil" onClick={close} className="navbar__profile" aria-label="Mon profil" title={displayName}>
+              <LanguageSwitcher />
+              <Link to="/mes-annonces" onClick={close} className="btn2">{t('nav.publish')}</Link>
+              <Link to="/profil" onClick={close} className="navbar__profile" aria-label={t('nav.profile')} title={displayName}>
                 <span className="navbar__avatar">{initialsOf(displayName)}</span>
-                <span className="navbar__profile-label">Mon profil</span>
+                <span className="navbar__profile-label">{t('nav.profile')}</span>
               </Link>
-              <button type="button" onClick={logout} className="btn2">Déconnexion</button>
+              <button type="button" onClick={logout} className="btn2">{t('nav.logout')}</button>
             </div>
           </div>
         </>

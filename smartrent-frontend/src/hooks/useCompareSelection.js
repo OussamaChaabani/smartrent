@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { t } from '../i18n'
 import { MAX_COMPARED, readSelection, toggleSelection, writeSelection } from '../lib/compareSelection'
 
 export function useCompareSelection() {
@@ -18,7 +19,7 @@ export function useCompareSelection() {
     includes: (id) => ids.includes(id),
     toggle(id) {
       const next = toggleSelection(ids, id)
-      setMessage(next.full ? `La comparaison est limitée à ${MAX_COMPARED} logements. Retirez-en un d’abord.` : '')
+      setMessage(next.full ? t('compareSelection.full', { count: MAX_COMPARED }) : '')
       if (!next.full) save(next.ids)
     },
     clear() {

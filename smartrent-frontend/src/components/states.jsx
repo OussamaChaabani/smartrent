@@ -1,7 +1,8 @@
+import { t } from '../i18n'
 import { ApiError } from '../lib/apiError'
 import './states.css'
 
-export function Loader({ label = 'Chargement…' }) {
+export function Loader({ label = t('state.loading') }) {
   return (
     <div className="state" role="status">
       <span className="state__spinner" aria-hidden="true" />
@@ -10,11 +11,11 @@ export function Loader({ label = 'Chargement…' }) {
   )
 }
 
-export function ErrorMessage({ message = 'Impossible de charger les données.', onRetry, children }) {
+export function ErrorMessage({ message = t('state.loadError'), onRetry, children }) {
   return (
     <div className="state" role="alert">
       <p className="ui-alert ui-alert--error">{message}</p>
-      {onRetry && <button type="button" className="ui-btn ui-btn--primary" onClick={onRetry}>Réessayer</button>}
+      {onRetry && <button type="button" className="ui-btn ui-btn--primary" onClick={onRetry}>{t('state.retry')}</button>}
       {children}
     </div>
   )

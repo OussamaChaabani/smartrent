@@ -1,5 +1,6 @@
 // Passage entre une annonce de l'API et les champs du formulaire
 import { EQUIPMENTS, REGIONS } from '../constants/options'
+import { t } from '../i18n'
 
 const FLAGS = ['furnished', ...EQUIPMENTS.map((e) => e.column)]
 const TEXTS = ['title', 'district', 'address', 'description']
@@ -23,11 +24,11 @@ export const formOf = (listing) => ({
 })
 
 const RULES = {
-  price: { min: 1, max: 100000, message: 'Le loyer doit être un montant entier en dinars.' },
-  surface: { min: 1, max: 10000, message: 'La superficie doit être un nombre entier de m².' },
-  rooms: { min: 1, max: 20, message: 'Le nombre de pièces est invalide.' },
-  floor: { min: -2, max: 100, message: 'L’étage doit être un nombre entier (0 pour le rez-de-chaussée).' },
-  charges_est: { min: 0, max: 10000, message: 'Les charges doivent être un montant entier en dinars.' },
+  price: { min: 1, max: 100000, message: 'listingForm.errors.price' },
+  surface: { min: 1, max: 10000, message: 'listingForm.errors.surface' },
+  rooms: { min: 1, max: 20, message: 'listingForm.errors.rooms' },
+  floor: { min: -2, max: 100, message: 'listingForm.errors.floor' },
+  charges_est: { min: 0, max: 10000, message: 'listingForm.errors.charges_est' },
 }
 
 // Valeurs prêtes pour l'API, ou { error }
@@ -36,17 +37,17 @@ function read(form) {
   for (const column of FLAGS) values[column] = form[column]
   for (const column of TEXTS) values[column] = form[column].trim() || null
 
-  if (!values.title || values.title.length < 3) return { error: 'Le titre doit contenir au moins 3 caractères.' }
-  if (!isRegion(values.region)) return { error: 'Choisissez le gouvernorat du logement.' }
+  if (!values.title || values.title.length < 3) return { error: t('listingForm.errors.title') }
+  if (!isRegion(values.region)) return { error: t('listingForm.errors.region') }
 
   for (const column of NUMBERS) {
     const text = String(form[column]).trim()
     const { min, max, message } = RULES[column]
     const number = Number(text)
-    if (text && (!Number.isInteger(number) || number < min || number > max)) return { error: message }
+    if (text && (!Number.isInteger(number) || number < min || number > max)) return { error: t(message) }
     values[column] = text ? number : null
   }
-  if (values.price === null) return { error: 'Indiquez le loyer mensuel.' }
+  if (values.price === null) return { error: t('listingForm.errors.priceMissing') }
   return { values }
 }
 

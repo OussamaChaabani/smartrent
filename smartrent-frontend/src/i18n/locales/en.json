@@ -1,0 +1,624 @@
+{
+  "nav": {
+    "search": "Search",
+    "compare": "Compare",
+    "favorites": "Favorites",
+    "dashboard": "Dashboard",
+    "mine": "My listings",
+    "login": "Log in",
+    "signup": "Create an account",
+    "menu": "Menu",
+    "main": "Main navigation",
+    "publish": "Post a listing",
+    "profile": "My profile",
+    "logout": "Log out",
+    "language": "Language"
+  },
+  "footer": {
+    "tagline": "SmartRent · Smart rental assistance platform",
+    "project": "Academic project · Tunisia · 2026"
+  },
+  "state": {
+    "loading": "Loading…",
+    "loadError": "Unable to load the data.",
+    "retry": "Try again",
+    "renderError": "Something went wrong while displaying this page."
+  },
+  "locationNotice": {
+    "text": "Choose your place of study or work to see distances and a suitable transport cost.",
+    "link": "Complete my profile"
+  },
+  "compare": {
+    "toggle": "Compare",
+    "go": "Compare selection ({{count}})",
+    "one": "1 home selected: add another one",
+    "pick": "Tick {{min}} to {{max}} homes to compare",
+    "clear": "Clear selection"
+  },
+  "options": {
+    "status": {
+      "etudiant": "Student",
+      "travailleur": "Worker",
+      "particulier": "Individual"
+    },
+    "type": {
+      "appartement": "Apartment",
+      "studio": "Studio",
+      "maison": "House",
+      "colocation": "Shared flat"
+    },
+    "noPreference": "No preference",
+    "bedrooms": {
+      "all": "Any",
+      "threePlus": "3 or more"
+    },
+    "furnished": {
+      "yes": "Furnished",
+      "no": "Unfurnished"
+    },
+    "equipment": {
+      "parking": "Parking",
+      "near_transport": "Public transport nearby",
+      "air_conditioning": "Air conditioning",
+      "heating": "Heating",
+      "elevator": "Elevator",
+      "garden": "Garden / terrace"
+    },
+    "weight": {
+      "budget": "Budget",
+      "distance": "Distance",
+      "surface": "Area",
+      "equipment": "Amenities",
+      "price": "Price in line with the estimate"
+    },
+    "listingStatus": {
+      "active": "Online",
+      "draft": "Draft",
+      "archived": "Archived"
+    },
+    "flag": {
+      "ok": "Fair price",
+      "good": "Good deal",
+      "high": "Above the estimate",
+      "low": "Below the estimate"
+    },
+    "region": {
+      "all": "All of Tunisia",
+      "grandTunis": "Greater Tunis"
+    }
+  },
+  "estimate": {
+    "label": "AI-estimated price",
+    "testLabel": "Estimated price (test data)",
+    "unavailable": {
+      "type_non_couvert": "Estimate not available for this type of home (shared flat, hostel).",
+      "gouvernorat_non_couvert": "Estimate not available for this governorate: not enough data.",
+      "default": "Estimate not available for this home."
+    },
+    "rareDistrict": "This neighbourhood is poorly represented in our data: the estimate is less accurate.",
+    "range": "suggested range: {{range}}",
+    "rangeText": "{{low}} to {{high}}"
+  },
+  "format": {
+    "unit": {
+      "price": "TND",
+      "km": "km",
+      "area": "m²"
+    },
+    "bedrooms_one": "{{count}} bedroom",
+    "bedrooms_other": "{{count}} bedrooms",
+    "floor": {
+      "ground": "Ground floor",
+      "first": "1st floor",
+      "nth": "Floor {{n}}"
+    },
+    "furnished": "Furnished",
+    "unfurnished": "Unfurnished"
+  },
+  "listingText": {
+    "distanceUnknown": "Distance unknown",
+    "distanceFrom": "{{distance}} from {{place}}",
+    "yourPlace": "your place",
+    "totalAll": "≈ {{price}} / month all included",
+    "totalNoTransport": "≈ {{price}} / month excluding transport (unknown)",
+    "publishedToday": "posted today",
+    "publishedAgo_one": "posted {{count}} day ago",
+    "publishedAgo_other": "posted {{count}} days ago",
+    "criteria": {
+      "budget": "Budget",
+      "distance": "Distance",
+      "surface": "Area",
+      "equipment": "Amenities",
+      "price": "Price"
+    },
+    "ignored": "{{criterion}}: {{reason}}",
+    "reason": {
+      "location_missing_known": "this home’s position is unknown",
+      "location_missing_profile": "no place of study or work in your profile",
+      "surface_missing": "the area is not stated",
+      "no_preference": "your profile states no preference",
+      "estimate_missing": "no price estimate yet",
+      "equipment_missing": "no amenity is stated, so the estimate would be too low",
+      "default": "data unavailable"
+    }
+  },
+  "auth": {
+    "errors": {
+      "invalidLogin": "Incorrect email or password.",
+      "alreadyExists": "An account already exists with this email.",
+      "passwordShort": "The password must be at least 6 characters long.",
+      "passwordSame": "Choose a password different from the old one.",
+      "notConfirmed": "Confirm your email before logging in.",
+      "invalidEmail": "Invalid email address.",
+      "rateLimit": "Too many attempts. Please wait a moment before trying again.",
+      "sessionExpired": "Your session has expired. Request a new link.",
+      "network": "Unable to reach the server. Check your connection and the .env file.",
+      "generic": "Something went wrong."
+    }
+  },
+  "validation": {
+    "emailRequired": "Enter your email address."
+  },
+  "profile": {
+    "summary": {
+      "budget": "Budget",
+      "budgetMax": "{{price}} max",
+      "place": "Place",
+      "placeEmpty": "To be filled in",
+      "region": "Region",
+      "distance": "Distance",
+      "distanceMax": "{{distance}} max",
+      "home": "Home",
+      "areaMin": "{{area}} min",
+      "amenities": "Amenities",
+      "none": "None"
+    }
+  },
+  "listingForm": {
+    "title": "Title",
+    "titlePlaceholder": "E.g. furnished S+1",
+    "type": "Type of home",
+    "region": "Region",
+    "regionPlaceholder": "Choose a governorate",
+    "district": "Neighbourhood",
+    "districtHint": "Pick a neighbourhood from the list so that the distance to the home can be calculated.",
+    "districtInvite": "Specify the neighbourhood: the price estimate depends on it a lot, and without it the estimate stays approximate.",
+    "address": "Address (optional)",
+    "addressPlaceholder": "Street, city",
+    "price": "Rent (TND / month)",
+    "charges": "Charges (TND / month)",
+    "optional": "Optional",
+    "surface": "Area (m²)",
+    "rooms": "Rooms",
+    "floor": "Floor (0 = ground)",
+    "amenities": "Amenities",
+    "amenitiesInvite": "Tick the home’s amenities (furnished, parking, air conditioning, heating, elevator): the price estimate is more reliable and does not compare your rent with a home without amenities.",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe the home",
+    "cancel": "Cancel",
+    "publish": "Publish the listing",
+    "saveDraft": "Save as draft",
+    "save": "Save changes",
+    "withdraw": "Remove from search",
+    "estimatePending": "Price estimate: it will be calculated when you save.",
+    "estimateRecalc": "It is recalculated when you save changes.",
+    "errors": {
+      "price": "The rent must be a whole amount in dinars.",
+      "surface": "The area must be a whole number of m².",
+      "rooms": "The number of rooms is invalid.",
+      "floor": "The floor must be a whole number (0 for the ground floor).",
+      "charges_est": "The charges must be a whole amount in dinars.",
+      "title": "The title must contain at least 3 characters.",
+      "region": "Choose the home’s governorate.",
+      "priceMissing": "Enter the monthly rent."
+    }
+  },
+  "priceAnalysis": {
+    "title": "Price analysis",
+    "pending": "The estimate is not yet available for this listing.",
+    "listingPrice": "Listing price",
+    "gap": "Gap",
+    "range": "Suggested range: {{range}}.",
+    "captionEstimate": "Estimated {{value}}",
+    "captionListing": "Listing {{value}}",
+    "noAmenity": "No amenity is stated in this listing: the estimate is less reliable.",
+    "noAmenityOwner": "No amenity is stated in this listing: the estimate is less reliable; tick the amenities in “My listings” to improve it.",
+    "noDistrict": "No neighbourhood is stated in this listing: the estimate is less accurate.",
+    "noDistrictOwner": "No neighbourhood is stated in this listing: the estimate is less accurate; specify the neighbourhood in “My listings” to improve it.",
+    "message": {
+      "ok": "The asking price is close to the estimate for similar homes.",
+      "good": "The asking price is below the estimate for similar homes.",
+      "high": "The asking price is above the estimate for similar homes.",
+      "low": "The asking price is well below the estimate. Check the home’s characteristics."
+    },
+    "disclaimer": "Indicative estimate provided as a decision aid. It proves neither the quality nor the reliability of a listing."
+  },
+  "listing": {
+    "view": "View {{name}}",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "viewSheet": "View details"
+  },
+  "favoriteCard": {
+    "rent": "Rent",
+    "costNoTransport": "Cost excluding transport (unknown)",
+    "costTotal": "Estimated total cost",
+    "remove": "Remove"
+  },
+  "filters": {
+    "title": "Filters",
+    "region": "Region",
+    "regionProfile": "The one in my profile",
+    "priceMax": "Maximum rent",
+    "distanceMax": "Maximum distance",
+    "unlimited": "No limit",
+    "surfaceMin": "Minimum area (m²)",
+    "surfacePlaceholder": "No minimum",
+    "bedrooms": "Bedrooms",
+    "furnishing": "Furnishing",
+    "amenities": "Amenities",
+    "apply": "Apply filters",
+    "reset": "Reset",
+    "editProfile": "Edit my search profile"
+  },
+  "homeSearch": {
+    "place": "Place of study or work",
+    "myPlace": "My place: {{name}}",
+    "choosePlace": "Choose a place",
+    "budget": "Max budget (TND)",
+    "budgetPlaceholder": "E.g. 600",
+    "submit": "Search",
+    "note": "The chosen place and budget are saved in your profile.",
+    "errors": {
+      "budget": "The budget must be a whole amount in dinars."
+    }
+  },
+  "myListing": {
+    "views_one": "{{count}} view",
+    "views_other": "{{count}} views",
+    "confirm": "Delete permanently?",
+    "confirmYes": "Yes, delete",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "score": {
+    "title": "How this score is obtained",
+    "ignoredIntro": "Criteria not scored, with no effect on the score:",
+    "footnote": "The score weights the scored criteria according to the priorities in your profile."
+  },
+  "cost": {
+    "title": "Total monthly cost",
+    "rent": "Rent",
+    "transport": "Transport",
+    "transportBy": {
+      "distance": "Transport (based on distance)",
+      "listing": "Transport (stated in the listing)"
+    },
+    "unknown": "Unknown",
+    "chargesDefault": "Charges (default flat rate)",
+    "chargesListing": "Charges (stated in the listing)",
+    "totalNoTransport": "Total excluding transport",
+    "total": "Estimated total",
+    "note": "Transport and charges are estimates."
+  },
+  "rentChart": {
+    "listings_one": "{{count}} listing",
+    "listings_other": "{{count}} listings",
+    "legend": "Dotted line: your budget ({{budget}}). Average of the online listings, excluding shared flats; a single listing in a neighbourhood is an example, not an average."
+  },
+  "map": {
+    "empty": "No known position for these homes: the map will appear as soon as they have one.",
+    "loading": "Loading the map…",
+    "label": "Map of homes",
+    "group_one": "{{count}} home",
+    "group_other": "{{count}} homes",
+    "yourPlace": "Your place",
+    "compatible": "{{score}}% compatible",
+    "approximate": "Approximate position (centre of the neighbourhood)."
+  },
+  "home": {
+    "features": {
+      "score": {
+        "title": "Compatibility score",
+        "text": "Each listing is scored against your budget, the distance and your preferences, with an explanation of the score."
+      },
+      "estimate": {
+        "text": "The expected rent is compared with the listing price. The price is estimated by a machine-learning model trained on listings from several governorates."
+      },
+      "atypical": {
+        "title": "Unusual prices flagged",
+        "text": "A large gap with similar homes is flagged as a decision aid, not as an accusation."
+      },
+      "cost": {
+        "title": "Total monthly cost",
+        "text": "Rent + transport + estimated charges: compare the real budget, not just the rent."
+      }
+    },
+    "steps": {
+      "profile": {
+        "title": "Create your profile",
+        "text": "Budget, place of study or work, maximum distance, area, furnished, parking."
+      },
+      "recommend": {
+        "title": "See your recommendations",
+        "text": "Listings are ranked by compatibility, can be filtered and are shown on the map."
+      },
+      "compare": {
+        "title": "Compare and decide",
+        "text": "Put several homes side by side: price, estimated price, distance and total cost."
+      }
+    },
+    "costs": {
+      "a": {
+        "name": "Home A · far away",
+        "detail": "Rent 450 + transport 90"
+      },
+      "b": {
+        "name": "Home B · nearby",
+        "detail": "Rent 500 + transport 15"
+      }
+    },
+    "hero": {
+      "tag": "Property rental · Tunisia",
+      "title": "Find the home that suits you, at the right price.",
+      "lead": "SmartRent compares listings, estimates a home’s price and calculates its real cost including transport, so you can decide faster and better.",
+      "promise1": "Personalised recommendations",
+      "promise3": "Transparent total cost"
+    },
+    "example": {
+      "suffix": "match",
+      "title": "Furnished S+1 · Le Bardo",
+      "r1": "✓ Within budget",
+      "r2": "✓ 1.8 km from your place",
+      "r3": "✓ Furnished, transport nearby",
+      "price": "Estimated price 500 DT · in line with the market"
+    },
+    "problem": {
+      "title": "Looking for a home should not be a headache",
+      "text": "Several platforms, criteria to compare by hand, prices that are hard to judge. SmartRent brings everything together in one place."
+    },
+    "cost": {
+      "title": "The cheapest is not always the least expensive",
+      "text": "A low rent far from your university or workplace drives up transport costs and lost time. SmartRent adds everything up for you.",
+      "note": "Illustrative example, amounts in DT per month."
+    },
+    "how": {
+      "title": "How it works"
+    },
+    "cta": {
+      "title": "Ready to find your next home?",
+      "text": "Complete your profile in two minutes.",
+      "button": "Complete my profile"
+    }
+  },
+  "comparer": {
+    "rows": {
+      "compat": "Compatibility",
+      "rent": "Rent",
+      "gap": "Gap from the estimate",
+      "surface": "Area",
+      "bedrooms": "Bedrooms",
+      "floor": "Floor",
+      "distance": "Distance from {{place}}",
+      "yourPlace": "your place",
+      "furnished": "Furnishing",
+      "equipment": "Equipment",
+      "transport": "Estimated transport",
+      "unknown": "Unknown",
+      "charges": "Estimated charges",
+      "total": "Total monthly cost",
+      "excludingTransport": "{{price}} excluding transport"
+    },
+    "best": "Best",
+    "saved": "Comparison saved",
+    "save": "Save this comparison",
+    "removeLabel": "Remove {{title}} from the comparison",
+    "remove": "Remove",
+    "reading": "Our reading",
+    "noStandout": "No home clearly stands out on cost, compatibility, distance or area.",
+    "aid": "A decision aid based on your criteria; estimates remain indicative.",
+    "unavailable": "One of the chosen homes is no longer available. Clear the selection, then choose others.",
+    "clear": "Clear selection",
+    "titleMany": "Compare {{count}} homes",
+    "title": "Compare homes",
+    "highlight": "The best value of each row is highlighted in green.",
+    "add": "+ Add a home",
+    "emptyOne": "Add a second home",
+    "emptyNone": "No homes to compare",
+    "emptyText": "Tick “Compare” on {{min}} to {{max}} homes in the search or your favourites.",
+    "find": "Find homes"
+  },
+  "common": {
+    "busy": "Please wait…"
+  },
+  "login": {
+    "benefits": {
+      "ranked": "Recommendations ranked by compatibility",
+      "estimate": "Estimated price compared with the listing price",
+      "cost": "Total monthly cost including transport",
+      "compare": "Comparison of several homes"
+    },
+    "nameRequired": "Enter your full name.",
+    "created": "Account created. Check your inbox to confirm your address, then sign in.",
+    "resetSent": "A reset email has been sent to you.",
+    "welcome": "Welcome to SmartRent",
+    "intro": "Access your recommendations and your favourites.",
+    "tabLogin": "Sign in",
+    "tabSignup": "Sign up",
+    "fullName": "Full name",
+    "iAm": "I am",
+    "email": "Email address",
+    "password": "Password",
+    "minChars": "At least {{count}} characters.",
+    "submitLogin": "Sign in",
+    "submitSignup": "Create my account",
+    "forgot": "Forgot your password?",
+    "reset": "Reset",
+    "next": "Next step: set up your search profile.",
+    "asideTitle": "A faster, clearer, fairer search."
+  },
+  "newPassword": {
+    "tooShort": "The password must contain at least {{count}} characters.",
+    "mismatch": "The two passwords do not match.",
+    "updated": "Your password has been updated.",
+    "continue": "Continue",
+    "invalidLink": "This link is invalid or has expired.",
+    "invalidHelp": "On the sign-in page, enter your email, then click “Reset”.",
+    "backSearch": "Back to search",
+    "backLogin": "Back to sign-in",
+    "label": "New password",
+    "confirm": "Confirm password",
+    "save": "Save password"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The requested page does not exist or has been moved.",
+    "back": "Back to search"
+  },
+  "errors": {
+    "network": "Cannot reach the SmartRent API. Check that the backend is running.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "auth_unavailable": "The sign-in service is temporarily unavailable.",
+    "database_error": "The database is temporarily unavailable.",
+    "not_found": "Unknown address.",
+    "invalid_json": "The request body is not valid JSON.",
+    "too_large": "The request is too large.",
+    "server_error": "An error occurred.",
+    "invalid_request": "Some values are invalid.",
+    "listing_not_found": "Listing not found.",
+    "not_owner": "This listing does not belong to you.",
+    "simulated": "Simulated error (?etat=erreur)",
+    "saveFailed": "Saving failed.",
+    "session": "Unable to verify your session. Check your connection, then sign in again."
+  },
+  "sorts": {
+    "score": "Compatibility",
+    "price": "Price",
+    "distance": "Distance",
+    "total": "Total cost"
+  },
+  "profileForm": {
+    "errors": {
+      "surface": "The minimum area must be a whole number of m²."
+    }
+  },
+  "compareSelection": {
+    "full": "Comparison is limited to {{count}} homes. Remove one first."
+  },
+  "profilePage": {
+    "title": "My search profile",
+    "subtitle": "The more precise it is, the more relevant your recommendations.",
+    "place": "Place of study or work",
+    "noPlace": "No place chosen",
+    "placeHelp": "Used to calculate the distance and transport cost.",
+    "personal": "Personal information",
+    "fullName": "Full name",
+    "status": "Status",
+    "budgetLocation": "Budget and location",
+    "budget": "Maximum monthly budget",
+    "region": "Preferred region",
+    "distance": "Maximum acceptable distance",
+    "ideal": "The ideal home",
+    "surface": "Minimum area (m²)",
+    "rooms": "Number of rooms",
+    "furnished": "Furnishing",
+    "equipment": "Desired equipment",
+    "priorities": "What matters most to you",
+    "prioritiesHint": "These priorities adjust the weight of each criterion in the compatibility score.",
+    "summary": "Summary",
+    "saved": "Profile saved.",
+    "saving": "Saving…",
+    "saveAndSearch": "Save and see my homes",
+    "save": "Save",
+    "note": "You can edit this profile at any time.",
+    "outOf10": "{{value}} / 10",
+    "summaryLine": "{{label}}: "
+  },
+  "search": {
+    "title": "Homes recommended for you",
+    "around": "Around {{place}}",
+    "budgetMax": "budget {{price}} max",
+    "ranked": "ranked according to your profile",
+    "loading": "Loading…",
+    "more": "See more homes",
+    "filters": "Filters",
+    "hideFilters": "Hide filters",
+    "count_one": "{{count}} home",
+    "count_other": "{{count}} homes",
+    "sortBy": "sort by",
+    "emptyTitle": "No homes found",
+    "emptyFiltered": "Widen your filters to see more listings.",
+    "emptyPlain": "No listings in your profile’s region for now.",
+    "resetFilters": "Reset filters",
+    "editProfile": "Edit my profile",
+    "showMap": "Show the map",
+    "hideMap": "Hide the map",
+    "map": "Map"
+  },
+  "detail": {
+    "approx": "approximate position (district centre)",
+    "description": "Description",
+    "noDescription": "The listing has no description.",
+    "location": "Location",
+    "perMonth": "/ month",
+    "removeFavorite": "Remove from favourites",
+    "addFavorite": "Add to favourites",
+    "removeCompare": "Remove from comparison",
+    "addCompare": "Add to comparison",
+    "owner": "This is your listing: manage my listings",
+    "backFavorites": "← Back to my favourites",
+    "backResults": "← Back to results",
+    "notFoundTitle": "Home not found",
+    "notFoundText": "This listing does not exist or is no longer available.",
+    "seeHomes": "See homes"
+  },
+  "favorites": {
+    "title": "My favourites",
+    "count_one": "{{count}} saved home",
+    "count_other": "{{count}} saved homes",
+    "emptyTitle": "No favourites yet",
+    "emptyText": "Add homes to your favourites to find them here.",
+    "find": "Find homes",
+    "findMore": "Find more homes"
+  },
+  "dashboard": {
+    "views": "Listings viewed",
+    "favorites": "Favourite homes",
+    "comparisons": "Saved comparisons",
+    "recommendations": "Active recommendations",
+    "budgetMax": "Maximum budget",
+    "myBudget": "My budget",
+    "noFavorites": "Add homes to your favourites to compare their cost with your budget.",
+    "avgRent": "Average rent of my favourites",
+    "avgTotal": "Average total cost",
+    "margin": "Margin on your budget",
+    "budgetScale": "Budget {{price}}",
+    "chartTitle": "Average rents by district",
+    "chartHint": "Online listings ({{region}}), compared with your budget of {{budget}}.",
+    "noDistricts": "No listing with a district in this region for now.",
+    "recommended": "Recommendations",
+    "noRecommended": "No listing matches your profile strongly yet.",
+    "seeAll": "See all homes",
+    "activity": "Recent activity",
+    "noActivity": "Your views, favourites and comparisons will appear here.",
+    "hello": "Hello {{name}}",
+    "subtitle": "Here is where your search stands."
+  },
+  "mine": {
+    "saved": {
+      "active": "Listing saved: it is online.",
+      "draft": "Listing saved as a draft.",
+      "archived": "Listing removed from search."
+    },
+    "noChange": "No changes to save.",
+    "deleted": "Listing deleted.",
+    "listTitle": "My listings ({{count}})",
+    "emptyTitle": "No listings",
+    "emptyText": "Add your first listing with the form.",
+    "edit": "Edit listing",
+    "add": "Add a listing",
+    "title": "My listings",
+    "subtitle": "Publish, edit or remove your listings."
+  }
+}

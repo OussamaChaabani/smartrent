@@ -4,7 +4,8 @@ import ListingPhoto from '../components/ListingPhoto'
 import LocationNotice from '../components/LocationNotice'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState, ErrorMessage } from '../components/states'
-import { ESTIMATE_LABEL } from '../constants/options'
+import { t } from '../i18n'
+import { estimateLabelBase } from '../lib/estimate'
 import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { MAX_COMPARED, MIN_COMPARED } from '../lib/compareSelection'
@@ -19,22 +20,22 @@ const knownTotal = (l) => (l.transport_source === 'unknown' ? null : l.total_cos
 
 // best : 'min' ou 'max' met en avant la meilleure valeur de la ligne
 const rowsFor = (context) => [
-  { label: 'Compatibilité', value: (l) => l.compatibility.score, format: formatPercent, best: 'max' },
-  { label: 'Loyer', value: (l) => l.price, format: formatPrice, best: 'min' },
-  { label: ESTIMATE_LABEL, value: (l) => l.estimated_price, format: formatPrice },
-  { label: 'Écart avec l’estimation', value: (l) => l.price_gap_pct, format: formatGap },
-  { label: 'Superficie', value: (l) => l.surface, format: formatArea, best: 'max' },
-  { label: 'Chambres', value: (l) => l.bedrooms, format: (n) => (n == null ? '—' : String(n)), best: 'max' },
-  { label: 'Étage', value: (l) => l.floor, format: formatFloor },
+  { key: 'compat', label: t('comparer.rows.compat'), value: (l) => l.compatibility.score, format: formatPercent, best: 'max' },
+  { key: 'rent', label: t('comparer.rows.rent'), value: (l) => l.price, format: formatPrice, best: 'min' },
+  { key: 'estimate', label: estimateLabelBase(), value: (l) => l.estimated_price, format: formatPrice },
+  { key: 'gap', label: t('comparer.rows.gap'), value: (l) => l.price_gap_pct, format: formatGap },
+  { key: 'surface', label: t('comparer.rows.surface'), value: (l) => l.surface, format: formatArea, best: 'max' },
+  { key: 'bedrooms', label: t('comparer.rows.bedrooms'), value: (l) => l.bedrooms, format: (n) => (n == null ? '—' : String(n)), best: 'max' },
+  { key: 'floor', label: t('comparer.rows.floor'), value: (l) => l.floor, format: formatFloor },
   context.has_location && {
-    label: `Distance de ${context.place || 'votre lieu'}`, value: (l) => l.distance_km, format: formatDistance, best: 'min',
+    key: 'distance', label: t('comparer.rows.distance', { place: context.place || t('comparer.rows.yourPlace') }), value: (l) => l.distance_km, format: formatDistance, best: 'min',
   },
-  { label: 'Ameublement', value: (l) => l.furnished, format: formatFurnished },
-  { label: 'Équipements', value: (l) => amenitiesOf(l).join(', '), format: (text) => text || '—' },
-  { label: 'Transport estimé', value: (l) => (l.transport_source === 'unknown' ? null : l.transport_cost_est), format: (n) => (n === null ? 'Inconnu' : formatPrice(n)), best: 'min' },
-  { label: 'Charges estimées', value: (l) => l.charges_est, format: formatPrice },
+  { key: 'furnished', label: t('comparer.rows.furnished'), value: (l) => l.furnished, format: formatFurnished },
+  { key: 'equipment', label: t('comparer.rows.equipment'), value: (l) => amenitiesOf(l).join(', '), format: (text) => text || '—' },
+  { key: 'transport', label: t('comparer.rows.transport'), value: (l) => (l.transport_source === 'unknown' ? null : l.transport_cost_est), format: (n) => (n === null ? t('comparer.rows.unknown') : formatPrice(n)), best: 'min' },
+  { key: 'charges', label: t('comparer.rows.charges'), value: (l) => l.charges_est, format: formatPrice },
   // Un total sans transport n'est pas comparable aux autres
-  { label: 'Coût mensuel global', value: knownTotal, format: (n, l) => (n === null ? `${formatPrice(l.total_cost)} hors transport` : formatPrice(n)), best: 'min', total: true },
+  { key: 'total', label: t('comparer.rows.total'), value: knownTotal, format: (n, l) => (n === null ? t('comparer.rows.excludingTransport', { price: formatPrice(l.total_cost) }) : formatPrice(n)), best: 'min', total: true },
 ].filter(Boolean)
 
 function ComparisonRow({ row, listings }) {
@@ -48,7 +49,7 @@ function ComparisonRow({ row, listings }) {
         return (
           <td key={listings[i].id} className={isBest ? 'compare__best' : undefined}>
             {row.format(value, listings[i])}
-            {isBest && <span className="compare__tag">Meilleur</span>}
+            {isBest && <span className="compare__tag">{t('comparer.best')}</span>}
           </td>
         )
       })}
@@ -72,7 +73,7 @@ function SaveComparison({ ids }) {
   return (
     <div className="compare__save" aria-live="polite">
       <button type="button" className="ui-btn ui-btn--primary ui-btn--sm" onClick={save} disabled={state.status !== 'idle'}>
-        {state.status === 'saved' ? 'Comparaison enregistrée' : 'Enregistrer cette comparaison'}
+        {state.status === 'saved' ? t('comparer.saved') : t('comparer.save')}
       </button>
       {state.error && <p className="ui-alert ui-alert--error">{state.error}</p>}
     </div>
@@ -98,13 +99,13 @@ function Comparison({ listings, summary, context, onRemove }) {
             </tr>
           </thead>
           <tbody>
-            {rowsFor(context).map((row) => <ComparisonRow key={row.label} row={row} listings={listings} />)}
+            {rowsFor(context).map((row) => <ComparisonRow key={row.key} row={row} listings={listings} />)}
             <tr>
               <th scope="row" />
               {listings.map((listing) => (
                 <td key={listing.id}>
-                  <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm compare__remove" onClick={() => onRemove(listing.id)} aria-label={`Retirer ${listing.title} de la comparaison`}>
-                    Retirer
+                  <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm compare__remove" onClick={() => onRemove(listing.id)} aria-label={t('comparer.removeLabel', { title: listing.title })}>
+                    {t('comparer.remove')}
                   </button>
                 </td>
               ))}
@@ -114,9 +115,9 @@ function Comparison({ listings, summary, context, onRemove }) {
       </div>
 
       <section className="ui-card compare__summary">
-        <h2 className="ui-card__title">Notre lecture</h2>
-        <p>{summary || 'Aucun logement ne se détache nettement sur le coût, la compatibilité, la distance ou la surface.'}</p>
-        <p className="ui-note">Aide à la décision basée sur vos critères, les estimations restent indicatives.</p>
+        <h2 className="ui-card__title">{t('comparer.reading')}</h2>
+        <p>{summary || t('comparer.noStandout')}</p>
+        <p className="ui-note">{t('comparer.aid')}</p>
         <SaveComparison key={listings.map((l) => l.id).join()} ids={listings.map((l) => l.id)} />
       </section>
     </>
@@ -131,8 +132,8 @@ function Selected({ ids, selection }) {
   // Une annonce retirée depuis empêche la comparaison
   if (['listing_not_found', 'invalid_request'].includes(state.error?.code)) {
     return (
-      <ErrorMessage message="Un des logements choisis n’est plus disponible. Videz la sélection, puis choisissez-en d’autres.">
-        <button type="button" className="ui-btn ui-btn--primary" onClick={selection.clear}>Vider la sélection</button>
+      <ErrorMessage message={t('comparer.unavailable')}>
+        <button type="button" className="ui-btn ui-btn--primary" onClick={selection.clear}>{t('comparer.clear')}</button>
       </ErrorMessage>
     )
   }
@@ -153,21 +154,21 @@ export default function Comparer() {
     <PageLayout active="compare" className="pg-comparer">
       <div className="compare__header">
         <div>
-          <h1 className="ui-title compare__title">{enough ? `Comparer ${ids.length} logements` : 'Comparer des logements'}</h1>
-          {enough && <p className="ui-text">Les meilleures valeurs de chaque ligne sont surlignées en vert.</p>}
+          <h1 className="ui-title compare__title">{enough ? t('comparer.titleMany', { count: ids.length }) : t('comparer.title')}</h1>
+          {enough && <p className="ui-text">{t('comparer.highlight')}</p>}
         </div>
-        {ids.length < MAX_COMPARED && <Link to="/recherche" className="ui-btn ui-btn--secondary ui-btn--sm">+ Ajouter un logement</Link>}
+        {ids.length < MAX_COMPARED && <Link to="/recherche" className="ui-btn ui-btn--secondary ui-btn--sm">{t('comparer.add')}</Link>}
       </div>
 
       {enough ? (
         <Selected ids={ids} selection={selection} />
       ) : (
         <EmptyState
-          title={ids.length ? 'Ajoutez un deuxième logement' : 'Aucun logement à comparer'}
-          text={`Cochez « Comparer » sur ${MIN_COMPARED} à ${MAX_COMPARED} logements dans la recherche ou vos favoris.`}
+          title={ids.length ? t('comparer.emptyOne') : t('comparer.emptyNone')}
+          text={t('comparer.emptyText', { min: MIN_COMPARED, max: MAX_COMPARED })}
         >
-          <Link to="/recherche" className="ui-btn ui-btn--primary">Trouver des logements</Link>
-          {ids.length > 0 && <button type="button" className="ui-link-button" onClick={selection.clear}>Vider la sélection</button>}
+          <Link to="/recherche" className="ui-btn ui-btn--primary">{t('comparer.find')}</Link>
+          {ids.length > 0 && <button type="button" className="ui-link-button" onClick={selection.clear}>{t('comparer.clear')}</button>}
         </EmptyState>
       )}
     </PageLayout>

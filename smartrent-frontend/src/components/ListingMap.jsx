@@ -2,6 +2,7 @@ import L from 'leaflet'
 import { useCallback, useEffect, useMemo } from 'react'
 import { MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { Link } from 'react-router-dom'
+import { t } from '../i18n'
 import { formatPrice } from '../lib/format'
 import { groupByPosition } from '../lib/mapPoints'
 import 'leaflet/dist/leaflet.css'
@@ -63,10 +64,10 @@ function GroupPopup({ group, from }) {
       {group.listings.map((listing) => (
         <Link key={listing.id} to={`/logement/${listing.id}`} state={{ from }} className="map-popup__item">
           <strong>{listing.title}</strong>
-          <span>{formatPrice(listing.price)}{listing.compatibility ? ` · ${listing.compatibility.score} % compatible` : ''}</span>
+          <span>{formatPrice(listing.price)}{listing.compatibility ? ` · ${t('map.compatible', { score: listing.compatibility.score })}` : ''}</span>
         </Link>
       ))}
-      {group.approximate && <p className="map-popup__note">Position approximative (centre du quartier).</p>}
+      {group.approximate && <p className="map-popup__note">{t('map.approximate')}</p>}
     </div>
   )
 }
@@ -79,7 +80,7 @@ export default function ListingMap({ listings, origin, from = '/recherche', popu
   )
   const points = [...groups.map((g) => [g.lat, g.lng]), ...(origin ? [[origin.lat, origin.lng]] : [])]
   return (
-    <div className={`listing-map ${className}`.trim()} role="region" aria-label="Carte des logements">
+    <div className={`listing-map ${className}`.trim()} role="region" aria-label={t('map.label')}>
       <MapContainer center={TUNISIA.center} zoom={TUNISIA.zoom} scrollWheelZoom={false} className="listing-map__canvas">
         <TileLayer url={TILES} attribution={ATTRIBUTION} maxZoom={19} />
         <Framing points={points} />
@@ -88,14 +89,14 @@ export default function ListingMap({ listings, origin, from = '/recherche', popu
             key={group.key}
             position={[group.lat, group.lng]}
             icon={group.icon}
-            title={group.listings.length > 1 ? `${group.listings.length} logements` : group.listings[0].title}
+            title={group.listings.length > 1 ? t('map.group', { count: group.listings.length }) : group.listings[0].title}
           >
             {popups ? <Popup><GroupPopup group={group} from={from} /></Popup> : null}
           </Marker>
         ))}
         {origin && (
-          <Marker position={[origin.lat, origin.lng]} icon={originIcon} title={origin.name ?? 'Votre lieu'} zIndexOffset={-100}>
-            <Tooltip direction="top" offset={[0, -8]}>{origin.name ?? 'Votre lieu'}</Tooltip>
+          <Marker position={[origin.lat, origin.lng]} icon={originIcon} title={origin.name ?? t('map.yourPlace')} zIndexOffset={-100}>
+            <Tooltip direction="top" offset={[0, -8]}>{origin.name ?? t('map.yourPlace')}</Tooltip>
           </Marker>
         )}
       </MapContainer>

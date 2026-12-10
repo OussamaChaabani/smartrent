@@ -3,73 +3,74 @@ import HomeSearch from '../components/HomeSearch'
 import ListingPhoto from '../components/ListingPhoto'
 import PageLayout from '../components/PageLayout'
 import ScoreBadge from '../components/ScoreBadge'
-import { ESTIMATE_LABEL } from '../constants/options'
+import { t } from '../i18n'
+import { estimateLabelBase } from '../lib/estimate'
 import './Home.css'
 
 // Les montants et le logement présentés ici sont des exemples illustratifs
 
-const FEATURES = [
+const features = () => [
   {
-    title: 'Score de compatibilité',
-    text: 'Chaque annonce est notée selon votre budget, la distance et vos préférences, avec l’explication du score.',
+    title: t('home.features.score.title'),
+    text: t('home.features.score.text'),
     icon: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></>,
   },
   {
-    title: ESTIMATE_LABEL,
-    text: 'Le loyer attendu est comparé au prix de l’annonce. Le prix est estimé par un modèle de Machine Learning entraîné sur des annonces de plusieurs gouvernorats.',
+    title: estimateLabelBase(),
+    text: t('home.features.estimate.text'),
     icon: <><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="8.5" r="1.3" /></>,
   },
   {
-    title: 'Prix atypiques signalés',
-    text: 'Un écart important avec des logements similaires est signalé comme une aide à la décision, pas comme une accusation.',
+    title: t('home.features.atypical.title'),
+    text: t('home.features.atypical.text'),
     icon: <><path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17v.5" /></>,
   },
   {
-    title: 'Coût mensuel global',
-    text: 'Loyer + transport + charges estimées : comparez le vrai budget, pas seulement le loyer.',
+    title: t('home.features.cost.title'),
+    text: t('home.features.cost.text'),
     icon: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18M16 14.5h2" /></>,
   },
 ]
 
-const STEPS = [
-  { title: 'Créez votre profil', text: 'Budget, lieu d’étude ou de travail, distance maximale, surface, meublé, parking.' },
-  { title: 'Consultez vos recommandations', text: 'Les annonces sont classées par compatibilité, filtrables, visibles sur la carte.' },
-  { title: 'Comparez et décidez', text: 'Mettez plusieurs logements côte à côte : prix, prix estimé, distance et coût global.' },
+const steps = () => [
+  { title: t('home.steps.profile.title'), text: t('home.steps.profile.text') },
+  { title: t('home.steps.recommend.title'), text: t('home.steps.recommend.text') },
+  { title: t('home.steps.compare.title'), text: t('home.steps.compare.text') },
 ]
 
-const COSTS = [
-  { name: 'Logement A · loin', detail: 'Loyer 450 + transport 90', total: '540 DT' },
-  { name: 'Logement B · proche', detail: 'Loyer 500 + transport 15', total: '515 DT', best: true },
+const costs = () => [
+  { name: t('home.costs.a.name'), detail: t('home.costs.a.detail'), total: '540 DT' },
+  { name: t('home.costs.b.name'), detail: t('home.costs.b.detail'), total: '515 DT', best: true },
 ]
 
 function Hero() {
   return (
     <section className="home__section home__hero">
       <div className="home__pitch">
-        <span className="home__tag">Location immobilière · Tunisie</span>
-        <h1>Trouvez le logement qui vous correspond, au juste prix.</h1>
-        <p className="home__lead">SmartRent compare les annonces, estime le prix d’un logement et calcule son coût réel avec le transport, pour décider plus vite et mieux.</p>
+        <span className="home__tag">{t('home.hero.tag')}</span>
+        <h1>{t('home.hero.title')}</h1>
+        <p className="home__lead">{t('home.hero.lead')}</p>
         <HomeSearch />
         <div className="home__promises">
-          <span>Recommandations personnalisées</span>
-          <span>{ESTIMATE_LABEL}</span>
-          <span>Coût global transparent</span>
+          <span>{t('home.hero.promise1')}</span>
+          <span>{estimateLabelBase()}</span>
+          <span>{t('home.hero.promise3')}</span>
         </div>
       </div>
 
       <div className="home__preview">
         <div className="home__example">
           <ListingPhoto icon={64} className="home__example-photo">
-            <ScoreBadge score={94} suffix="compatible" className="listing-photo__badge" />
+            <ScoreBadge score={94} suffix={t('home.example.suffix')} className="listing-photo__badge" />
           </ListingPhoto>
           <div className="home__example-body">
-            <div className="home__example-head"><span>S+1 meublé · Le Bardo</span><strong>480 DT</strong></div>
+            <div className="home__example-head"><span>{t('home.example.title')}</span><strong>480 DT</strong></div>
             <div className="home__example-reasons">
-              <span>✓ Budget respecté</span>
-              <span>✓ 1,8 km de votre lieu</span>
-              <span>✓ Meublé, transport à proximité</span>
+              <span>{t('home.example.r1')}</span>
+              <span>{t('home.example.r2')}</span>
+              <span>{t('home.example.r3')}</span>
             </div>
-            <div className="ui-badge ui-badge--success home__example-price">Prix estimé 500 DT · cohérent avec le marché</div>
+            <div className="ui-badge ui-badge--success home__example-price">{t('home.example.price')}</div>
           </div>
         </div>
       </div>
@@ -83,10 +84,10 @@ export default function Home() {
       <Hero />
 
       <section className="home__section">
-        <h2>Chercher un logement ne devrait pas être un casse-tête</h2>
-        <p className="home__intro">Plusieurs plateformes, des critères à comparer à la main, des prix difficiles à juger. SmartRent rassemble tout au même endroit.</p>
+        <h2>{t('home.problem.title')}</h2>
+        <p className="home__intro">{t('home.problem.text')}</p>
         <div className="home__features">
-          {FEATURES.map(({ title, text, icon }) => (
+          {features().map(({ title, text, icon }) => (
             <div key={title} className="home__feature">
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
               <h3>{title}</h3>
@@ -99,12 +100,12 @@ export default function Home() {
       <section className="home__section">
         <div className="home__cost">
           <div className="home__cost-text">
-            <h2>Le moins cher n’est pas toujours le moins coûteux</h2>
-            <p>Un loyer bas loin de votre université ou de votre travail fait grimper le transport et le temps perdu. SmartRent additionne tout pour vous.</p>
-            <span className="ui-note">Exemple illustratif, montants en DT par mois.</span>
+            <h2>{t('home.cost.title')}</h2>
+            <p>{t('home.cost.text')}</p>
+            <span className="ui-note">{t('home.cost.note')}</span>
           </div>
           <div className="home__cost-cards">
-            {COSTS.map(({ name, detail, total, best }) => (
+            {costs().map(({ name, detail, total, best }) => (
               <div key={name} className={best ? 'home__cost-card home__cost-card--best' : 'home__cost-card'}>
                 <span className="home__cost-name">{name}</span>
                 <span>{detail}</span>
@@ -116,9 +117,9 @@ export default function Home() {
       </section>
 
       <section className="home__section home__how">
-        <h2>Comment ça marche</h2>
+        <h2>{t('home.how.title')}</h2>
         <ol className="home__steps">
-          {STEPS.map(({ title, text }, i) => (
+          {steps().map(({ title, text }, i) => (
             <li key={title}>
               <span className="home__step-number" aria-hidden="true">{i + 1}</span>
               <div><h3>{title}</h3><p>{text}</p></div>
@@ -130,10 +131,10 @@ export default function Home() {
       <section className="home__section home__last">
         <div className="home__banner">
           <div>
-            <h2>Prêt à trouver votre prochain chez-vous ?</h2>
-            <p>Complétez votre profil en deux minutes.</p>
+            <h2>{t('home.cta.title')}</h2>
+            <p>{t('home.cta.text')}</p>
           </div>
-          <Link to="/profil" className="ui-btn home__banner-button">Compléter mon profil</Link>
+          <Link to="/profil" className="ui-btn home__banner-button">{t('home.cta.button')}</Link>
         </div>
       </section>
     </PageLayout>

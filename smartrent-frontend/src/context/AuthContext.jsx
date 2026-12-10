@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { t } from '../i18n'
 import { supabase } from '../lib/supabase'
 import { getProfile } from '../services/profile'
 
 const AuthContext = createContext(null)
 
-const SESSION_ERROR = 'Impossible de vérifier votre session. Vérifiez votre connexion, puis reconnectez-vous.'
+const SESSION_ERROR = () => t('errors.session')
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
@@ -29,9 +30,9 @@ export function AuthProvider({ children }) {
       .getSession()
       .then(({ data, error }) => {
         setSession(data.session)
-        if (error) setSessionError(SESSION_ERROR)
+        if (error) setSessionError(SESSION_ERROR())
       })
-      .catch(() => setSessionError(SESSION_ERROR))
+      .catch(() => setSessionError(SESSION_ERROR()))
       .finally(() => setLoading(false))
     return () => sub.subscription.unsubscribe()
   }, [])

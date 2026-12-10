@@ -1,13 +1,18 @@
 // Listes centralisées. Les « value » reprennent exactement les valeurs de supabase/schema.sql
 // (un test vérifie la cohérence : options.test.js).
 
+import { t } from '../i18n'
+
+// Le libellé est lu à l'affichage (getter) : il suit la langue courante.
+const option = (value, key, extra = {}) => ({ value, ...extra, get label() { return t(key) } })
+
 export const NO_PREFERENCE = 'peu_importe'
 
 // profiles.status
 export const USER_STATUSES = [
-  { value: 'etudiant', label: 'Étudiant(e)' },
-  { value: 'travailleur', label: 'Travailleur / travailleuse' },
-  { value: 'particulier', label: 'Particulier' },
+  option('etudiant', 'options.status.etudiant'),
+  option('travailleur', 'options.status.travailleur'),
+  option('particulier', 'options.status.particulier'),
 ]
 
 // listings.region : les 24 gouvernorats (pas de contrainte en base).
@@ -23,14 +28,17 @@ export const REGIONS = [
 export const GRAND_TUNIS = 'Grand Tunis'
 export const ALL_TUNISIA = 'Toute la Tunisie'
 export const GRAND_TUNIS_REGIONS = ['Tunis', 'Ariana', 'Ben Arous', 'Manouba']
-export const SEARCH_REGIONS = [sameLabel(ALL_TUNISIA), sameLabel(GRAND_TUNIS), ...REGIONS]
+export const SEARCH_REGIONS = [option(ALL_TUNISIA, 'options.region.all'), option(GRAND_TUNIS, 'options.region.grandTunis'), ...REGIONS]
+
+// Libellé d'une région : les deux choix groupés sont traduits, les gouvernorats gardent leur nom
+export const regionLabel = (value) => SEARCH_REGIONS.find((r) => r.value === value)?.label ?? value
 
 // listings.property_type
 export const PROPERTY_TYPES = [
-  { value: 'appartement', label: 'Appartement' },
-  { value: 'studio', label: 'Studio' },
-  { value: 'maison', label: 'Maison' },
-  { value: 'colocation', label: 'Colocation' },
+  option('appartement', 'options.type.appartement'),
+  option('studio', 'options.type.studio'),
+  option('maison', 'options.type.maison'),
+  option('colocation', 'options.type.colocation'),
 ]
 
 // listings.rooms (nombre : 1 = S+1)
@@ -43,56 +51,56 @@ export const LISTING_ROOMS = [
 // profiles.rooms (texte : 'S+1', ... ou 'peu_importe')
 export const PREFERRED_ROOMS = [
   ...LISTING_ROOMS.map(({ label }) => ({ value: label, label })),
-  { value: NO_PREFERENCE, label: 'Peu importe' },
+  option(NO_PREFERENCE, 'options.noPreference'),
 ]
 
 // Filtre de recherche sur listings.bedrooms
 export const BEDROOM_FILTERS = [
-  { value: 'toutes', label: 'Toutes' },
+  option('toutes', 'options.bedrooms.all'),
   { value: '1', label: '1' },
   { value: '2', label: '2' },
-  { value: '3', label: '3 et plus' },
+  option('3', 'options.bedrooms.threePlus'),
 ]
 
 // profiles.furnished
 export const FURNISHED_PREFERENCES = [
-  { value: 'oui', label: 'Meublé' },
-  { value: 'non', label: 'Non meublé' },
-  { value: NO_PREFERENCE, label: 'Peu importe' },
+  option('oui', 'options.furnished.yes'),
+  option('non', 'options.furnished.no'),
+  option(NO_PREFERENCE, 'options.noPreference'),
 ]
 
 // listings.<column> et profiles.<preference>
 export const EQUIPMENTS = [
-  { column: 'parking', preference: 'want_parking', label: 'Parking' },
-  { column: 'near_transport', preference: 'want_transport', label: 'Transport à proximité' },
-  { column: 'air_conditioning', preference: 'want_ac', label: 'Climatisation' },
-  { column: 'heating', preference: 'want_heating', label: 'Chauffage' },
-  { column: 'elevator', preference: 'want_elevator', label: 'Ascenseur' },
-  { column: 'garden', preference: 'want_garden', label: 'Jardin / terrasse' },
+  { column: 'parking', preference: 'want_parking', get label() { return t('options.equipment.parking') } },
+  { column: 'near_transport', preference: 'want_transport', get label() { return t('options.equipment.near_transport') } },
+  { column: 'air_conditioning', preference: 'want_ac', get label() { return t('options.equipment.air_conditioning') } },
+  { column: 'heating', preference: 'want_heating', get label() { return t('options.equipment.heating') } },
+  { column: 'elevator', preference: 'want_elevator', get label() { return t('options.equipment.elevator') } },
+  { column: 'garden', preference: 'want_garden', get label() { return t('options.equipment.garden') } },
 ]
 
 // profiles.w_* : poids de 0 à 10 du score de compatibilité (calculé par le backend)
 export const SCORE_WEIGHTS = [
-  { column: 'w_budget', label: 'Budget', defaultValue: 9 },
-  { column: 'w_distance', label: 'Distance', defaultValue: 8 },
-  { column: 'w_surface', label: 'Superficie', defaultValue: 5 },
-  { column: 'w_equipment', label: 'Équipements', defaultValue: 4 },
-  { column: 'w_price', label: 'Prix cohérent avec l’estimation', defaultValue: 6 },
+  { column: 'w_budget', defaultValue: 9, get label() { return t('options.weight.budget') } },
+  { column: 'w_distance', defaultValue: 8, get label() { return t('options.weight.distance') } },
+  { column: 'w_surface', defaultValue: 5, get label() { return t('options.weight.surface') } },
+  { column: 'w_equipment', defaultValue: 4, get label() { return t('options.weight.equipment') } },
+  { column: 'w_price', defaultValue: 6, get label() { return t('options.weight.price') } },
 ]
 
 // listings.status
 export const LISTING_STATUSES = [
-  { value: 'active', label: 'En ligne', tone: 'success' },
-  { value: 'draft', label: 'Brouillon', tone: 'warning' },
-  { value: 'archived', label: 'Archivée', tone: 'warning' },
+  option('active', 'options.listingStatus.active', { tone: 'success' }),
+  option('draft', 'options.listingStatus.draft', { tone: 'warning' }),
+  option('archived', 'options.listingStatus.archived', { tone: 'warning' }),
 ]
 
 // listings.price_flag : aide à la décision, jamais une accusation
 export const PRICE_FLAGS = [
-  { value: 'ok', label: 'Prix cohérent', tone: 'success' },
-  { value: 'good', label: 'Bonne affaire', tone: 'good' },
-  { value: 'high', label: 'Au-dessus de l’estimation', tone: 'warning' },
-  { value: 'low', label: 'En dessous de l’estimation', tone: 'warning' },
+  option('ok', 'options.flag.ok', { tone: 'success' }),
+  option('good', 'options.flag.good', { tone: 'good' }),
+  option('high', 'options.flag.high', { tone: 'warning' }),
+  option('low', 'options.flag.low', { tone: 'warning' }),
 ]
 
 // Valeurs par défaut de la table profiles
@@ -111,16 +119,6 @@ export const BUDGET_RANGE = { min: 200, max: 1500, step: 10 }
 export const DISTANCE_RANGE = { min: 1, max: 30, step: 1 }
 
 export const MIN_PASSWORD_LENGTH = 6
-
-// Estimation du modèle de la phase 5 ; une annonce jamais recalculée garde sa valeur de test
-export const ESTIMATE_LABEL = 'Prix estimé par l’IA'
-export const ESTIMATE_TEST_LABEL = 'Prix estimé (données de test)'
-// Raison renvoyée par le service IA quand il ne couvre pas le logement
-export const ESTIMATE_UNAVAILABLE = {
-  type_non_couvert: 'Estimation non disponible pour ce type de logement (colocation, foyer).',
-  gouvernorat_non_couvert: 'Estimation non disponible pour ce gouvernorat : pas assez de données.',
-  default: 'Estimation non disponible pour ce logement.',
-}
 
 export const findOption = (options, value) => options.find((o) => o.value === value)
 export const labelOf = (options, value) => findOption(options, value)?.label ?? ''

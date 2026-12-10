@@ -1,5 +1,6 @@
 // Recherche lancée depuis l'accueil : le lieu et le budget saisis sont des préférences du profil
 import { ALL_TUNISIA, GRAND_TUNIS, GRAND_TUNIS_REGIONS } from '../constants/options'
+import { t } from '../i18n'
 import { placeFields } from './profileForm'
 
 const covers = (searchRegion, region) =>
@@ -17,7 +18,7 @@ export function planHomeSearch({ places = [], profile, placeId, budget }) {
   if (text) {
     const amount = Number(text)
     if (!Number.isInteger(amount) || amount < 1 || amount > 100000) {
-      return { error: 'Le budget doit être un montant entier en dinars.' }
+      return { error: t('homeSearch.errors.budget') }
     }
     changes.budget_max = amount
     params.set('price_max', text)

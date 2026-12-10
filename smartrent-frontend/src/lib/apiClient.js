@@ -4,8 +4,8 @@ import { ApiError } from './apiError'
 import { devState } from './devState'
 
 const unreachable = () =>
-  new ApiError(0, 'network', 'Impossible de joindre l’API SmartRent. Vérifiez que le backend est lancé.')
-const expired = () => new ApiError(401, 'unauthorized', 'Votre session a expiré. Reconnectez-vous.')
+  new ApiError(0, 'network')
+const expired = () => new ApiError(401, 'unauthorized')
 
 // refresh() renvoie 'renewed', 'expired' ou 'unreachable'
 export function createApiClient({ baseUrl, getToken, refresh, signOut, fetcher = (...args) => fetch(...args) }) {
@@ -28,7 +28,7 @@ export function createApiClient({ baseUrl, getToken, refresh, signOut, fetcher =
   async function request(method, path, body) {
     const simulated = method === 'GET' ? devState() : null
     if (simulated === 'chargement') return new Promise(() => {})
-    if (simulated === 'erreur') throw new ApiError(500, 'simulated', 'Erreur simulée (?etat=erreur)')
+    if (simulated === 'erreur') throw new ApiError(500, 'simulated')
 
     let response = await send(path, method, body)
     // Jeton refusé : un seul nouvel essai avec un jeton renouvelé

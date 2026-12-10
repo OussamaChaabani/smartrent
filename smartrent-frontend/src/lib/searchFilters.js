@@ -1,12 +1,13 @@
 // Filtres de la recherche, conservés dans l'adresse de la page. Mêmes noms que l'API.
 // Une valeur absente ou invalide n'exclut aucune annonce.
 import { EQUIPMENTS, NO_PREFERENCE, SEARCH_REGIONS } from '../constants/options'
+import { t } from '../i18n'
 
 export const SORTS = [
-  { key: 'score', label: 'Compatibilité' },
-  { key: 'price', label: 'Prix' },
-  { key: 'distance', label: 'Distance' },
-  { key: 'total', label: 'Coût global' },
+  { key: 'score', get label() { return t('sorts.score') } },
+  { key: 'price', get label() { return t('sorts.price') } },
+  { key: 'distance', get label() { return t('sorts.distance') } },
+  { key: 'total', get label() { return t('sorts.total') } },
 ]
 const DEFAULT_SORT = 'score'
 export const ALL_BEDROOMS = 'toutes'

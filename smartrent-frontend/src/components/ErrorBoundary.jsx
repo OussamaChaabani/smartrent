@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import { t } from '../i18n'
 import { ErrorMessage } from './states'
 
 // Remplace une page blanche par un message quand l'affichage d'une page échoue.
@@ -19,7 +20,7 @@ export default class ErrorBoundary extends Component {
     return (
       <main className="ui-main ui-main--narrow">
         <ErrorMessage
-          message="Une erreur est survenue lors de l’affichage de cette page."
+          message={t('state.renderError')}
           onRetry={() => window.location.reload()}
         />
       </main>

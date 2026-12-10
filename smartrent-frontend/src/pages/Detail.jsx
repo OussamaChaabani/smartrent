@@ -11,6 +11,7 @@ import ScoreBadge from '../components/ScoreBadge'
 import ScoreExplanation from '../components/ScoreExplanation'
 import { AsyncContent, EmptyState } from '../components/states'
 import { useAsync } from '../hooks/useAsync'
+import { t } from '../i18n'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { formatBedrooms, formatFloor, formatFurnished, formatPrice } from '../lib/format'
@@ -31,7 +32,7 @@ function ListingDetail({ listing, context }) {
     listing.bedrooms == null ? '' : formatBedrooms(listing.bedrooms),
     listing.floor == null ? '' : formatFloor(listing.floor),
     formatFurnished(listing.furnished),
-    listing.air_conditioning ? 'Climatisation' : '',
+    listing.air_conditioning ? t('options.equipment.air_conditioning') : '',
   ].filter(Boolean)
   const approximate = listing.distance_km != null && listing.position_precision === 'district'
 
@@ -53,8 +54,8 @@ function ListingDetail({ listing, context }) {
         <PriceAnalysis listing={listing} />
 
         <section className="ui-card">
-          <h2 className="ui-card__title">Description</h2>
-          <p className="detail__description">{listing.description || 'L’annonce ne contient pas de description.'}</p>
+          <h2 className="ui-card__title">{t('detail.description')}</h2>
+          <p className="detail__description">{listing.description || t('detail.noDescription')}</p>
           {amenities.length > 0 && (
             <div className="detail__amenities">
               {amenities.map((amenity) => <span key={amenity}>✓ {amenity}</span>)}
@@ -64,12 +65,12 @@ function ListingDetail({ listing, context }) {
 
         <section className="ui-card detail__location">
           <div className="detail__location-text">
-            <h2 className="ui-card__title">Localisation</h2>
+            <h2 className="ui-card__title">{t('detail.location')}</h2>
             <p>
               {joinFacts(
                 [listing.address, listing.district, listing.region].filter(Boolean).join(', '),
                 distanceText(listing, context),
-                approximate && 'position approximative (centre du quartier)',
+                approximate && t('detail.approx'),
               )}
             </p>
           </div>
@@ -79,8 +80,8 @@ function ListingDetail({ listing, context }) {
 
       <aside className="detail__aside">
         <div className="ui-card detail__summary">
-          <div><ScoreBadge score={listing.compatibility.score} suffix="compatible" className="detail__score" /></div>
-          <div className="detail__price"><strong>{formatPrice(listing.price)}</strong><span>/ mois</span></div>
+          <div><ScoreBadge score={listing.compatibility.score} suffix={t('home.example.suffix')} className="detail__score" /></div>
+          <div className="detail__price"><strong>{formatPrice(listing.price)}</strong><span>{t('detail.perMonth')}</span></div>
           <button
             type="button"
             className="ui-btn ui-btn--primary"
@@ -88,13 +89,13 @@ function ListingDetail({ listing, context }) {
             disabled={favorites.isPending(listing.id)}
             onClick={() => favorites.toggle(listing)}
           >
-            {favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            {favorite ? t('detail.removeFavorite') : t('detail.addFavorite')}
           </button>
           <button type="button" className="ui-btn ui-btn--secondary" aria-pressed={compared} onClick={() => selection.toggle(listing.id)}>
-            {compared ? 'Retirer de la comparaison' : 'Ajouter à la comparaison'}
+            {compared ? t('detail.removeCompare') : t('detail.addCompare')}
           </button>
           {selection.ids.length > 0 && <CompareActions selection={selection} />}
-          {listing.is_owner && <Link to="/mes-annonces">C’est votre annonce : gérer mes annonces</Link>}
+          {listing.is_owner && <Link to="/mes-annonces">{t('detail.owner')}</Link>}
           <div aria-live="polite">
             {selection.message && <p className="ui-alert ui-alert--error">{selection.message}</p>}
             {favorites.error && <p className="ui-alert ui-alert--error">{favorites.error}</p>}
@@ -114,13 +115,13 @@ export default function Detail() {
 
   return (
     <PageLayout active="search" className="pg-detail" mainClassName="detail">
-      <Link to={from} className="detail__back">{from === '/favoris' ? '← Retour à mes favoris' : '← Retour aux résultats'}</Link>
+      <Link to={from} className="detail__back">{from === '/favoris' ? t('detail.backFavorites') : t('detail.backResults')}</Link>
       <AsyncContent
         state={state}
         isEmpty={(data) => !data}
         empty={
-          <EmptyState title="Logement introuvable" text="Cette annonce n’existe pas ou n’est plus disponible.">
-            <Link to="/recherche" className="ui-btn ui-btn--primary">Voir les logements</Link>
+          <EmptyState title={t('detail.notFoundTitle')} text={t('detail.notFoundText')}>
+            <Link to="/recherche" className="ui-btn ui-btn--primary">{t('detail.seeHomes')}</Link>
           </EmptyState>
         }
       >

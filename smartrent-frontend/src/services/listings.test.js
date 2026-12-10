@@ -30,7 +30,7 @@ describe('services des annonces', () => {
     api.get.mockRejectedValueOnce(new ApiError(404, 'listing_not_found', 'Annonce introuvable.'))
     await expect(getListing('absente')).resolves.toBeNull()
     api.get.mockRejectedValueOnce(new ApiError(0, 'network', 'API injoignable'))
-    await expect(getListing('absente')).rejects.toThrow('API injoignable')
+    await expect(getListing('absente')).rejects.toThrow('Impossible de joindre')
     await expect(getListing(undefined)).resolves.toBeNull()
     expect(api.get).toHaveBeenCalledTimes(2)
   })

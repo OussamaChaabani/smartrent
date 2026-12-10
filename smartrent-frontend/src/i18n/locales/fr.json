@@ -1,0 +1,624 @@
+{
+  "nav": {
+    "search": "Rechercher",
+    "compare": "Comparer",
+    "favorites": "Favoris",
+    "dashboard": "Tableau de bord",
+    "mine": "Mes annonces",
+    "login": "Se connecter",
+    "signup": "Créer un compte",
+    "menu": "Menu",
+    "main": "Navigation principale",
+    "publish": "Publier une annonce",
+    "profile": "Mon profil",
+    "logout": "Déconnexion",
+    "language": "Langue"
+  },
+  "footer": {
+    "tagline": "SmartRent · Plateforme intelligente d’aide à la location",
+    "project": "Projet académique · Tunisie · 2026"
+  },
+  "state": {
+    "loading": "Chargement…",
+    "loadError": "Impossible de charger les données.",
+    "retry": "Réessayer",
+    "renderError": "Une erreur est survenue lors de l’affichage de cette page."
+  },
+  "locationNotice": {
+    "text": "Choisissez votre lieu d’étude ou de travail pour voir les distances et un coût de transport adapté.",
+    "link": "Compléter mon profil"
+  },
+  "compare": {
+    "toggle": "Comparer",
+    "go": "Comparer la sélection ({{count}})",
+    "one": "1 logement choisi : ajoutez-en un autre",
+    "pick": "Cochez {{min}} à {{max}} logements à comparer",
+    "clear": "Vider la sélection"
+  },
+  "options": {
+    "status": {
+      "etudiant": "Étudiant(e)",
+      "travailleur": "Travailleur / travailleuse",
+      "particulier": "Particulier"
+    },
+    "type": {
+      "appartement": "Appartement",
+      "studio": "Studio",
+      "maison": "Maison",
+      "colocation": "Colocation"
+    },
+    "noPreference": "Peu importe",
+    "bedrooms": {
+      "all": "Toutes",
+      "threePlus": "3 et plus"
+    },
+    "furnished": {
+      "yes": "Meublé",
+      "no": "Non meublé"
+    },
+    "equipment": {
+      "parking": "Parking",
+      "near_transport": "Transport à proximité",
+      "air_conditioning": "Climatisation",
+      "heating": "Chauffage",
+      "elevator": "Ascenseur",
+      "garden": "Jardin / terrasse"
+    },
+    "weight": {
+      "budget": "Budget",
+      "distance": "Distance",
+      "surface": "Superficie",
+      "equipment": "Équipements",
+      "price": "Prix cohérent avec l’estimation"
+    },
+    "listingStatus": {
+      "active": "En ligne",
+      "draft": "Brouillon",
+      "archived": "Archivée"
+    },
+    "flag": {
+      "ok": "Prix cohérent",
+      "good": "Bonne affaire",
+      "high": "Au-dessus de l’estimation",
+      "low": "En dessous de l’estimation"
+    },
+    "region": {
+      "all": "Toute la Tunisie",
+      "grandTunis": "Grand Tunis"
+    }
+  },
+  "estimate": {
+    "label": "Prix estimé par l’IA",
+    "testLabel": "Prix estimé (données de test)",
+    "unavailable": {
+      "type_non_couvert": "Estimation non disponible pour ce type de logement (colocation, foyer).",
+      "gouvernorat_non_couvert": "Estimation non disponible pour ce gouvernorat : pas assez de données.",
+      "default": "Estimation non disponible pour ce logement."
+    },
+    "rareDistrict": "Ce quartier est peu représenté dans nos données : estimation moins précise.",
+    "range": "fourchette conseillée : {{range}}",
+    "rangeText": "{{low}} à {{high}}"
+  },
+  "format": {
+    "unit": {
+      "price": "DT",
+      "km": "km",
+      "area": "m²"
+    },
+    "bedrooms_one": "{{count}} chambre",
+    "bedrooms_other": "{{count}} chambres",
+    "floor": {
+      "ground": "Rez-de-chaussée",
+      "first": "1er étage",
+      "nth": "{{n}}e étage"
+    },
+    "furnished": "Meublé",
+    "unfurnished": "Non meublé"
+  },
+  "listingText": {
+    "distanceUnknown": "Distance inconnue",
+    "distanceFrom": "{{distance}} de {{place}}",
+    "yourPlace": "votre lieu",
+    "totalAll": "≈ {{price}} / mois tout compris",
+    "totalNoTransport": "≈ {{price}} / mois hors transport (inconnu)",
+    "publishedToday": "publié aujourd’hui",
+    "publishedAgo_one": "publié il y a {{count}} jour",
+    "publishedAgo_other": "publié il y a {{count}} jours",
+    "criteria": {
+      "budget": "Budget",
+      "distance": "Distance",
+      "surface": "Superficie",
+      "equipment": "Équipements",
+      "price": "Prix"
+    },
+    "ignored": "{{criterion}} : {{reason}}",
+    "reason": {
+      "location_missing_known": "la position de ce logement n’est pas connue",
+      "location_missing_profile": "aucun lieu d’étude ou de travail dans votre profil",
+      "surface_missing": "la superficie n’est pas indiquée",
+      "no_preference": "votre profil n’exprime aucun souhait",
+      "estimate_missing": "aucune estimation du prix pour le moment",
+      "equipment_missing": "aucun équipement n’est indiqué, l’estimation serait trop basse",
+      "default": "donnée indisponible"
+    }
+  },
+  "auth": {
+    "errors": {
+      "invalidLogin": "E-mail ou mot de passe incorrect.",
+      "alreadyExists": "Un compte existe déjà avec cet e-mail.",
+      "passwordShort": "Le mot de passe doit contenir au moins 6 caractères.",
+      "passwordSame": "Choisissez un mot de passe différent de l’ancien.",
+      "notConfirmed": "Confirmez votre e-mail avant de vous connecter.",
+      "invalidEmail": "Adresse e-mail invalide.",
+      "rateLimit": "Trop de tentatives. Patientez un moment avant de réessayer.",
+      "sessionExpired": "Votre session a expiré. Demandez un nouveau lien.",
+      "network": "Impossible de joindre le serveur. Vérifiez votre connexion et le fichier .env.",
+      "generic": "Une erreur est survenue."
+    }
+  },
+  "validation": {
+    "emailRequired": "Indiquez votre adresse e-mail."
+  },
+  "profile": {
+    "summary": {
+      "budget": "Budget",
+      "budgetMax": "{{price}} max",
+      "place": "Lieu",
+      "placeEmpty": "À renseigner",
+      "region": "Région",
+      "distance": "Distance",
+      "distanceMax": "{{distance}} max",
+      "home": "Logement",
+      "areaMin": "{{area}} min",
+      "amenities": "Équipements",
+      "none": "Aucun"
+    }
+  },
+  "listingForm": {
+    "title": "Titre",
+    "titlePlaceholder": "Ex. S+1 meublé",
+    "type": "Type de logement",
+    "region": "Région",
+    "regionPlaceholder": "Choisir un gouvernorat",
+    "district": "Quartier",
+    "districtHint": "Choisissez un quartier proposé dans la liste pour que la distance au logement puisse être calculée.",
+    "districtInvite": "Précisez le quartier : l’estimation du prix en dépend beaucoup, et sans lui elle reste approximative.",
+    "address": "Adresse (facultative)",
+    "addressPlaceholder": "Rue, ville",
+    "price": "Loyer (DT / mois)",
+    "charges": "Charges (DT / mois)",
+    "optional": "Facultatif",
+    "surface": "Superficie (m²)",
+    "rooms": "Pièces",
+    "floor": "Étage (0 = RDC)",
+    "amenities": "Équipements",
+    "amenitiesInvite": "Cochez les équipements du logement (meublé, parking, climatisation, chauffage, ascenseur) : l’estimation du prix est plus fiable et ne compare pas votre loyer à un logement sans équipement.",
+    "description": "Description",
+    "descriptionPlaceholder": "Décrivez le logement",
+    "cancel": "Annuler",
+    "publish": "Publier l’annonce",
+    "saveDraft": "Enregistrer en brouillon",
+    "save": "Enregistrer les modifications",
+    "withdraw": "Retirer de la recherche",
+    "estimatePending": "Estimation du prix : elle sera calculée à l’enregistrement.",
+    "estimateRecalc": "Elle est recalculée quand vous enregistrez des modifications.",
+    "errors": {
+      "price": "Le loyer doit être un montant entier en dinars.",
+      "surface": "La superficie doit être un nombre entier de m².",
+      "rooms": "Le nombre de pièces est invalide.",
+      "floor": "L’étage doit être un nombre entier (0 pour le rez-de-chaussée).",
+      "charges_est": "Les charges doivent être un montant entier en dinars.",
+      "title": "Le titre doit contenir au moins 3 caractères.",
+      "region": "Choisissez le gouvernorat du logement.",
+      "priceMissing": "Indiquez le loyer mensuel."
+    }
+  },
+  "priceAnalysis": {
+    "title": "Analyse du prix",
+    "pending": "L’estimation n’est pas encore disponible pour cette annonce.",
+    "listingPrice": "Prix de l’annonce",
+    "gap": "Écart",
+    "range": "Fourchette conseillée : {{range}}.",
+    "captionEstimate": "Estimé {{value}}",
+    "captionListing": "Annonce {{value}}",
+    "noAmenity": "Aucun équipement n’est indiqué dans cette annonce : l’estimation est moins fiable.",
+    "noAmenityOwner": "Aucun équipement n’est indiqué dans cette annonce : l’estimation est moins fiable ; cochez les équipements dans « Mes annonces » pour l’améliorer.",
+    "noDistrict": "Aucun quartier n’est indiqué dans cette annonce : l’estimation est moins précise.",
+    "noDistrictOwner": "Aucun quartier n’est indiqué dans cette annonce : l’estimation est moins précise ; précisez le quartier dans « Mes annonces » pour l’améliorer.",
+    "message": {
+      "ok": "Le prix demandé est proche de l’estimation pour des logements similaires.",
+      "good": "Le prix demandé est inférieur à l’estimation pour des logements similaires.",
+      "high": "Le prix demandé est supérieur à l’estimation pour des logements similaires.",
+      "low": "Le prix demandé est nettement inférieur à l’estimation. Vérifiez les caractéristiques du logement."
+    },
+    "disclaimer": "Estimation indicative fournie comme aide à la décision. Elle ne prouve ni la qualité ni la fiabilité d’une annonce."
+  },
+  "listing": {
+    "view": "Voir {{name}}",
+    "addFavorite": "Ajouter aux favoris",
+    "removeFavorite": "Retirer des favoris",
+    "viewSheet": "Voir la fiche"
+  },
+  "favoriteCard": {
+    "rent": "Loyer",
+    "costNoTransport": "Coût hors transport (inconnu)",
+    "costTotal": "Coût global estimé",
+    "remove": "Retirer"
+  },
+  "filters": {
+    "title": "Filtres",
+    "region": "Région",
+    "regionProfile": "Celle de mon profil",
+    "priceMax": "Loyer maximum",
+    "distanceMax": "Distance max",
+    "unlimited": "Sans limite",
+    "surfaceMin": "Surface minimale (m²)",
+    "surfacePlaceholder": "Sans minimum",
+    "bedrooms": "Chambres",
+    "furnishing": "Ameublement",
+    "amenities": "Équipements",
+    "apply": "Appliquer les filtres",
+    "reset": "Réinitialiser",
+    "editProfile": "Modifier mon profil de recherche"
+  },
+  "homeSearch": {
+    "place": "Lieu d’étude ou de travail",
+    "myPlace": "Mon lieu : {{name}}",
+    "choosePlace": "Choisir un lieu",
+    "budget": "Budget max (DT)",
+    "budgetPlaceholder": "Ex. 600",
+    "submit": "Rechercher",
+    "note": "Le lieu et le budget choisis sont enregistrés dans votre profil.",
+    "errors": {
+      "budget": "Le budget doit être un montant entier en dinars."
+    }
+  },
+  "myListing": {
+    "views_one": "{{count}} consultation",
+    "views_other": "{{count}} consultations",
+    "confirm": "Supprimer définitivement ?",
+    "confirmYes": "Oui, supprimer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "delete": "Supprimer"
+  },
+  "score": {
+    "title": "Comment ce score est obtenu",
+    "ignoredIntro": "Critères non notés, sans effet sur le score :",
+    "footnote": "Le score pondère les critères notés selon les priorités de votre profil."
+  },
+  "cost": {
+    "title": "Coût mensuel global",
+    "rent": "Loyer",
+    "transport": "Transport",
+    "transportBy": {
+      "distance": "Transport (selon la distance)",
+      "listing": "Transport (indiqué par l’annonce)"
+    },
+    "unknown": "Inconnu",
+    "chargesDefault": "Charges (forfait par défaut)",
+    "chargesListing": "Charges (indiquées par l’annonce)",
+    "totalNoTransport": "Total hors transport",
+    "total": "Total estimé",
+    "note": "Transport et charges sont des estimations."
+  },
+  "rentChart": {
+    "listings_one": "{{count}} annonce",
+    "listings_other": "{{count}} annonces",
+    "legend": "Ligne pointillée : votre budget ({{budget}}). Moyenne des annonces en ligne, hors colocations ; une seule annonce par quartier est un exemple, pas une moyenne."
+  },
+  "map": {
+    "empty": "Aucune position connue pour ces logements : la carte s’affichera dès qu’ils en auront une.",
+    "loading": "Chargement de la carte…",
+    "label": "Carte des logements",
+    "group_one": "{{count}} logement",
+    "group_other": "{{count}} logements",
+    "yourPlace": "Votre lieu",
+    "compatible": "{{score}} % compatible",
+    "approximate": "Position approximative (centre du quartier)."
+  },
+  "home": {
+    "features": {
+      "score": {
+        "title": "Score de compatibilité",
+        "text": "Chaque annonce est notée selon votre budget, la distance et vos préférences, avec l’explication du score."
+      },
+      "estimate": {
+        "text": "Le loyer attendu est comparé au prix de l’annonce. Le prix est estimé par un modèle de Machine Learning entraîné sur des annonces de plusieurs gouvernorats."
+      },
+      "atypical": {
+        "title": "Prix atypiques signalés",
+        "text": "Un écart important avec des logements similaires est signalé comme une aide à la décision, pas comme une accusation."
+      },
+      "cost": {
+        "title": "Coût mensuel global",
+        "text": "Loyer + transport + charges estimées : comparez le vrai budget, pas seulement le loyer."
+      }
+    },
+    "steps": {
+      "profile": {
+        "title": "Créez votre profil",
+        "text": "Budget, lieu d’étude ou de travail, distance maximale, surface, meublé, parking."
+      },
+      "recommend": {
+        "title": "Consultez vos recommandations",
+        "text": "Les annonces sont classées par compatibilité, filtrables, visibles sur la carte."
+      },
+      "compare": {
+        "title": "Comparez et décidez",
+        "text": "Mettez plusieurs logements côte à côte : prix, prix estimé, distance et coût global."
+      }
+    },
+    "costs": {
+      "a": {
+        "name": "Logement A · loin",
+        "detail": "Loyer 450 + transport 90"
+      },
+      "b": {
+        "name": "Logement B · proche",
+        "detail": "Loyer 500 + transport 15"
+      }
+    },
+    "hero": {
+      "tag": "Location immobilière · Tunisie",
+      "title": "Trouvez le logement qui vous correspond, au juste prix.",
+      "lead": "SmartRent compare les annonces, estime le prix d’un logement et calcule son coût réel avec le transport, pour décider plus vite et mieux.",
+      "promise1": "Recommandations personnalisées",
+      "promise3": "Coût global transparent"
+    },
+    "example": {
+      "suffix": "compatible",
+      "title": "S+1 meublé · Le Bardo",
+      "r1": "✓ Budget respecté",
+      "r2": "✓ 1,8 km de votre lieu",
+      "r3": "✓ Meublé, transport à proximité",
+      "price": "Prix estimé 500 DT · cohérent avec le marché"
+    },
+    "problem": {
+      "title": "Chercher un logement ne devrait pas être un casse-tête",
+      "text": "Plusieurs plateformes, des critères à comparer à la main, des prix difficiles à juger. SmartRent rassemble tout au même endroit."
+    },
+    "cost": {
+      "title": "Le moins cher n’est pas toujours le moins coûteux",
+      "text": "Un loyer bas loin de votre université ou de votre travail fait grimper le transport et le temps perdu. SmartRent additionne tout pour vous.",
+      "note": "Exemple illustratif, montants en DT par mois."
+    },
+    "how": {
+      "title": "Comment ça marche"
+    },
+    "cta": {
+      "title": "Prêt à trouver votre prochain chez-vous ?",
+      "text": "Complétez votre profil en deux minutes.",
+      "button": "Compléter mon profil"
+    }
+  },
+  "comparer": {
+    "rows": {
+      "compat": "Compatibilité",
+      "rent": "Loyer",
+      "gap": "Écart avec l’estimation",
+      "surface": "Superficie",
+      "bedrooms": "Chambres",
+      "floor": "Étage",
+      "distance": "Distance de {{place}}",
+      "yourPlace": "votre lieu",
+      "furnished": "Ameublement",
+      "equipment": "Équipements",
+      "transport": "Transport estimé",
+      "unknown": "Inconnu",
+      "charges": "Charges estimées",
+      "total": "Coût mensuel global",
+      "excludingTransport": "{{price}} hors transport"
+    },
+    "best": "Meilleur",
+    "saved": "Comparaison enregistrée",
+    "save": "Enregistrer cette comparaison",
+    "removeLabel": "Retirer {{title}} de la comparaison",
+    "remove": "Retirer",
+    "reading": "Notre lecture",
+    "noStandout": "Aucun logement ne se détache nettement sur le coût, la compatibilité, la distance ou la surface.",
+    "aid": "Aide à la décision basée sur vos critères, les estimations restent indicatives.",
+    "unavailable": "Un des logements choisis n’est plus disponible. Videz la sélection, puis choisissez-en d’autres.",
+    "clear": "Vider la sélection",
+    "titleMany": "Comparer {{count}} logements",
+    "title": "Comparer des logements",
+    "highlight": "Les meilleures valeurs de chaque ligne sont surlignées en vert.",
+    "add": "+ Ajouter un logement",
+    "emptyOne": "Ajoutez un deuxième logement",
+    "emptyNone": "Aucun logement à comparer",
+    "emptyText": "Cochez « Comparer » sur {{min}} à {{max}} logements dans la recherche ou vos favoris.",
+    "find": "Trouver des logements"
+  },
+  "common": {
+    "busy": "Patientez…"
+  },
+  "login": {
+    "benefits": {
+      "ranked": "Recommandations classées par compatibilité",
+      "estimate": "Prix estimé comparé au prix de l’annonce",
+      "cost": "Coût mensuel global avec le transport",
+      "compare": "Comparaison de plusieurs logements"
+    },
+    "nameRequired": "Indiquez votre nom complet.",
+    "created": "Compte créé. Vérifiez votre boîte mail pour confirmer votre adresse, puis connectez-vous.",
+    "resetSent": "Un e-mail de réinitialisation vous a été envoyé.",
+    "welcome": "Bienvenue sur SmartRent",
+    "intro": "Accédez à vos recommandations et à vos favoris.",
+    "tabLogin": "Connexion",
+    "tabSignup": "Inscription",
+    "fullName": "Nom complet",
+    "iAm": "Je suis",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "minChars": "{{count}} caractères minimum.",
+    "submitLogin": "Se connecter",
+    "submitSignup": "Créer mon compte",
+    "forgot": "Mot de passe oublié ?",
+    "reset": "Réinitialiser",
+    "next": "Étape suivante : définir votre profil de recherche.",
+    "asideTitle": "Une recherche plus rapide, plus claire, plus juste."
+  },
+  "newPassword": {
+    "tooShort": "Le mot de passe doit contenir au moins {{count}} caractères.",
+    "mismatch": "Les deux mots de passe ne correspondent pas.",
+    "updated": "Votre mot de passe a été mis à jour.",
+    "continue": "Continuer",
+    "invalidLink": "Ce lien est invalide ou a expiré.",
+    "invalidHelp": "Sur la page de connexion, saisissez votre e-mail puis cliquez sur « Réinitialiser ».",
+    "backSearch": "Retour à la recherche",
+    "backLogin": "Retour à la connexion",
+    "label": "Nouveau mot de passe",
+    "confirm": "Confirmer le mot de passe",
+    "save": "Enregistrer le mot de passe"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "La page demandée n’existe pas ou a été déplacée.",
+    "back": "Retour à la recherche"
+  },
+  "errors": {
+    "network": "Impossible de joindre l’API SmartRent. Vérifiez que le backend est lancé.",
+    "unauthorized": "Votre session a expiré. Reconnectez-vous.",
+    "auth_unavailable": "Le service de connexion est momentanément indisponible.",
+    "database_error": "La base de données est momentanément indisponible.",
+    "not_found": "Adresse inconnue.",
+    "invalid_json": "Le corps de la requête n’est pas un JSON valide.",
+    "too_large": "La requête est trop volumineuse.",
+    "server_error": "Une erreur est survenue.",
+    "invalid_request": "Certaines valeurs sont invalides.",
+    "listing_not_found": "Annonce introuvable.",
+    "not_owner": "Cette annonce ne vous appartient pas.",
+    "simulated": "Erreur simulée (?etat=erreur)",
+    "saveFailed": "L’enregistrement a échoué.",
+    "session": "Impossible de vérifier votre session. Vérifiez votre connexion, puis reconnectez-vous."
+  },
+  "sorts": {
+    "score": "Compatibilité",
+    "price": "Prix",
+    "distance": "Distance",
+    "total": "Coût global"
+  },
+  "profileForm": {
+    "errors": {
+      "surface": "La superficie minimale doit être un nombre entier de m²."
+    }
+  },
+  "compareSelection": {
+    "full": "La comparaison est limitée à {{count}} logements. Retirez-en un d’abord."
+  },
+  "profilePage": {
+    "title": "Mon profil de recherche",
+    "subtitle": "Plus il est précis, plus vos recommandations sont pertinentes.",
+    "place": "Lieu d’étude ou de travail",
+    "noPlace": "Aucun lieu choisi",
+    "placeHelp": "Sert à calculer la distance et le coût du transport.",
+    "personal": "Informations personnelles",
+    "fullName": "Nom complet",
+    "status": "Statut",
+    "budgetLocation": "Budget et localisation",
+    "budget": "Budget mensuel maximum",
+    "region": "Région souhaitée",
+    "distance": "Distance maximale acceptable",
+    "ideal": "Le logement idéal",
+    "surface": "Superficie minimale (m²)",
+    "rooms": "Nombre de pièces",
+    "furnished": "Ameublement",
+    "equipment": "Équipements souhaités",
+    "priorities": "Ce qui compte le plus pour vous",
+    "prioritiesHint": "Ces priorités ajustent le poids de chaque critère dans le score de compatibilité.",
+    "summary": "Résumé",
+    "saved": "Profil enregistré.",
+    "saving": "Enregistrement…",
+    "saveAndSearch": "Enregistrer et voir mes logements",
+    "save": "Enregistrer",
+    "note": "Vous pourrez modifier ce profil à tout moment.",
+    "outOf10": "{{value}} / 10",
+    "summaryLine": "{{label}} : "
+  },
+  "search": {
+    "title": "Logements recommandés pour vous",
+    "around": "Autour de {{place}}",
+    "budgetMax": "budget {{price}} max",
+    "ranked": "classés selon votre profil",
+    "loading": "Chargement…",
+    "more": "Voir plus de logements",
+    "filters": "Filtres",
+    "hideFilters": "Masquer les filtres",
+    "count_one": "{{count}} logement",
+    "count_other": "{{count}} logements",
+    "sortBy": "trier par",
+    "emptyTitle": "Aucun logement trouvé",
+    "emptyFiltered": "Élargissez vos filtres pour voir davantage d’annonces.",
+    "emptyPlain": "Aucune annonce dans la région de votre profil pour le moment.",
+    "resetFilters": "Réinitialiser les filtres",
+    "editProfile": "Modifier mon profil",
+    "showMap": "Afficher la carte",
+    "hideMap": "Masquer la carte",
+    "map": "Carte"
+  },
+  "detail": {
+    "approx": "position approximative (centre du quartier)",
+    "description": "Description",
+    "noDescription": "L’annonce ne contient pas de description.",
+    "location": "Localisation",
+    "perMonth": "/ mois",
+    "removeFavorite": "Retirer des favoris",
+    "addFavorite": "Ajouter aux favoris",
+    "removeCompare": "Retirer de la comparaison",
+    "addCompare": "Ajouter à la comparaison",
+    "owner": "C’est votre annonce : gérer mes annonces",
+    "backFavorites": "← Retour à mes favoris",
+    "backResults": "← Retour aux résultats",
+    "notFoundTitle": "Logement introuvable",
+    "notFoundText": "Cette annonce n’existe pas ou n’est plus disponible.",
+    "seeHomes": "Voir les logements"
+  },
+  "favorites": {
+    "title": "Mes favoris",
+    "count_one": "{{count}} logement sauvegardé",
+    "count_other": "{{count}} logements sauvegardés",
+    "emptyTitle": "Aucun favori pour le moment",
+    "emptyText": "Ajoutez des logements à vos favoris pour les retrouver ici.",
+    "find": "Trouver des logements",
+    "findMore": "Trouver d’autres logements"
+  },
+  "dashboard": {
+    "views": "Annonces consultées",
+    "favorites": "Logements favoris",
+    "comparisons": "Comparaisons enregistrées",
+    "recommendations": "Recommandations actives",
+    "budgetMax": "Budget maximum",
+    "myBudget": "Mon budget",
+    "noFavorites": "Ajoutez des logements à vos favoris pour comparer leur coût à votre budget.",
+    "avgRent": "Loyer moyen de mes favoris",
+    "avgTotal": "Coût global moyen",
+    "margin": "Marge sur votre budget",
+    "budgetScale": "Budget {{price}}",
+    "chartTitle": "Loyers moyens par quartier",
+    "chartHint": "Annonces en ligne ({{region}}), comparées à votre budget de {{budget}}.",
+    "noDistricts": "Aucune annonce avec un quartier dans cette région pour le moment.",
+    "recommended": "Recommandations",
+    "noRecommended": "Aucune annonce ne correspond encore fortement à votre profil.",
+    "seeAll": "Voir tous les logements",
+    "activity": "Activité récente",
+    "noActivity": "Vos consultations, favoris et comparaisons apparaîtront ici.",
+    "hello": "Bonjour {{name}}",
+    "subtitle": "Voici où en est votre recherche."
+  },
+  "mine": {
+    "saved": {
+      "active": "Annonce enregistrée : elle est en ligne.",
+      "draft": "Annonce enregistrée en brouillon.",
+      "archived": "Annonce retirée de la recherche."
+    },
+    "noChange": "Aucune modification à enregistrer.",
+    "deleted": "Annonce supprimée.",
+    "listTitle": "Mes annonces ({{count}})",
+    "emptyTitle": "Aucune annonce",
+    "emptyText": "Ajoutez votre première annonce avec le formulaire.",
+    "edit": "Modifier l’annonce",
+    "add": "Ajouter une annonce",
+    "title": "Mes annonces",
+    "subtitle": "Publiez, modifiez ou retirez vos annonces."
+  }
+}

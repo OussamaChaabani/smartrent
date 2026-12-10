@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import Logo from './Logo'
 
 // Écran d'attente unique tant que la session n'est pas connue
@@ -13,7 +14,7 @@ export default function SplashScreen() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#0F172A' }}>
         <Logo />
       </div>
-      <span>Chargement…</span>
+      <span>{t('state.loading')}</span>
     </div>
   )
 }

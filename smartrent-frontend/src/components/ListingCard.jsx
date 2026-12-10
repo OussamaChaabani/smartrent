@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { t } from '../i18n'
 import CompareToggle from './CompareToggle'
 import ListingPhoto from './ListingPhoto'
 import PriceBadge from './PriceBadge'
@@ -18,7 +19,7 @@ export default function ListingCard({
 
   return (
     <article className="listing-card">
-      <Link to={url} state={state} className="listing-card__media" aria-label={`Voir ${joinFacts(listing.title, listing.district)}`}>
+      <Link to={url} state={state} className="listing-card__media" aria-label={t('listing.view', { name: joinFacts(listing.title, listing.district) })}>
         <ListingPhoto icon={44} className="listing-card__photo">
           <ScoreBadge score={listing.compatibility.score} className="listing-photo__badge" />
         </ListingPhoto>
@@ -39,7 +40,7 @@ export default function ListingCard({
             className="listing-card__heart"
             onClick={onToggleFavorite}
             disabled={favoriteBusy}
-            aria-label={favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            aria-label={t(favorite ? 'listing.removeFavorite' : 'listing.addFavorite')}
             aria-pressed={favorite}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill={favorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
