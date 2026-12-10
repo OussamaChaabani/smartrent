@@ -98,6 +98,14 @@ Colonnes : `estimated_price`, `estimate_low`, `estimate_high`, `price_gap_pct`, 
 (`ok`, `ok_quartier_peu_represente` quand le quartier saisi n'est pas connu du modèle, ou la raison d'une estimation non disponible), `estimated_at` (`supabase/phase5.sql`).
 Sans les deux clés, l'estimation est désactivée ; si le service IA est arrêté, l'annonce est quand même enregistrée.
 
+## Textes : codes et paramètres (phase 7)
+L'API ne renvoie aucune phrase destinée à l'écran ; le frontend traduit (fr, en, ar) d'après :
+- les erreurs : `error.code` (`unauthorized`, `listing_not_found`, `invalid_request`, etc.) ; `error.message` n'est qu'un repli en français ;
+- les détails de validation : `details[] = { field, code, params }` (code Zod, ou `coordinates_together`, `ids_distinct`, `no_change`) ;
+- le score : `details[] = { key, score, level, code, params }` (équipements : `params.met` et `params.missing` sont des codes comme `parking` ou `furnished`) ;
+- la comparaison : `summary` est une liste `{ key, name, value }` ;
+- l'activité du dashboard : `{ type, date, name?, count?, size? }`.
+
 ## Calculs
 - **Score** (`src/domain/score.js`, réglages dans `src/config/scoring.js`) : moyenne pondérée par les poids du profil
   de cinq critères sur 100. Un critère sans donnée est ignoré et listé dans `ignored`.

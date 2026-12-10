@@ -79,7 +79,8 @@ describe('comparaisons', () => {
     expect(res.body.highlights).toEqual({
       lowest_total: ROW.id, best_score: ROW.id, nearest: ROW.id, largest: OTHER.id,
     })
-    expect(res.body.summary).toContain('coût mensuel global le plus bas')
+    expect(res.body.summary.map((s) => s.key)).toEqual(['lowest_total', 'best_score', 'nearest', 'largest'])
+    expect(res.body.summary[0]).toEqual({ key: 'lowest_total', name: expect.any(String), value: ROW.total_cost ?? expect.any(Number) })
   })
 
   it.each([
@@ -113,7 +114,7 @@ describe('comparaisons', () => {
 
   it('ne met rien en avant quand les valeurs sont égales ou inconnues', () => {
     const item = (id) => ({ id, total_cost: 500, distance_km: null, surface: 40, compatibility: { score: 80 } })
-    expect(compareListings([item('a'), item('b')])).toEqual({ highlights: {}, summary: '' })
+    expect(compareListings([item('a'), item('b')])).toEqual({ highlights: {}, summary: [] })
   })
 })
 
@@ -255,10 +256,10 @@ describe('tableau de bord', () => {
 
   it('regroupe les consultations consécutives d’une même annonce', () => {
     const events = activityOf([seen('a', 15), seen('a', 14), seen('b', 13), seen('a', 12)])
-    expect(events.map((e) => [e.label, e.count])).toEqual([
-      ['Vous avez consulté « A » (2 fois)', 2],
-      ['Vous avez consulté « B »', 1],
-      ['Vous avez consulté « A »', 1],
+    expect(events.map((e) => [e.type, e.name, e.count])).toEqual([
+      ['view', 'A', 2],
+      ['view', 'B', 1],
+      ['view', 'A', 1],
     ])
     expect(events[0].date).toBe('2026-11-29T15:00:00Z')
   })

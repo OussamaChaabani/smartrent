@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { formatPercent } from '../lib/format'
 import { ignoredText } from '../lib/listingText'
+import { scoreLine } from '../lib/scoreText'
 import './ScoreExplanation.css'
 
 // Détail du score tel que fourni par le backend (aucun calcul ici)
@@ -11,7 +12,7 @@ export default function ScoreExplanation({ details, ignored, context }) {
       <div className="score-explanation">
         {details.map((criterion) => (
           <div key={criterion.key}>
-            <div className="ui-row"><span>{criterion.label}</span><strong>{formatPercent(criterion.score)}</strong></div>
+            <div className="ui-row"><span>{scoreLine(criterion)}</span><strong>{formatPercent(criterion.score)}</strong></div>
             <div className="score-explanation__bar"><span style={{ width: `${criterion.score}%` }} /></div>
           </div>
         ))}

@@ -55,30 +55,29 @@ function groupViews(events) {
       grouped.push(event.type === 'view' ? { ...event, count: 1 } : event)
     }
   }
-  return grouped.map((e) => (e.count > 1 ? { ...e, label: `${e.label} (${e.count} fois)` } : e))
+  return grouped
 }
 
 // Derniers événements, du plus récent au plus ancien
 export function recentActivity({ favorites, comparisons, views, profile, listingsById }) {
-  const about = (type, date, listingId, label) => {
+  // Événements sans texte : le frontend écrit la phrase d'après « type », « name », « count » et « size »
+  const about = (type, date, listingId) => {
     const name = nameOf(listingsById.get(listingId))
     // Une annonce retirée depuis n'est plus mentionnée
-    return name ? [{ type, date, listing_id: listingId, label: label(name) }] : []
+    return name ? [{ type, date, listing_id: listingId, name }] : []
   }
   const events = [
-    ...favorites.flatMap((f) =>
-      about('favorite', f.created_at, f.listing_id, (name) => `Vous avez ajouté « ${name} » aux favoris`),
-    ),
-    ...views.flatMap((v) => about('view', v.viewed_at, v.listing_id, (name) => `Vous avez consulté « ${name} »`)),
+    ...favorites.flatMap((f) => about('favorite', f.created_at, f.listing_id)),
+    ...views.flatMap((v) => about('view', v.viewed_at, v.listing_id)),
     ...comparisons.map((c) => ({
       type: 'comparison',
       date: c.created_at,
-      label: `Comparaison de ${c.listing_ids.length} logements enregistrée`,
+      size: c.listing_ids.length,
     })),
   ]
   // Le profil n'apparaît que s'il a été modifié après sa création
   if (profile.updated_at && profile.updated_at !== profile.created_at) {
-    events.push({ type: 'profile', date: profile.updated_at, label: 'Profil de recherche mis à jour' })
+    events.push({ type: 'profile', date: profile.updated_at })
   }
   const sorted = events.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
   return groupViews(sorted).slice(0, DASHBOARD.activityShown)

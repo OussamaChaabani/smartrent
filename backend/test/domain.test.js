@@ -110,16 +110,22 @@ describe('score de compatibilité', () => {
     expect(detail(score({ price, estimated_price: 500, furnished: true }), 'price').score).toBe(expected)
   })
 
-  it('présente un écart de prix sans accuser', () => {
-    const labels = [200, 460, 500, 700].map((price) => detail(score({ price, estimated_price: 500, furnished: true }), 'price').label)
-    expect(labels[0]).toContain('à vérifier')
-    expect(labels.join(' ')).not.toMatch(/fraude|arnaque|suspect/i)
+  it('présente un écart de prix par un code neutre, sans accuser', () => {
+    const codes = [200, 460, 500, 700].map((price) => detail(score({ price, estimated_price: 500, furnished: true }), 'price').code)
+    expect(codes).toEqual(['price_far_below', 'price_below', 'price_consistent', 'price_above'])
+    expect(codes.join(' ')).not.toMatch(/fraud|scam|suspect/i)
+  })
+
+  it('ne renvoie aucun texte : seulement des codes et des paramètres', () => {
+    const result = score({ price: 600, estimated_price: 500, furnished: true, parking: false }, { want_parking: true }, 2)
+    for (const d of result.details) expect(d).not.toHaveProperty('label')
+    expect(detail(result, 'equipment').params).toMatchObject({ missing: ['parking'] })
   })
 
   it('compte les équipements, l’ameublement et les pièces souhaités', () => {
     const result = score({ parking: false, rooms: 2 }, { want_parking: true, rooms: 'S+1' })
     expect(detail(result, 'equipment')).toMatchObject({
-      score: 50, code: 'equipment_partial', params: { met: ['transport', 'meublé'], missing: ['parking', 'S+1'] },
+      score: 50, code: 'equipment_partial', params: { met: ['transport', 'furnished'], missing: ['parking', 'S+1'] },
     })
   })
 

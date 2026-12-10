@@ -11,7 +11,7 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "essai": "node --env-file=.env scripts/essai.js",
     "recalcul": "node --env-file=.env scripts/recalcul.js",
-    "test": "vitest run"
+    "test": "vitest run --pool=forks"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

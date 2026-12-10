@@ -29,5 +29,5 @@ export const profileUpdateSchema = z
     ...fromList(WEIGHT_COLUMNS, integer(WEIGHT_RANGE.min, WEIGHT_RANGE.max)),
   })
   .partial()
-  .refine((body) => Object.keys(body).length > 0, { message: 'Aucune modification fournie.' })
+  .refine((body) => Object.keys(body).length > 0, { message: 'no_change' })
   .refine(...pairedCoordinates('workplace_lat', 'workplace_lng'))

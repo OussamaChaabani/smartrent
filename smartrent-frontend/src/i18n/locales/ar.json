@@ -165,7 +165,47 @@
     }
   },
   "validation": {
-    "emailRequired": "أدخل عنوان بريدك الإلكتروني."
+    "emailRequired": "أدخل عنوان بريدك الإلكتروني.",
+    "invalid_type": "قيمة مفقودة أو من نوع غير صحيح.",
+    "too_small": "القيمة صغيرة أو قصيرة جدًا (الحد الأدنى {{min}}).",
+    "too_big": "القيمة كبيرة أو طويلة جدًا (الحد الأقصى {{max}}).",
+    "invalid_value": "قيمة غير مسموح بها.",
+    "invalid_format": "صيغة غير صالحة.",
+    "invalid_union": "قيمة غير صالحة.",
+    "unrecognized_keys": "حقل غير معروف.",
+    "coordinates_together": "يجب إدخال خط العرض وخط الطول معًا.",
+    "ids_distinct": "اختر إعلانات مختلفة.",
+    "no_change": "لم يتم تقديم أي تعديل.",
+    "generic": "قيمة غير صالحة.",
+    "line": "{{field}}: {{message}}",
+    "fields": {
+      "full_name": "الاسم الكامل",
+      "status": "الوضع",
+      "budget_max": "الميزانية القصوى",
+      "workplace_name": "المكان",
+      "workplace_lat": "خط عرض المكان",
+      "workplace_lng": "خط طول المكان",
+      "region": "المنطقة",
+      "distance_max_km": "أقصى مسافة",
+      "surface_min": "المساحة الدنيا",
+      "rooms": "الغرف",
+      "furnished": "التأثيث",
+      "title": "العنوان",
+      "property_type": "نوع العقار",
+      "district": "الحي",
+      "address": "العنوان البريدي",
+      "price": "الأجرة",
+      "surface": "المساحة",
+      "bedrooms": "الغرف",
+      "floor": "الطابق",
+      "description": "الوصف",
+      "lat": "خط العرض",
+      "lng": "خط الطول",
+      "transport_cost_est": "النقل التقديري",
+      "charges_est": "المصاريف التقديرية",
+      "ids": "الإعلانات",
+      "listing_ids": "الإعلانات"
+    }
   },
   "profile": {
     "summary": {
@@ -297,7 +337,31 @@
   "score": {
     "title": "كيف يُحسب هذا التقييم",
     "ignoredIntro": "معايير غير مُقيَّمة، دون أثر على التقييم:",
-    "footnote": "يرجّح التقييم المعايير المُقيَّمة بحسب أولويات ملفك الشخصي."
+    "footnote": "يرجّح التقييم المعايير المُقيَّمة بحسب أولويات ملفك الشخصي.",
+    "lines": {
+      "budget_ok": "الميزانية · {{price}} من {{max}}",
+      "budget_over": "الميزانية · {{price}} مقابل حدّ أقصى {{max}}",
+      "distance_ok": "المسافة · {{distance}} من أصل {{max}} كحد أقصى",
+      "distance_over": "المسافة · {{distance}} مقابل حدّ أقصى {{max}}",
+      "surface_ok": "المساحة · {{surface}} مقابل حدّ أدنى {{min}}",
+      "surface_small": "المساحة · {{surface}} مقابل حدّ أدنى {{min}}",
+      "equipment": "التجهيزات · {{parts}}",
+      "equipmentMissing": "ينقص: {{list}}",
+      "price_consistent": "السعر متوافق مع التقدير",
+      "price_above": "السعر أعلى من التقدير",
+      "price_below": "السعر أقل من التقدير",
+      "price_far_below": "السعر أقل بكثير من التقدير، يستحق التحقق"
+    },
+    "wish": {
+      "parking": "موقف سيارات",
+      "transport": "النقل قريب",
+      "air_conditioning": "تكييف",
+      "heating": "تدفئة",
+      "elevator": "مصعد",
+      "garden": "حديقة / شرفة",
+      "furnished": "مفروش",
+      "unfurnished": "غير مفروش"
+    }
   },
   "cost": {
     "title": "الكلفة الشهرية الإجمالية",
@@ -447,7 +511,13 @@
     "emptyOne": "أضف مسكنًا ثانيًا",
     "emptyNone": "لا توجد مساكن للمقارنة",
     "emptyText": "حدّد «مقارنة» على {{min}} إلى {{max}} مساكن في البحث أو المفضلة.",
-    "find": "البحث عن مساكن"
+    "find": "البحث عن مساكن",
+    "summary": {
+      "lowest_total": "«{{name}}» لديه أقل تكلفة شهرية إجمالية ({{value}}).",
+      "best_score": "«{{name}}» هو الأنسب لملفك الشخصي ({{value}}).",
+      "nearest": "«{{name}}» هو الأقرب إلى مكانك ({{value}}).",
+      "largest": "«{{name}}» يوفّر أكبر مساحة ({{value}})."
+    }
   },
   "common": {
     "busy": "يرجى الانتظار…"
@@ -631,7 +701,14 @@
     "activity": "النشاط الأخير",
     "noActivity": "ستظهر هنا اطلاعاتك ومفضلتك ومقارناتك.",
     "hello": "مرحبًا {{name}}",
-    "subtitle": "هذا هو وضع بحثك حتى الآن."
+    "subtitle": "هذا هو وضع بحثك حتى الآن.",
+    "act": {
+      "favorite": "أضفت «{{name}}» إلى المفضلة",
+      "view": "اطّلعت على «{{name}}»",
+      "viewMany": "اطّلعت على «{{name}}» ({{count}} مرات)",
+      "comparison": "تم حفظ مقارنة {{size}} مساكن",
+      "profile": "تم تحديث ملف البحث"
+    }
   },
   "mine": {
     "saved": {

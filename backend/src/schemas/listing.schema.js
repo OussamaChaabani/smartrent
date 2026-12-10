@@ -29,7 +29,7 @@ const comparedIds = z
   .array(uuid)
   .min(2)
   .max(4)
-  .refine((ids) => new Set(ids).size === ids.length, { message: 'Choisissez des annonces différentes.' })
+  .refine((ids) => new Set(ids).size === ids.length, { message: 'ids_distinct' })
 
 export const compareQuerySchema = z.strictObject({
   ids: z.preprocess((v) => (typeof v === 'string' ? v.split(',') : v), comparedIds),
@@ -71,5 +71,5 @@ export const listingCreateSchema = z
 
 export const listingUpdateSchema = z
   .strictObject({ ...optional, status: z.enum(LISTING_STATUSES).optional() })
-  .refine((body) => Object.keys(body).length > 0, { message: 'Aucune modification fournie.' })
+  .refine((body) => Object.keys(body).length > 0, { message: 'no_change' })
   .refine(...pairedCoordinates('lat', 'lng'))

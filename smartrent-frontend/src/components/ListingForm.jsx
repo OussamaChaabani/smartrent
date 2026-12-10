@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { detailsText } from '../lib/apiDetails'
 import { EQUIPMENTS, LISTING_ROOMS, PROPERTY_TYPES, REGIONS } from '../constants/options'
 import { rareDistrictText, estimateLabel, estimateState, isRareDistrict, rangeText, unavailableText } from '../lib/estimate'
 import { emptyForm, formOf, toListingPayload } from '../lib/listingForm'
@@ -65,7 +66,7 @@ export default function ListingForm({ listing, region, places, onSubmit, onCance
     try {
       await onSubmit(payload)
     } catch (failure) {
-      const details = failure.details?.map?.((d) => d.message).join(' ')
+      const details = detailsText(failure.details).join(' ')
       setError([failure.message, details].filter(Boolean).join(' '))
     } finally {
       setSaving(false)

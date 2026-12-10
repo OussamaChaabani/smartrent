@@ -1,0 +1,17 @@
+// Phrase d'un événement du dashboard : le backend renvoie son type et ses paramètres
+import { t } from '../i18n'
+
+export function activityText({ type, name, count, size }) {
+  switch (type) {
+    case 'favorite': return t('dashboard.act.favorite', { name })
+    case 'view': return count > 1 ? t('dashboard.act.viewMany', { name, count }) : t('dashboard.act.view', { name })
+    case 'comparison': return t('dashboard.act.comparison', { size })
+    default: return t('dashboard.act.profile')
+  }
+}
+
+// Résumé d'une comparaison : liste { key, name, value } renvoyée par le backend
+export function summaryText(summary, { formatPrice, formatPercent, formatDistance, formatArea }) {
+  const format = { lowest_total: formatPrice, best_score: formatPercent, nearest: formatDistance, largest: formatArea }
+  return (summary ?? []).map(({ key, name, value }) => t(`comparer.summary.${key}`, { name, value: format[key](value) })).join(' ')
+}

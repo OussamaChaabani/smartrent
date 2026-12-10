@@ -10,6 +10,7 @@ import {
 import { useAuth } from '../context/AuthContext'
 import { t } from '../i18n'
 import { useAsync } from '../hooks/useAsync'
+import { detailsText } from '../lib/apiDetails'
 import { ApiError } from '../lib/apiError'
 import { formatDistance, formatPrice } from '../lib/format'
 import { summarizeProfile } from '../lib/profile'
@@ -73,7 +74,7 @@ function ProfileForm({ initial, places }) {
       setStatus({
         saving: false,
         error: known ? failure.message : t('errors.saveFailed'),
-        details: (known && failure.details) || [],
+        details: known ? detailsText(failure.details) : [],
         saved: false,
       })
     }
@@ -159,7 +160,7 @@ function ProfileForm({ initial, places }) {
           {status.error && (
             <div role="alert" className="ui-alert ui-alert--error">
               {status.error}
-              {status.details.map((d) => <div key={`${d.field}-${d.message}`}>{d.field} : {d.message}</div>)}
+              {status.details.map((line) => <div key={line}>{line}</div>)}
             </div>
           )}
           {status.saved && <p role="status" className="ui-alert ui-alert--success">{t('profilePage.saved')}</p>}

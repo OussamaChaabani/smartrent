@@ -8,6 +8,7 @@ import { t } from '../i18n'
 import { estimateLabelBase } from '../lib/estimate'
 import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
+import { summaryText } from '../lib/activity'
 import { MAX_COMPARED, MIN_COMPARED } from '../lib/compareSelection'
 import {
   formatArea, formatDistance, formatFloor, formatFurnished, formatGap, formatPercent, formatPrice,
@@ -116,7 +117,7 @@ function Comparison({ listings, summary, context, onRemove }) {
 
       <section className="ui-card compare__summary">
         <h2 className="ui-card__title">{t('comparer.reading')}</h2>
-        <p>{summary || t('comparer.noStandout')}</p>
+        <p>{summaryText(summary, { formatPrice, formatPercent, formatDistance, formatArea }) || t('comparer.noStandout')}</p>
         <p className="ui-note">{t('comparer.aid')}</p>
         <SaveComparison key={listings.map((l) => l.id).join()} ids={listings.map((l) => l.id)} />
       </section>

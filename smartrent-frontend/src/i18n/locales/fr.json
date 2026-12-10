@@ -157,7 +157,47 @@
     }
   },
   "validation": {
-    "emailRequired": "Indiquez votre adresse e-mail."
+    "emailRequired": "Indiquez votre adresse e-mail.",
+    "invalid_type": "Valeur manquante ou d’un type incorrect.",
+    "too_small": "Valeur trop petite ou trop courte (minimum {{min}}).",
+    "too_big": "Valeur trop grande ou trop longue (maximum {{max}}).",
+    "invalid_value": "Valeur non autorisée.",
+    "invalid_format": "Format invalide.",
+    "invalid_union": "Valeur invalide.",
+    "unrecognized_keys": "Champ inconnu.",
+    "coordinates_together": "La latitude et la longitude doivent être fournies ensemble.",
+    "ids_distinct": "Choisissez des annonces différentes.",
+    "no_change": "Aucune modification fournie.",
+    "generic": "Valeur invalide.",
+    "line": "{{field}} : {{message}}",
+    "fields": {
+      "full_name": "nom complet",
+      "status": "statut",
+      "budget_max": "budget maximum",
+      "workplace_name": "lieu",
+      "workplace_lat": "latitude du lieu",
+      "workplace_lng": "longitude du lieu",
+      "region": "région",
+      "distance_max_km": "distance maximale",
+      "surface_min": "superficie minimale",
+      "rooms": "pièces",
+      "furnished": "ameublement",
+      "title": "titre",
+      "property_type": "type de bien",
+      "district": "quartier",
+      "address": "adresse",
+      "price": "loyer",
+      "surface": "superficie",
+      "bedrooms": "chambres",
+      "floor": "étage",
+      "description": "description",
+      "lat": "latitude",
+      "lng": "longitude",
+      "transport_cost_est": "transport estimé",
+      "charges_est": "charges estimées",
+      "ids": "annonces",
+      "listing_ids": "annonces"
+    }
   },
   "profile": {
     "summary": {
@@ -285,7 +325,31 @@
   "score": {
     "title": "Comment ce score est obtenu",
     "ignoredIntro": "Critères non notés, sans effet sur le score :",
-    "footnote": "Le score pondère les critères notés selon les priorités de votre profil."
+    "footnote": "Le score pondère les critères notés selon les priorités de votre profil.",
+    "lines": {
+      "budget_ok": "Budget · {{price}} sur {{max}}",
+      "budget_over": "Budget · {{price}} pour {{max}} max",
+      "distance_ok": "Distance · {{distance}} sur {{max}} max",
+      "distance_over": "Distance · {{distance}} pour {{max}} max",
+      "surface_ok": "Superficie · {{surface}} pour {{min}} min",
+      "surface_small": "Superficie · {{surface}} pour {{min}} min",
+      "equipment": "Équipements · {{parts}}",
+      "equipmentMissing": "manque : {{list}}",
+      "price_consistent": "Prix cohérent avec l’estimation",
+      "price_above": "Prix au-dessus de l’estimation",
+      "price_below": "Prix inférieur à l’estimation",
+      "price_far_below": "Prix très inférieur à l’estimation, à vérifier"
+    },
+    "wish": {
+      "parking": "parking",
+      "transport": "transport à proximité",
+      "air_conditioning": "climatisation",
+      "heating": "chauffage",
+      "elevator": "ascenseur",
+      "garden": "jardin / terrasse",
+      "furnished": "meublé",
+      "unfurnished": "non meublé"
+    }
   },
   "cost": {
     "title": "Coût mensuel global",
@@ -427,7 +491,13 @@
     "emptyOne": "Ajoutez un deuxième logement",
     "emptyNone": "Aucun logement à comparer",
     "emptyText": "Cochez « Comparer » sur {{min}} à {{max}} logements dans la recherche ou vos favoris.",
-    "find": "Trouver des logements"
+    "find": "Trouver des logements",
+    "summary": {
+      "lowest_total": "« {{name}} » a le coût mensuel global le plus bas ({{value}}).",
+      "best_score": "« {{name}} » correspond le mieux à votre profil ({{value}}).",
+      "nearest": "« {{name}} » est le plus proche de votre lieu ({{value}}).",
+      "largest": "« {{name}} » offre la plus grande surface ({{value}})."
+    }
   },
   "common": {
     "busy": "Patientez…"
@@ -603,7 +673,14 @@
     "activity": "Activité récente",
     "noActivity": "Vos consultations, favoris et comparaisons apparaîtront ici.",
     "hello": "Bonjour {{name}}",
-    "subtitle": "Voici où en est votre recherche."
+    "subtitle": "Voici où en est votre recherche.",
+    "act": {
+      "favorite": "Vous avez ajouté « {{name}} » aux favoris",
+      "view": "Vous avez consulté « {{name}} »",
+      "viewMany": "Vous avez consulté « {{name}} » ({{count}} fois)",
+      "comparison": "Comparaison de {{size}} logements enregistrée",
+      "profile": "Profil de recherche mis à jour"
+    }
   },
   "mine": {
     "saved": {

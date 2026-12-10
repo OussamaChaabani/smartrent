@@ -18,5 +18,5 @@ export const pairedCoordinates = (latKey, lngKey) => [
   (body) =>
     (body[latKey] === undefined) === (body[lngKey] === undefined) &&
     (body[latKey] === null) === (body[lngKey] === null),
-  { message: 'La latitude et la longitude doivent être fournies ensemble.', path: [latKey] },
+  { message: 'coordinates_together', path: [latKey] },
 ]

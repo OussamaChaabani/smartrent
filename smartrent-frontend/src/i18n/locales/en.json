@@ -157,7 +157,47 @@
     }
   },
   "validation": {
-    "emailRequired": "Enter your email address."
+    "emailRequired": "Enter your email address.",
+    "invalid_type": "Missing value or wrong type.",
+    "too_small": "Value too small or too short (minimum {{min}}).",
+    "too_big": "Value too large or too long (maximum {{max}}).",
+    "invalid_value": "Value not allowed.",
+    "invalid_format": "Invalid format.",
+    "invalid_union": "Invalid value.",
+    "unrecognized_keys": "Unknown field.",
+    "coordinates_together": "Latitude and longitude must be provided together.",
+    "ids_distinct": "Choose different listings.",
+    "no_change": "No change provided.",
+    "generic": "Invalid value.",
+    "line": "{{field}}: {{message}}",
+    "fields": {
+      "full_name": "full name",
+      "status": "status",
+      "budget_max": "maximum budget",
+      "workplace_name": "place",
+      "workplace_lat": "place latitude",
+      "workplace_lng": "place longitude",
+      "region": "region",
+      "distance_max_km": "maximum distance",
+      "surface_min": "minimum area",
+      "rooms": "rooms",
+      "furnished": "furnishing",
+      "title": "title",
+      "property_type": "property type",
+      "district": "district",
+      "address": "address",
+      "price": "rent",
+      "surface": "area",
+      "bedrooms": "bedrooms",
+      "floor": "floor",
+      "description": "description",
+      "lat": "latitude",
+      "lng": "longitude",
+      "transport_cost_est": "estimated transport",
+      "charges_est": "estimated charges",
+      "ids": "listings",
+      "listing_ids": "listings"
+    }
   },
   "profile": {
     "summary": {
@@ -285,7 +325,31 @@
   "score": {
     "title": "How this score is obtained",
     "ignoredIntro": "Criteria not scored, with no effect on the score:",
-    "footnote": "The score weights the scored criteria according to the priorities in your profile."
+    "footnote": "The score weights the scored criteria according to the priorities in your profile.",
+    "lines": {
+      "budget_ok": "Budget · {{price}} of {{max}}",
+      "budget_over": "Budget · {{price}} against a {{max}} maximum",
+      "distance_ok": "Distance · {{distance}} of {{max}} maximum",
+      "distance_over": "Distance · {{distance}} against a {{max}} maximum",
+      "surface_ok": "Area · {{surface}} against a {{min}} minimum",
+      "surface_small": "Area · {{surface}} against a {{min}} minimum",
+      "equipment": "Equipment · {{parts}}",
+      "equipmentMissing": "missing: {{list}}",
+      "price_consistent": "Price in line with the estimate",
+      "price_above": "Price above the estimate",
+      "price_below": "Price below the estimate",
+      "price_far_below": "Price well below the estimate, worth checking"
+    },
+    "wish": {
+      "parking": "parking",
+      "transport": "transport nearby",
+      "air_conditioning": "air conditioning",
+      "heating": "heating",
+      "elevator": "lift",
+      "garden": "garden / terrace",
+      "furnished": "furnished",
+      "unfurnished": "unfurnished"
+    }
   },
   "cost": {
     "title": "Total monthly cost",
@@ -427,7 +491,13 @@
     "emptyOne": "Add a second home",
     "emptyNone": "No homes to compare",
     "emptyText": "Tick “Compare” on {{min}} to {{max}} homes in the search or your favourites.",
-    "find": "Find homes"
+    "find": "Find homes",
+    "summary": {
+      "lowest_total": "“{{name}}” has the lowest total monthly cost ({{value}}).",
+      "best_score": "“{{name}}” is the best match for your profile ({{value}}).",
+      "nearest": "“{{name}}” is the closest to your place ({{value}}).",
+      "largest": "“{{name}}” offers the largest area ({{value}})."
+    }
   },
   "common": {
     "busy": "Please wait…"
@@ -603,7 +673,14 @@
     "activity": "Recent activity",
     "noActivity": "Your views, favourites and comparisons will appear here.",
     "hello": "Hello {{name}}",
-    "subtitle": "Here is where your search stands."
+    "subtitle": "Here is where your search stands.",
+    "act": {
+      "favorite": "You added “{{name}}” to your favourites",
+      "view": "You viewed “{{name}}”",
+      "viewMany": "You viewed “{{name}}” ({{count}} times)",
+      "comparison": "Comparison of {{size}} homes saved",
+      "profile": "Search profile updated"
+    }
   },
   "mine": {
     "saved": {
