@@ -1,0 +1,186 @@
+# SmartRent — rapport de projet
+
+Plateforme web d'aide à la location immobilière en Tunisie. Projet académique, 2026.
+
+> **État : version de travail.** Les passages entre crochets [À COMPLÉTER] attendent des éléments que seul l'auteur peut fournir
+> (nom, encadrant, captures d'écran, résultats de la démonstration). Les chiffres viennent des rapports générés par le code
+> (`ai-service/rapport/`) et des suites de tests.
+
+## 1. Contexte et objectifs
+
+Trouver un logement à louer en Tunisie demande de comparer des annonces dispersées sur plusieurs sites, sans savoir si le loyer
+demandé est cohérent ni ce que coûtera réellement le logement une fois le transport et les charges ajoutés. Les personnes
+visées sont les étudiants, les jeunes travailleurs et les particuliers, dans n'importe lequel des 24 gouvernorats.
+
+SmartRent répond à quatre besoins :
+
+1. **Recommander** des logements selon le profil de la personne (budget, lieu d'étude ou de travail, surface, équipements),
+   avec l'explication de chaque note ;
+2. **Estimer** le loyer d'un logement par apprentissage automatique, avec une fourchette conseillée ;
+3. **Signaler** les prix atypiques, comme aide à la décision et jamais comme accusation de fraude ;
+4. **Calculer le coût mensuel global** : loyer + transport + charges.
+
+Périmètre : application web uniquement, avec un affichage adapté au téléphone. Interface en français ; l'anglais et l'arabe
+(écriture de droite à gauche) sont prévus selon le temps disponible.
+
+## 2. Architecture
+
+```
+React (Vercel) ──► Express (API REST, Render) ──► FastAPI (IA, même conteneur, 127.0.0.1)
+     │                    │
+     └─ authentification ─┴──► Supabase (PostgreSQL, Auth, Storage)
+```
+
+| Couche | Technologie | Rôle |
+|---|---|---|
+| Frontend | React 18, Vite 5, React Router 6, Leaflet | Écrans, carte, appels à l'API |
+| API | Node.js 22, Express, couches routes → contrôleurs → services → données | Règles métier, score, coût global, sécurité |
+| IA | Python 3.12, FastAPI, scikit-learn | Estimation du loyer |
+| Données | Supabase (PostgreSQL avec RLS, Auth, Storage) | Annonces, profils, favoris, comparaisons |
+
+Choix structurants :
+
+- **Le score et le coût global sont calculés côté serveur**, pas dans React : une seule source de vérité, testable.
+- **Le service IA est séparé** et n'est appelé que par Express. Il n'écoute que sur la machine locale et exige une clé partagée.
+- **L'estimation est calculée une fois, à la publication ou à la modification d'une annonce**, puis stockée : la recherche n'appelle
+  jamais l'IA, elle reste rapide, et un service IA arrêté n'empêche pas d'enregistrer une annonce.
+- **Le frontend ne parle à Supabase que pour l'authentification** ; tout le reste passe par Express.
+
+## 3. Données
+
+### 3.1 Collecte
+Les loyers viennent de quatre sources, toutes factuelles et à usage académique :
+annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026), et 120 loyers réellement payés recueillis
+par un formulaire. Aucune donnée personnelle n'est conservée (ni nom, ni téléphone, ni e-mail, ni description, ni photo) ;
+les requêtes sont espacées d'au moins 4 secondes et la collecte s'arrête au premier refus. Plusieurs sites ont été écartés parce que
+leurs conditions interdisent l'extraction.
+
+### 3.2 Nettoyage
+Sur 1 584 lignes lues, **1 513 sont retenues** (1 416 prix demandés, 97 loyers payés). Les lignes écartées sont les colocations
+et foyers (43), les gouvernorats inconnus (12), les loyers de 2024 ou avant (9), les loyers au m² hors bornes (5) et les parts par
+personne probables (2). Les quartiers sont harmonisés, et les quartiers rares regroupés sous « Autre ».
+
+Les données sont très inégales selon les gouvernorats : Tunis (428 lignes), Nabeul (216), Ariana (207), Sousse (179)…, mais
+moins de 30 lignes pour huit gouvernorats.
+
+## 4. Modèle d'estimation
+
+### 4.1 Méthode
+Six modèles sont comparés par validation croisée (5 plis × 3 répétitions), sur 1 211 lignes ; 302 lignes sont mises de côté
+pour un test final. Les lignes de même profil restent du même côté pour éviter toute fuite.
+
+| Modèle | MAE (DT) | RMSE (DT) | R² |
+|---|---|---|---|
+| Médiane par gouvernorat | 617 | 1 080 | 0,22 |
+| Médiane au m² par quartier | 530 | 924 | 0,43 |
+| Régression linéaire | 430 | 789 | 0,59 |
+| Random Forest | 440 | 810 | 0,56 |
+| **Gradient Boosting (retenu)** | 424 | 762 | 0,61 |
+| XGBoost | 420 | 753 | 0,62 |
+
+XGBoost est légèrement meilleur (420 contre 424 DT, écart inférieur à une erreur type de 8 DT). **Gradient Boosting est retenu par
+la règle de parcimonie**, et parce que scikit-learn suffit au déploiement. Sur le jeu de test : MAE 383 DT, R² 0,67, erreur médiane 19 %.
+
+### 4.2 Ce que le modèle utilise
+Par ordre d'influence (hausse de l'erreur quand on brouille la variable) : la localisation (gouvernorat et quartier, 264 DT),
+la surface (179 DT), le nombre de pièces (84 DT), puis la nature du prix, le meublé et le parking. Une influence mesurée n'est pas une cause.
+
+### 4.3 Fourchette, couverture et drapeaux
+- **Fourchette conseillée** : de −19 % à +22 % autour de l'estimation ; elle contient 54 % des loyers du test.
+- **Couverture** : une estimation n'est proposée qu'avec au moins 30 lignes et une erreur médiane d'au plus 30 % : 10 gouvernorats
+  sur 24. Ailleurs, et pour les colocations, l'application affiche « Estimation non disponible ».
+- **Drapeaux** : au-delà de +50 % « au-dessus de l'estimation », sous −35 % « en dessous de l'estimation », sous la fourchette
+  « bonne affaire ». Sur les prix demandés, 65 % des annonces sont jugées cohérentes. Le texte présente toujours cela comme une aide
+  à la décision ; il ne prouve ni la qualité ni la fiabilité d'une annonce.
+
+### 4.4 Limites du modèle
+- Les annonces donnent des **prix demandés**, plus élevés que les loyers payés ; ces derniers viennent surtout de Monastir.
+- Surface, meublé et équipements sont souvent absents ; l'état et le standing du logement ne sont pas connus.
+- Les équipements déclarés signalent aussi le standing : une annonce qui n'en déclare aucun reçoit une estimation nettement plus basse.
+  L'application invite l'annonceur à les cocher et n'affiche pas « au-dessus de l'estimation » sans équipement déclaré.
+- **Le quartier pèse beaucoup.** Un quartier absent du modèle (« Autre », par exemple Le Bardo) ou non précisé n'est pas estimé comme
+  la moyenne de son gouvernorat : à Tunis, pour un appartement de 80 m², 3 pièces, meublé avec parking, l'estimation est de 1 339 DT sans
+  quartier, 1 603 DT pour « Autre », 1 489 DT à El Menzah, 1 861 DT à La Marsa et 2 128 DT au Lac 1. L'application invite à préciser le
+  quartier et signale « Ce quartier est peu représenté dans nos données : estimation moins précise ».
+- Les agences, plutôt haut de gamme, pèsent dans certains gouvernorats ; les données datent de 2025-2026 et le modèle devra être réentraîné.
+- Le réglage et le choix utilisent la même validation croisée : seul le jeu de test est indépendant.
+
+## 5. Score de compatibilité et coût global
+
+### 5.1 Score
+Chaque logement reçoit une note de 0 à 100 pour cinq critères (budget, distance, surface, équipements, prix), pondérés par les
+poids du profil. L'API renvoie la note **et l'explication de chaque critère** (« 0,2 km de Skanes », « loyer sous le budget »…).
+Un critère sans information est ignoré et l'écran dit pourquoi. Les réglages (par exemple la pénalité de prix de 40 points à +30 %
+au-dessus de l'estimation) sont dans un fichier de configuration.
+
+### 5.2 Coût mensuel global
+Coût global = loyer + transport + charges. Le transport dépend de la distance au lieu de la personne : 0 sous 500 m, sinon
+10 DT + 7 DT par km, plafonné à 120 DT. Les charges valent 40 DT par défaut. Un coût dont le transport est inconnu n'est jamais
+présenté comme le plus bas. Les positions viennent d'une liste fixe (chefs-lieux des 24 gouvernorats, principales universités,
+quartiers du Grand Tunis) : aucun service de géocodage externe.
+
+## 6. Fonctionnalités
+
+- **Compte** : inscription, connexion, mot de passe oublié, profil (budget, lieu, préférences, poids).
+- **Recherche** : filtres (région, loyer, distance, surface, chambres, meublé, équipements), tri, « Voir plus », filtres conservés dans l'adresse.
+- **Carte** (Leaflet + OpenStreetMap, attribution affichée) : un repère par annonce avec son loyer ; les annonces d'un même quartier sont
+  regroupées en un repère numéroté ; le lieu de la personne est un repère bleu.
+- **Fiche d'une annonce** : score expliqué, analyse du prix, coût détaillé, carte.
+- **Favoris et comparaison** de 2 à 4 logements, enregistrée à la demande.
+- **Annonces personnelles** : publication, modification, retrait ; estimation recalculée à chaque changement.
+- **Tableau de bord** : indicateurs, loyers moyens par quartier, budget face aux favoris, recommandations, activité récente.
+
+[À COMPLÉTER : captures d'écran de la recherche, de la fiche, de la carte, du formulaire d'annonce et du tableau de bord.]
+
+## 7. Sécurité et vie privée
+
+- **Authentification Supabase** ; l'API vérifie le jeton JWT à chaque requête.
+- **RLS activé sur toutes les tables** : les requêtes passent avec le jeton de la personne. Un propriétaire ne peut pas écrire
+  `estimated_price`, `price_flag`, `source` (droits par colonne) ; une estimation redevient vide si le loyer ou le logement change.
+- **La clé secrète Supabase** n'est utilisée que par le serveur pour enregistrer les estimations ; elle n'est jamais dans le frontend ni dans Git.
+- **Le service IA** n'est joignable que depuis le conteneur et exige une clé partagée ; il refuse un modèle entraîné avec une autre
+  version de scikit-learn.
+- **CORS** limité à l'adresse du frontend ; en-têtes de sécurité (Helmet) ; corps de requête limité.
+- Aucune information de contact n'est stockée (le bouton « Contacter l'annonceur » a été retiré) ; les photos sont masquées en attendant leur module.
+
+## 8. Tests
+
+| Partie | Outil | Nombre de tests |
+|---|---|---|
+| API Express (routes, score, coût, sécurité, estimation) | Vitest + Supertest | 200 |
+| Frontend (fonctions, services, composants, carte) | Vitest + Testing Library (jsdom) | 117 |
+| Service IA (collecte, nettoyage, modèles, API) | pytest | 369 |
+
+Essais de bout en bout avec un compte de test, en local puis sur le site en ligne : création, modification, colocation,
+gouvernorat non couvert, annonce sans équipement, service IA arrêté (l'annonce est enregistrée sans estimation) ; contrôle des
+chiffres du tableau de bord contre un calcul indépendant sur la base ; vérification de CORS, des routes protégées (401 sans jeton)
+et de la non-exposition du service IA. Toutes les annonces créées pour les essais sont supprimées.
+
+[À COMPLÉTER : résultats de l'essai sur téléphone.]
+
+## 9. Déploiement
+
+Frontend sur Vercel, API Express et service IA dans un seul conteneur Docker sur Render (offre gratuite), base sur Supabase.
+Le détail (variables, réglages Supabase, piège `CORS_ORIGIN`, réveil avant la soutenance) est dans `DEPLOIEMENT.md`.
+Le service gratuit de Render s'endort après une période d'inactivité : un appel à `/api/health` le réveille (30 à 60 secondes).
+
+## 10. Limites et perspectives
+
+**Données de démonstration.** Les 32 annonces de l'application sont des données de test (`source = 'seed'`), exclues de
+l'entraînement. Leurs loyers avaient été inventés et donnaient des écarts étonnants avec l'estimation (jusqu'à −65 %). Ils ont été
+ramenés à ±10 % de l'estimation du modèle, sauf trois annonces gardées pour montrer les drapeaux : ce sont des **données de
+démonstration alignées sur le modèle** (raisonnement circulaire assumé), pas de vraies annonces. L'application n'a donc pas été
+validée sur des annonces réelles d'utilisateurs.
+
+**Perspectives.** Davantage de données par gouvernorat, notamment hors de la côte ; réentraînement régulier ; photos des annonces ;
+interface en arabe et en anglais ; fond de carte dédié pour un trafic important ; temps de trajet réels à la place de la distance.
+
+## 11. Conclusion
+
+[À COMPLÉTER : bilan personnel, difficultés rencontrées, ce qui a été appris.]
+
+## Annexes
+- A. Rapport statistique des données : `ai-service/rapport/statistiques.md`
+- B. Rapport de comparaison des modèles : `ai-service/rapport/modeles.md`
+- C. Routes de l'API : `backend/README.md`
+- D. Déploiement : `DEPLOIEMENT.md`
