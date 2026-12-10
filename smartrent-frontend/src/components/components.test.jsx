@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import ListingForm from './ListingForm'
+import MapView from './MapView'
+import PriceAnalysis from './PriceAnalysis'
+import RentChart from './RentChart'
+
+afterEach(cleanup)
+
+const OK = {
+  price: 900, estimated_price: 1200, estimate_low: 970, estimate_high: 1470, price_gap_pct: -25, price_flag: 'good',
+  estimate_status: 'ok', district: 'La Marsa', equipment_declared: true,
+}
+
+describe('PriceAnalysis', () => {
+  it('affiche l’estimation, la fourchette et un message d’aide à la décision', () => {
+    render(<PriceAnalysis listing={OK} />)
+    expect(screen.getByText('Prix estimé par l’IA')).toBeTruthy()
+    expect(screen.getByText(/Fourchette conseillée/)).toBeTruthy()
+    expect(screen.getByText(/inférieur à l’estimation/)).toBeTruthy()
+    expect(screen.getByText(/aide à la décision/)).toBeTruthy()
+    expect(document.body.textContent).not.toMatch(/fraude|arnaque/i)
+  })
+
+  it('signale un quartier peu représenté ou absent', () => {
+    const { rerender } = render(<PriceAnalysis listing={{ ...OK, estimate_status: 'ok_quartier_peu_represente' }} />)
+    expect(screen.getByText(/peu représenté dans nos données/)).toBeTruthy()
+    rerender(<PriceAnalysis listing={{ ...OK, district: '', is_owner: true }} />)
+    expect(screen.getByText(/Aucun quartier n’est indiqué.*précisez le quartier/)).toBeTruthy()
+  })
+
+  it('signale une annonce sans équipement et une estimation indisponible', () => {
+    const { rerender } = render(<PriceAnalysis listing={{ ...OK, equipment_declared: false }} />)
+    expect(screen.getByText(/Aucun équipement n’est indiqué/)).toBeTruthy()
+    rerender(<PriceAnalysis listing={{ price: 350, estimate_status: 'type_non_couvert', estimated_price: null }} />)
+    expect(screen.getByText(/Estimation non disponible pour ce type de logement/)).toBeTruthy()
+    expect(screen.queryByText(/Fourchette conseillée/)).toBeNull()
+  })
+})
+
+describe('ListingForm', () => {
+  const places = [{ id: 1, type: 'quartier', region: 'Tunis', name: 'La Marsa' }]
+  const setup = () => render(<ListingForm region="Tunis" places={places} onSubmit={async () => {}} />)
+
+  it('invite à préciser le quartier et à cocher les équipements, puis cesse quand c’est fait', () => {
+    setup()
+    expect(screen.getByText(/Précisez le quartier/)).toBeTruthy()
+    expect(screen.getByText(/Cochez les équipements du logement/)).toBeTruthy()
+
+    fireEvent.change(screen.getByLabelText('Quartier'), { target: { value: 'La Marsa' } })
+    expect(screen.queryByText(/Précisez le quartier/)).toBeNull()
+    fireEvent.click(screen.getByText('Meublé'))
+    expect(screen.queryByText(/Cochez les équipements du logement/)).toBeNull()
+  })
+
+  it('refuse une annonce sans titre et affiche l’erreur', async () => {
+    setup()
+    fireEvent.click(screen.getByText('Publier l’annonce'))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/titre/i)
+  })
+})
+
+describe('MapView', () => {
+  it('explique l’absence de position au lieu d’afficher une carte vide', () => {
+    render(<MemoryRouter><MapView listings={[{ id: 'a', lat: null, lng: null }]} origin={null} /></MemoryRouter>)
+    expect(screen.getByText(/Aucune position connue/)).toBeTruthy()
+  })
+})
+
+describe('RentChart', () => {
+  it('liste les quartiers avec leur loyer moyen et rappelle le budget', () => {
+    render(<RentChart rows={[{ district: 'Skanes', average: 580, count: 1 }, { district: 'Manouba', average: 375, count: 2 }]} budget={1140} />)
+    expect(screen.getByText('Skanes')).toBeTruthy()
+    expect(screen.getByText('580')).toBeTruthy()
+    expect(screen.getByText('Manouba').getAttribute('title')).toBe('2 annonces')
+    expect(screen.getByText(/votre budget/)).toBeTruthy()
+  })
+})
