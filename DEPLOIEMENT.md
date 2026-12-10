@@ -8,6 +8,11 @@
 
 Secours : Azure for Students, avec le même conteneur (`Dockerfile`).
 
+## Adresses en production
+- Frontend : https://smartrent-6lhe.vercel.app
+- API : https://smartrent-api-txyh.onrender.com (contrôle : `/api/health` → `{"status":"ok","ai":"ok"}`)
+- Supabase (Authentication → URL Configuration) : Site URL `https://smartrent-6lhe.vercel.app`, Redirect URLs `https://smartrent-6lhe.vercel.app/**`.
+
 ## Conteneur
 - Le service IA écoute sur `127.0.0.1:8000` à l'intérieur du conteneur et n'est jamais exposé ; seul Express (port `PORT`, fourni par Render) l'est.
 - `deploy/start.sh` lance le service IA (relancé s'il s'arrête) puis Express. Un service IA arrêté n'empêche pas d'utiliser l'application : les annonces sont enregistrées sans estimation.
@@ -29,6 +34,11 @@ Saisies dans les tableaux de bord, jamais dans Git.
 | Vercel | `VITE_SUPABASE_URL` | la même adresse |
 | Vercel | `VITE_SUPABASE_PUBLISHABLE_KEY` | la même clé publique |
 | Vercel | `VITE_API_URL` | `https://<service-render>.onrender.com/api` |
+
+**Piège `CORS_ORIGIN`** : sa valeur par défaut est `http://localhost:5173`. Si elle reste ainsi sur Render, le site Vercel s'affiche mais
+toutes les requêtes vers l'API sont bloquées par le navigateur (erreur CORS) alors que `/api/health` répond. Elle doit valoir exactement
+l'adresse du frontend (`https://smartrent-6lhe.vercel.app`, sans `/` final) ; après un changement, Render redémarre le service.
+Deux projets Vercel ne doivent pas coexister pour le même dépôt : une autre adresse serait refusée par CORS.
 
 `TEST_EMAIL` et `TEST_PASSWORD` ne servent qu'à `npm run essai` en local.
 Les variables `VITE_…` sont lues au moment du build : après un changement, redéployer le frontend.

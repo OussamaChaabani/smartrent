@@ -136,6 +136,9 @@ Students en secours (même conteneur). Voir `DEPLOIEMENT.md`, `Dockerfile`, `dep
 `smartrent-frontend/vercel.json`, `ai-service/requirements-api.txt`. Le modèle (`modele_prix.joblib` + `.json`) est versionné
 (fichier dérivé, sans donnée brute) ; scikit-learn est fixé à la version du modèle. `GET /api/health` : 200 avec l'état de l'IA.
 Docker n'est pas installé sur l'ordinateur de l'utilisateur : Render construit l'image (non testée en local).
+En ligne (déployé le 10 déc.) : frontend https://smartrent-6lhe.vercel.app, API https://smartrent-api-txyh.onrender.com (`/api/health` : ok, ia ok).
+Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CORS_ORIGIN` sur Render doit être l'adresse Vercel
+(sa valeur par défaut `http://localhost:5173` bloque tout le site en production).
 
 ## Collecte de données (avant la phase 5)
 - `ai-service/scraping/` : annonces de location longue durée de Tayara, Tecnocasa et immobiliere.tn (2025-2026,

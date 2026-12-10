@@ -24,5 +24,6 @@ L'application a besoin des deux serveurs, chacun dans son terminal :
 `npm run dev` dans `backend/`, puis `npm run dev` dans `smartrent-frontend/`.
 
 Déploiement (Vercel, Render, conteneur unique Express + IA) : voir [DEPLOIEMENT.md](DEPLOIEMENT.md).
+En ligne : frontend https://smartrent-6lhe.vercel.app · API https://smartrent-api-txyh.onrender.com/api/health
 
 Voir [smartrent-frontend/README.md](smartrent-frontend/README.md) et [backend/README.md](backend/README.md).
