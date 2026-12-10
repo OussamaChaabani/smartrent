@@ -12,7 +12,16 @@
     "publish": "Post a listing",
     "profile": "My profile",
     "logout": "Log out",
-    "language": "Language"
+    "language": "Language",
+    "map": "Map",
+    "tabProfile": "Profile",
+    "publishShort": "+ Post",
+    "menuTitle": "Menu",
+    "descSearch": "Homes that fit you",
+    "descFav": "Homes you saved",
+    "descMine": "Homes you list",
+    "descDash": "Your search at a glance",
+    "tabs": "Navigation"
   },
   "footer": {
     "tagline": "SmartRent · Smart rental assistance platform",

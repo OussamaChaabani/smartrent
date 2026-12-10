@@ -12,7 +12,16 @@
     "publish": "Publier une annonce",
     "profile": "Mon profil",
     "logout": "Déconnexion",
-    "language": "Langue"
+    "language": "Langue",
+    "map": "Carte",
+    "tabProfile": "Profil",
+    "publishShort": "+ Publier",
+    "menuTitle": "Menu",
+    "descSearch": "Les logements qui te correspondent",
+    "descFav": "Tes logements gardés de côté",
+    "descMine": "Les logements que tu proposes",
+    "descDash": "Ta recherche en un coup d’œil",
+    "tabs": "Navigation"
   },
   "footer": {
     "tagline": "SmartRent · Plateforme intelligente d’aide à la location",

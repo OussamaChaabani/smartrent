@@ -12,7 +12,16 @@
     "publish": "نشر إعلان",
     "profile": "ملفي الشخصي",
     "logout": "تسجيل الخروج",
-    "language": "اللغة"
+    "language": "اللغة",
+    "map": "الخريطة",
+    "tabProfile": "حسابي",
+    "publishShort": "+ نشر",
+    "menuTitle": "القائمة",
+    "descSearch": "المساكن التي تناسبك",
+    "descFav": "المساكن التي حفظتها",
+    "descMine": "المساكن التي تعرضها",
+    "descDash": "بحثك في لمحة",
+    "tabs": "التنقل"
   },
   "footer": {
     "tagline": "SmartRent · منصّة ذكية للمساعدة على كراء المساكن",

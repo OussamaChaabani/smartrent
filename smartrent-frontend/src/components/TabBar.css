@@ -1,0 +1,38 @@
+.tab-bar {
+  display: none;
+}
+@media (max-width: 639.98px) {
+  .tab-bar {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    box-sizing: border-box;
+    padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .tab-bar__tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .tab-bar__tab--on {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+  /* La barre fixe ne doit pas cacher le bas des pages */
+  .ui-page--tabs {
+    padding-block-end: 84px;
+  }
+}

@@ -181,7 +181,7 @@ export default function Profil() {
   const state = useAsync(loadProfileScreen)
 
   return (
-    <PageLayout className="pg-profil" mainClassName="profile">
+    <PageLayout active="profile" className="pg-profil" mainClassName="profile">
       <h1 className="ui-title profile__title">{t('profilePage.title')}</h1>
       <p className="ui-text profile__subtitle">{t('profilePage.subtitle')}</p>
       <AsyncContent state={state}>
