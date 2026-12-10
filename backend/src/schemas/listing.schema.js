@@ -5,6 +5,7 @@ import { FURNISHED_PREFERENCES } from '../constants/profile.js'
 import { GOVERNORATES, SEARCH_REGIONS } from '../constants/regions.js'
 import { SORT_KEYS } from '../domain/listing.js'
 import { integer, optionalText, pairedCoordinates, text, uuid } from './fields.js'
+import { MAX_PHOTOS, PHOTO_PATH } from '../constants/photos.js'
 
 // Paramètres d'adresse : un paramètre vide est refusé au lieu d'être lu comme zéro
 const numeric = (schema) => z.preprocess((v) => (typeof v === 'string' && v.trim() ? Number(v) : v), schema)
@@ -36,7 +37,7 @@ export const compareQuerySchema = z.strictObject({
 })
 export const comparisonSchema = z.strictObject({ listing_ids: comparedIds })
 
-// Colonnes qu'un propriétaire peut écrire (voir supabase/phase3.sql ; les photos arrivent en phase 6)
+// Colonnes qu'un propriétaire peut écrire (voir supabase/phase3.sql )
 const listingFields = {
   title: text(3, 120),
   property_type: z.enum(PROPERTY_TYPES),
@@ -55,6 +56,8 @@ const listingFields = {
   lng: z.number().min(-180).max(180).nullable(),
   transport_cost_est: integer(0, 10000).nullable(),
   charges_est: integer(0, 10000).nullable(),
+  // Chemins dans le bucket « listing-photos » : <id utilisateur>/<id>.jpg|png|webp (la première est la couverture)
+  photos: z.array(z.string().regex(PHOTO_PATH)).max(MAX_PHOTOS).refine((list) => new Set(list).size === list.length, { message: 'photos_distinct' }),
 }
 
 const optional = z.strictObject(listingFields).partial().shape

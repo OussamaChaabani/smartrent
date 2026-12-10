@@ -57,6 +57,12 @@ export function createListingRepository(gateway) {
       unwrap('listings', await table(auth).delete().eq('id', id).eq('owner_id', auth.userId))
     },
 
+    // Supprime des fichiers du bucket (règles RLS : seulement son propre dossier)
+    async removePhotos({ token }, paths) {
+      const { error } = await gateway.clientFor(token).storage.from('listing-photos').remove(paths)
+      if (error) throw new Error(error.message)
+    },
+
     // Totaux par annonce de la personne (fonction de supabase/phase3c.sql)
     async viewCounts({ token }) {
       return unwrap('listing_views', await gateway.clientFor(token).rpc('my_listing_view_counts'))

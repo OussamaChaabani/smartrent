@@ -176,6 +176,9 @@
     "coordinates_together": "يجب إدخال خط العرض وخط الطول معًا.",
     "ids_distinct": "اختر إعلانات مختلفة.",
     "no_change": "لم يتم تقديم أي تعديل.",
+    "surface_required": "المساحة مطلوبة لنشر الإعلان.",
+    "photo_not_own": "هذه الصورة لا تخص حسابك.",
+    "photos_distinct": "تمت إضافة الصورة نفسها مرتين.",
     "generic": "قيمة غير صالحة.",
     "line": "{{field}}: {{message}}",
     "fields": {
@@ -196,6 +199,7 @@
       "address": "العنوان البريدي",
       "price": "الإيجار",
       "surface": "المساحة",
+      "photos": "الصور",
       "bedrooms": "الغرف",
       "floor": "الطابق",
       "description": "الوصف",

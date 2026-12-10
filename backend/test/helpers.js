@@ -65,6 +65,10 @@ export function fakeListings(rows = [], { counts = [], userViews = [] } = {}) {
       writes.push(['remove', id])
       store = store.filter((row) => row.id !== id)
     },
+    removedPhotos: [],
+    async removePhotos(auth, paths) {
+      this.removedPhotos.push(...paths)
+    },
     async viewCounts() {
       return counts
     },

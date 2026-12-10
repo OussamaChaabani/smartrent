@@ -2,13 +2,22 @@
 import { HttpError } from '../lib/errors.js'
 import { listingNotFound } from './listing.service.js'
 
+// Une photo doit être dans le dossier de la personne connectée
+function checkPhotos(auth, photos) {
+  if (photos?.some((path) => !path.startsWith(`${auth.userId}/`))) {
+    throw new HttpError(400, 'invalid_request', 'Certaines valeurs sont invalides.', [
+      { field: 'photos', code: 'photo_not_own', params: {} },
+    ])
+  }
+}
+
 const present = ({ owner_id: ownerId, ...listing }) => listing
 
 // Une annonce en ligne doit pouvoir être classée : sa surface est obligatoire
 function checkPublishable(listing) {
   if (listing.status === 'active' && listing.surface == null) {
     throw new HttpError(400, 'invalid_request', 'Certaines valeurs sont invalides.', [
-      { field: 'surface', message: 'La surface est obligatoire pour publier une annonce.' },
+      { field: 'surface', code: 'surface_required', params: {} },
     ])
   }
 }
@@ -39,6 +48,16 @@ export function createOwnListingService({ listings, profiles, estimator = null }
     }
   }
 
+  // Les fichiers retirés d'une annonce sont supprimés ; un échec ne bloque jamais la réponse
+  async function dropFiles(auth, paths) {
+    if (!paths?.length) return
+    try {
+      await listings.removePhotos(auth, paths)
+    } catch (error) {
+      console.warn(`Photos non supprimées : ${error.message}`)
+    }
+  }
+
   return {
     async list(auth) {
       const [rows, counts] = await Promise.all([
@@ -54,6 +73,7 @@ export function createOwnListingService({ listings, profiles, estimator = null }
 
     async create(auth, values) {
       checkPublishable(values)
+      checkPhotos(auth, values.photos)
       // L'annonce est liée au profil : il est créé s'il manque
       await profiles.get(auth)
       return { listing: present(await withEstimate(await listings.insert(auth, withBedrooms(values)))) }
@@ -62,14 +82,17 @@ export function createOwnListingService({ listings, profiles, estimator = null }
     async update(auth, id, changes) {
       const current = await owned(auth, id)
       checkPublishable({ ...current, ...changes })
+      checkPhotos(auth, changes.photos)
       const updated = await listings.update(auth, id, withBedrooms(changes))
       if (!updated) throw listingNotFound()
+      if (changes.photos) await dropFiles(auth, (current.photos ?? []).filter((path) => !changes.photos.includes(path)))
       return { listing: present(await withEstimate(updated, changes)) }
     },
 
     async remove(auth, id) {
-      await owned(auth, id)
+      const current = await owned(auth, id)
       await listings.remove(auth, id)
+      await dropFiles(auth, current.photos)
     },
   }
 }

@@ -197,6 +197,54 @@ describe('mes annonces', () => {
   })
 })
 
+describe('photos des annonces', () => {
+  const mine = (n) => `${USER_ID}/00000000-0000-4000-8000-00000000000${n}.jpg`
+  const foreign = '22222222-2222-4222-8222-222222222222/00000000-0000-4000-8000-000000000001.jpg'
+  const patch = (call, photos) => call('patch', `/api/listings/${MINE.id}`, { photos })
+
+  it('enregistre jusqu’à 6 photos de son dossier', async () => {
+    const { call, listings } = setup()
+    const photos = [1, 2, 3, 4, 5, 6].map(mine)
+    expect((await patch(call, photos)).status).toBe(200)
+    expect(listings.writes[0][2]).toEqual({ photos })
+  })
+
+  it.each([
+    ['7 photos', () => [1, 2, 3, 4, 5, 6, 7].map(mine)],
+    ['deux fois la même', () => [mine(1), mine(1)]],
+    ['un chemin quelconque', () => ['../../x.jpg']],
+    ['un fichier non image', () => [`${USER_ID}/00000000-0000-4000-8000-000000000001.exe`]],
+    ['une adresse web', () => ['https://exemple.tn/a.jpg']],
+  ])('refuse %s', async (_, photos) => {
+    const { call, listings } = setup()
+    expect((await patch(call, photos())).status).toBe(400)
+    expect(listings.writes).toEqual([])
+  })
+
+  it('refuse une photo du dossier d’une autre personne', async () => {
+    const { call, listings } = setup()
+    const res = await patch(call, [foreign])
+    expect(res.status).toBe(400)
+    expect(res.body.error.details).toEqual([{ field: 'photos', code: 'photo_not_own', params: {} }])
+    expect(listings.writes).toEqual([])
+    expect((await call('post', '/api/listings', { title: 'Annonce', region: 'Sousse', price: 500, photos: [foreign] })).status).toBe(400)
+  })
+
+  it('supprime les fichiers retirés de l’annonce', async () => {
+    const { call, listings } = setup({ rows: [ROW, { ...MINE, photos: [mine(1), mine(2)] }] })
+    await patch(call, [mine(2), mine(3)])
+    expect(listings.removedPhotos).toEqual([mine(1)])
+  })
+
+  it('supprime les fichiers avec l’annonce, sans bloquer si la suppression échoue', async () => {
+    const { call, listings } = setup({ rows: [ROW, { ...MINE, photos: [mine(1)] }] })
+    listings.removePhotos = async () => {
+      throw new Error('stockage indisponible')
+    }
+    expect((await call('delete', `/api/listings/${MINE.id}`)).status).toBe(204)
+  })
+})
+
 describe('tableau de bord', () => {
   it('rassemble les chiffres de la personne', async () => {
     const view = (listing_id, viewed_at) => ({ listing_id, viewed_at })

@@ -168,6 +168,9 @@
     "coordinates_together": "Latitude and longitude must be provided together.",
     "ids_distinct": "Choose different listings.",
     "no_change": "No change provided.",
+    "surface_required": "The surface area is required to publish a listing.",
+    "photo_not_own": "This photo does not belong to your account.",
+    "photos_distinct": "The same photo was added twice.",
     "generic": "Invalid value.",
     "line": "{{field}}: {{message}}",
     "fields": {
@@ -188,6 +191,7 @@
       "address": "address",
       "price": "rent",
       "surface": "area",
+      "photos": "photos",
       "bedrooms": "bedrooms",
       "floor": "floor",
       "description": "description",
