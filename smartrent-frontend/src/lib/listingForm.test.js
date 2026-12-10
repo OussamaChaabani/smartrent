@@ -52,4 +52,16 @@ describe('formulaire d’annonce', () => {
     const moved = { ...formOf(located), district: 'Thyna' }
     expect(toListingPayload(moved, { original: located }).payload).toEqual({ district: 'Thyna', lat: null, lng: null })
   })
+
+  it('envoie les photos seulement si elles existent ou ont changé', () => {
+    const a = 'u/a.jpg'
+    const b = 'u/b.jpg'
+    expect(toListingPayload(filled, { status: 'draft' }).payload).not.toHaveProperty('photos')
+    expect(toListingPayload({ ...filled, photos: [a, b] }, { status: 'draft' }).payload.photos).toEqual([a, b])
+    const withPhotos = { ...original, photos: [a, b] }
+    expect(toListingPayload(formOf(withPhotos), { original: withPhotos }).payload).toEqual({})
+    expect(toListingPayload({ ...formOf(withPhotos), photos: [b, a] }, { original: withPhotos }).payload).toEqual({ photos: [b, a] })
+    expect(toListingPayload({ ...formOf(withPhotos), photos: [] }, { original: withPhotos }).payload).toEqual({ photos: [] })
+    expect(toListingPayload({ ...formOf(original), photos: [a] }, { original }).payload).toEqual({ photos: [a] })
+  })
 })

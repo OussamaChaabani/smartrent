@@ -21,3 +21,16 @@
   inset-block-start: var(--space-3);
   inset-inline-start: var(--space-3);
 }
+.listing-photo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.listing-photo {
+  overflow: hidden;
+}
+.listing-photo__badge {
+  z-index: 1;
+}

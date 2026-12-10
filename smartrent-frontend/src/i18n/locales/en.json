@@ -218,6 +218,28 @@
       "none": "None"
     }
   },
+  "photos": {
+    "legend": "Photos ({{count}}/{{max}})",
+    "hint": "JPEG, PNG or WebP. Photos are shrunk before upload (2 MB at most per file). The first one is the cover photo.",
+    "add": "Add photos",
+    "uploading": "Uploading…",
+    "cover": "Cover",
+    "makeCover": "Make cover",
+    "remove": "Remove photo {{n}}",
+    "alt": "Listing photo {{n}}",
+    "errors": {
+      "type": "“{{name}}” is not a JPEG, PNG or WebP image.",
+      "unreadable": "“{{name}}” could not be read.",
+      "too_big": "“{{name}}” is still too large after shrinking (2 MB at most).",
+      "upload": "Uploading “{{name}}” failed. Try again.",
+      "max": "A listing has at most {{max}} photos: the extra photos were not added."
+    }
+  },
+  "gallery": {
+    "label": "Photos of the property",
+    "photo": "Photo {{n}} of {{total}}",
+    "show": "Show photo {{n}} of {{total}}"
+  },
   "listingForm": {
     "title": "Title",
     "titlePlaceholder": "E.g. furnished S+1",

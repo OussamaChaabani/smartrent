@@ -92,7 +92,7 @@ function Comparison({ listings, summary, context, onRemove }) {
               <td />
               {listings.map((listing, i) => (
                 <th key={listing.id} scope="col">
-                  <ListingPhoto tone={i} className="compare__photo" />
+                  <ListingPhoto photo={listing.photos?.[0]} tone={i} className="compare__photo" />
                   <Link to={`/logement/${listing.id}`} state={{ from: '/comparer' }} className="compare__name">{listing.title}</Link>
                   <div className="compare__place">{listing.district || listing.region}</div>
                 </th>

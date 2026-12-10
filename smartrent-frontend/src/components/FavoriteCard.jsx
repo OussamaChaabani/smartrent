@@ -11,7 +11,7 @@ import './FavoriteCard.css'
 export default function FavoriteCard({ listing, context, tone, busy, onRemove, compared, onToggleCompare }) {
   return (
     <article className="favorite-card">
-      <ListingPhoto tone={tone} className="favorite-card__photo">
+      <ListingPhoto photo={listing.photos?.[0]} tone={tone} className="favorite-card__photo">
         <ScoreBadge score={listing.compatibility.score} className="listing-photo__badge" />
       </ListingPhoto>
       <div className="favorite-card__body">

@@ -6,6 +6,7 @@ import CostBreakdown from '../components/CostBreakdown'
 import LocationNotice from '../components/LocationNotice'
 import MapView from '../components/MapView'
 import PageLayout from '../components/PageLayout'
+import PhotoGallery from '../components/PhotoGallery'
 import PriceAnalysis from '../components/PriceAnalysis'
 import ScoreBadge from '../components/ScoreBadge'
 import ScoreExplanation from '../components/ScoreExplanation'
@@ -46,6 +47,8 @@ function ListingDetail({ listing, context }) {
           </p>
           <AmenityPills items={pills} />
         </section>
+
+        <PhotoGallery photos={listing.photos} />
 
         {!context.has_location && <LocationNotice />}
 

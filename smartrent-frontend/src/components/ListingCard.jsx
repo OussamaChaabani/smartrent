@@ -20,7 +20,7 @@ export default function ListingCard({
   return (
     <article className="listing-card">
       <Link to={url} state={state} className="listing-card__media" aria-label={t('listing.view', { name: joinFacts(listing.title, listing.district) })}>
-        <ListingPhoto icon={44} className="listing-card__photo">
+        <ListingPhoto photo={listing.photos?.[0]} icon={44} className="listing-card__photo">
           <ScoreBadge score={listing.compatibility.score} className="listing-photo__badge" />
         </ListingPhoto>
       </Link>

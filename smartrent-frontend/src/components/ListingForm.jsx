@@ -6,6 +6,7 @@ import { emptyForm, formOf, toListingPayload } from '../lib/listingForm'
 import { formatPrice } from '../lib/format'
 import { t } from '../i18n'
 import { CheckboxPills, SelectOptions } from './form'
+import PhotoPicker from './PhotoPicker'
 import './ListingForm.css'
 
 const checkboxes = () => [{ column: 'furnished', label: t('format.furnished') }, ...EQUIPMENTS]
@@ -133,6 +134,7 @@ export default function ListingForm({ listing, region, places, onSubmit, onCance
         <label className="ui-label" htmlFor="a-description">{t('listingForm.description')}</label>
         <textarea className="ui-input listing-form__description" maxLength={3000} placeholder={t('listingForm.descriptionPlaceholder')} {...field('description')} />
       </div>
+      <PhotoPicker photos={form.photos} onChange={(photos) => set('photos', photos)} />
       {error && <p className="ui-alert ui-alert--error" role="alert">{error}</p>}
       <div className="listing-form__actions">
         {onCancel && <button type="button" className="ui-btn ui-btn--secondary" onClick={onCancel}>{t('listingForm.cancel')}</button>}

@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import ListingForm from './ListingForm'
+import ListingPhoto from './ListingPhoto'
+import PhotoGallery from './PhotoGallery'
 import MapView from './MapView'
 import PriceAnalysis from './PriceAnalysis'
 import RentChart from './RentChart'
@@ -76,5 +78,32 @@ describe('RentChart', () => {
     expect(screen.getByText('580')).toBeTruthy()
     expect(screen.getByText('Manouba').getAttribute('title')).toBe('2 annonces')
     expect(screen.getByText(/votre budget/)).toBeTruthy()
+  })
+})
+
+describe('photos', () => {
+  it('affiche la photo d’une annonce, sinon l’emplacement avec son icône', () => {
+    const { container, rerender } = render(<ListingPhoto photo="u/a.jpg" icon={44} />)
+    expect(container.querySelector('img').getAttribute('src')).toMatch(/listing-photos\/u\/a\.jpg$/)
+    expect(container.querySelector('svg')).toBeNull()
+    rerender(<ListingPhoto photo={undefined} icon={44} />)
+    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('svg')).toBeTruthy()
+  })
+
+  it('la galerie change de photo, et reste absente sans photo', () => {
+    const { container, rerender } = render(<PhotoGallery photos={['u/a.jpg', 'u/b.jpg']} />)
+    const main = () => container.querySelector('.photo-gallery__main').getAttribute('src')
+    expect(main()).toMatch(/a\.jpg$/)
+    fireEvent.click(screen.getByRole('button', { name: /photo 2 sur 2/i }))
+    expect(main()).toMatch(/b\.jpg$/)
+    rerender(<PhotoGallery photos={[]} />)
+    expect(container.firstChild).toBeNull()
+  })
+
+  it('le formulaire propose d’ajouter des photos', () => {
+    render(<ListingForm region="Tunis" places={[]} onSubmit={async () => {}} />)
+    expect(screen.getByText(/Photos \(0\/6\)/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Ajouter des photos' })).toBeTruthy()
   })
 })

@@ -218,6 +218,28 @@
       "none": "Aucun"
     }
   },
+  "photos": {
+    "legend": "Photos ({{count}}/{{max}})",
+    "hint": "JPEG, PNG ou WebP. Les photos sont réduites avant l’envoi (2 Mo au plus par fichier). La première est la photo de couverture.",
+    "add": "Ajouter des photos",
+    "uploading": "Envoi en cours…",
+    "cover": "Couverture",
+    "makeCover": "Mettre en couverture",
+    "remove": "Retirer la photo {{n}}",
+    "alt": "Photo {{n}} de l’annonce",
+    "errors": {
+      "type": "« {{name}} » n’est pas une image JPEG, PNG ou WebP.",
+      "unreadable": "« {{name}} » n’a pas pu être lue.",
+      "too_big": "« {{name}} » reste trop lourde après réduction (2 Mo au plus).",
+      "upload": "L’envoi de « {{name}} » a échoué. Réessayez.",
+      "max": "Une annonce a au plus {{max}} photos : les photos en trop n’ont pas été ajoutées."
+    }
+  },
+  "gallery": {
+    "label": "Photos du logement",
+    "photo": "Photo {{n}} sur {{total}}",
+    "show": "Afficher la photo {{n}} sur {{total}}"
+  },
   "listingForm": {
     "title": "Titre",
     "titlePlaceholder": "Ex. S+1 meublé",

@@ -6,6 +6,9 @@ const FLAGS = ['furnished', ...EQUIPMENTS.map((e) => e.column)]
 const TEXTS = ['title', 'district', 'address', 'description']
 const NUMBERS = ['price', 'surface', 'rooms', 'floor', 'charges_est']
 
+// Les photos forment une liste : comparées valeur par valeur
+const same = (a, b) => (Array.isArray(a) ? JSON.stringify(a) === JSON.stringify(b ?? []) : a === b)
+
 const isRegion = (region) => REGIONS.some((r) => r.value === region)
 
 // Nouvelle annonce : la région du profil n'est proposée que si c'est un gouvernorat
@@ -14,6 +17,7 @@ export const emptyForm = (region) => ({
   ...Object.fromEntries(FLAGS.map((column) => [column, false])),
   property_type: 'appartement',
   region: isRegion(region) ? region : '',
+  photos: [],
 })
 
 export const formOf = (listing) => ({
@@ -21,6 +25,7 @@ export const formOf = (listing) => ({
   ...Object.fromEntries(FLAGS.map((column) => [column, Boolean(listing[column])])),
   property_type: listing.property_type,
   region: listing.region,
+  photos: listing.photos ?? [],
 })
 
 const RULES = {
@@ -33,7 +38,7 @@ const RULES = {
 
 // Valeurs prêtes pour l'API, ou { error }
 function read(form) {
-  const values = { property_type: form.property_type, region: form.region }
+  const values = { property_type: form.property_type, region: form.region, photos: form.photos }
   for (const column of FLAGS) values[column] = form[column]
   for (const column of TEXTS) values[column] = form[column].trim() || null
 
@@ -58,17 +63,17 @@ export function toListingPayload(form, { status, original } = {}) {
   if (error) return { error }
 
   if ((status ?? original?.status) === 'active' && values.surface === null) {
-    return { error: 'La superficie est obligatoire pour publier une annonce.' }
+    return { error: t('validation.surface_required') }
   }
 
   if (!original) {
     // Les champs vides ne sont pas envoyés
-    const filled = Object.fromEntries(Object.entries(values).filter(([, value]) => value !== null))
+    const filled = Object.fromEntries(Object.entries(values).filter(([, value]) => value !== null && value?.length !== 0))
     return { payload: { ...filled, status: status ?? 'draft' } }
   }
 
   const before = read(formOf(original)).values ?? original
-  const payload = Object.fromEntries(Object.entries(values).filter(([column, value]) => value !== before[column]))
+  const payload = Object.fromEntries(Object.entries(values).filter(([column, value]) => !same(value, before[column])))
   // Des coordonnées précises ne valent plus si le logement change de quartier ou de région
   if (('district' in payload || 'region' in payload) && original.lat != null) {
     payload.lat = null
