@@ -24,7 +24,7 @@ describe('textes écrits d’après les codes de l’API', () => {
   })
 
   it('écrit les événements du dashboard', () => {
-    expect(activityText({ type: 'view', name: 'A', count: 2 })).toBe('Vous avez consulté « A » (2 fois)')
+    expect(activityText({ type: 'view', name: 'A', count: 2 })).toBe('Tu as consulté « A » (2 fois)')
     expect(activityText({ type: 'comparison', size: 3 })).toBe('Comparaison de 3 logements enregistrée')
     expect(activityLink({ type: 'view', listing_id: 'abc' })).toBe('/logement/abc')
     expect(activityLink({ type: 'favorite', listing_id: 'abc' })).toBe('/logement/abc')
