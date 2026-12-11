@@ -33,7 +33,7 @@ describe('PriceAnalysis', () => {
     const { rerender } = render(<PriceAnalysis listing={{ ...OK, estimate_status: 'ok_quartier_peu_represente' }} />)
     expect(screen.getByText(/peu représenté dans nos données/)).toBeTruthy()
     rerender(<PriceAnalysis listing={{ ...OK, district: '', is_owner: true }} />)
-    expect(screen.getByText(/Aucun quartier n’est indiqué.*précisez le quartier/)).toBeTruthy()
+    expect(screen.getByText(/Aucun quartier n’est indiqué.*précise le quartier/)).toBeTruthy()
   })
 
   it('signale une annonce sans équipement et une estimation indisponible', () => {
@@ -87,7 +87,7 @@ describe('RentChart', () => {
     expect(screen.getByText('Skanes')).toBeTruthy()
     expect(screen.getByText('580')).toBeTruthy()
     expect(screen.getByText('Manouba').getAttribute('title')).toBe('2 annonces')
-    expect(screen.getByText(/votre budget/)).toBeTruthy()
+    expect(screen.getByText(/ton budget/)).toBeTruthy()
   })
 })
 
