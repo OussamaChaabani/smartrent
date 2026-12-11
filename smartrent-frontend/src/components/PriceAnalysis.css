@@ -75,3 +75,15 @@
     margin-inline: var(--space-5);
   }
 }
+
+.price-analysis__headline {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.price-analysis__headline--normal { color: var(--color-normal-text); }
+.price-analysis__headline--success,
+.price-analysis__headline--good { color: var(--color-success-text); }
+.price-analysis__headline--warning { color: var(--color-warning-text); }

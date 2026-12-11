@@ -291,7 +291,7 @@
     }
   },
   "priceAnalysis": {
-    "title": "Price analysis",
+    "title": "The price, in plain words",
     "pending": "The estimate is not yet available for this listing.",
     "listingPrice": "Listing price",
     "gap": "Gap",
@@ -308,7 +308,13 @@
       "high": "The asking price is above the estimate for similar homes.",
       "low": "The asking price is well below the estimate. Check the home’s characteristics."
     },
-    "disclaimer": "Indicative estimate provided as a decision aid. It proves neither the quality nor the reliability of a listing."
+    "disclaimer": "Indicative estimate provided as a decision aid. It proves neither the quality nor the reliability of a listing.",
+    "headline": {
+      "ok": "This rent is about normal",
+      "good": "This rent is lower than normal",
+      "high": "This rent is higher than normal",
+      "low": "This rent is very low, worth checking"
+    }
   },
   "listing": {
     "view": "View {{name}}",
@@ -361,7 +367,7 @@
     "delete": "Delete"
   },
   "score": {
-    "title": "How this score is obtained",
+    "title": "Why it suits you",
     "ignoredIntro": "Criteria not scored, with no effect on the score:",
     "footnote": "The score weights the scored criteria according to the priorities in your profile.",
     "capDistance": "Too far from your work or study place: score capped at {{limit}}%",
@@ -393,7 +399,7 @@
     }
   },
   "cost": {
-    "title": "Total monthly cost",
+    "title": "What you will really pay",
     "rent": "Rent",
     "transport": "Transport",
     "transportBy": {

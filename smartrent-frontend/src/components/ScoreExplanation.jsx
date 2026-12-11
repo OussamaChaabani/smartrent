@@ -5,10 +5,10 @@ import { capText, scoreLine } from '../lib/scoreText'
 import './ScoreExplanation.css'
 
 // Détail du score tel que fourni par le backend (aucun calcul ici)
-export default function ScoreExplanation({ details, ignored, cap, context }) {
+export default function ScoreExplanation({ details, ignored, cap, score, context }) {
   return (
     <section className="ui-card">
-      <h2 className="ui-card__title">{t('score.title')}</h2>
+      <h2 className="ui-card__title">{t('score.title')}{score != null && <> · <span className="score-explanation__total">{formatPercent(score)}</span></>}</h2>
       <div className="score-explanation">
         {details.map((criterion) => (
           <div key={criterion.key}>

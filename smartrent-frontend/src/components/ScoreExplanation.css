@@ -22,3 +22,4 @@
   border-radius: 5px;
   background: var(--color-primary);
 }
+.score-explanation__total { color: var(--color-primary); }
