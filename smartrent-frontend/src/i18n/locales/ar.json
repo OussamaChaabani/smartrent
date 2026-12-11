@@ -715,7 +715,9 @@
     "save": "حفظ",
     "note": "يمكنك تعديل هذا الملف في أي وقت.",
     "outOf10": "{{value}} / 10",
-    "summaryLine": "{{label}}: "
+    "summaryLine": "{{label}}: ",
+    "account": "حسابي",
+    "email": "البريد الإلكتروني"
   },
   "search": {
     "title": "مساكن موصى بها لك",

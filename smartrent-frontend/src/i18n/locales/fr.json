@@ -665,8 +665,8 @@
     "full": "La comparaison est limitée à {{count}} logements. Retirez-en un d’abord."
   },
   "profilePage": {
-    "title": "Mon profil de recherche",
-    "subtitle": "Plus il est précis, plus vos recommandations sont pertinentes.",
+    "title": "Mon profil",
+    "subtitle": "Ces informations servent à calculer à quel point chaque logement te correspond.",
     "place": "Lieu d’étude ou de travail",
     "noPlace": "Aucun lieu choisi",
     "placeHelp": "Sert à calculer la distance et le coût du transport.",
@@ -682,16 +682,18 @@
     "rooms": "Nombre de pièces",
     "furnished": "Ameublement",
     "equipment": "Équipements souhaités",
-    "priorities": "Ce qui compte le plus pour vous",
+    "priorities": "Ce qui compte le plus pour toi",
     "prioritiesHint": "Ces priorités ajustent le poids de chaque critère dans le score de compatibilité.",
     "summary": "Résumé",
     "saved": "Profil enregistré.",
     "saving": "Enregistrement…",
     "saveAndSearch": "Enregistrer et voir mes logements",
     "save": "Enregistrer",
-    "note": "Vous pourrez modifier ce profil à tout moment.",
+    "note": "Tu pourras modifier ce profil à tout moment.",
     "outOf10": "{{value}} / 10",
-    "summaryLine": "{{label}} : "
+    "summaryLine": "{{label}} : ",
+    "account": "Mon compte",
+    "email": "Adresse e-mail"
   },
   "search": {
     "title": "Logements recommandés pour vous",

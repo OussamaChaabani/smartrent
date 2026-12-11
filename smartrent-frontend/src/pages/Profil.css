@@ -2,15 +2,45 @@
   color: var(--color-primary);
 }
 .pg-profil .profile {
-  max-width: 1200px;
   padding-block: 40px var(--space-8);
+}
+.pg-profil .profile__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block-end: 28px;
+}
+.pg-profil .profile__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 800;
+}
+.pg-profil .profile__account {
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+.pg-profil .profile__account h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.pg-profil .profile__email {
+  overflow-wrap: anywhere;
 }
 .pg-profil .profile__title {
   margin-block-end: 6px;
   font-size: var(--title-size-lg);
 }
 .pg-profil .profile__subtitle {
-  margin-block-end: 28px;
+  margin: 0;
   font-size: 17px;
 }
 .pg-profil .profile__columns {

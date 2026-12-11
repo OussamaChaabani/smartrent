@@ -665,8 +665,8 @@
     "full": "Comparison is limited to {{count}} homes. Remove one first."
   },
   "profilePage": {
-    "title": "My search profile",
-    "subtitle": "The more precise it is, the more relevant your recommendations.",
+    "title": "My profile",
+    "subtitle": "This information is used to work out how well each home matches you.",
     "place": "Place of study or work",
     "noPlace": "No place chosen",
     "placeHelp": "Used to calculate the distance and transport cost.",
@@ -689,9 +689,11 @@
     "saving": "Saving…",
     "saveAndSearch": "Save and see my homes",
     "save": "Save",
-    "note": "You can edit this profile at any time.",
+    "note": "You can change this profile at any time.",
     "outOf10": "{{value}} / 10",
-    "summaryLine": "{{label}}: "
+    "summaryLine": "{{label}}: ",
+    "account": "My account",
+    "email": "Email address"
   },
   "search": {
     "title": "Homes recommended for you",
