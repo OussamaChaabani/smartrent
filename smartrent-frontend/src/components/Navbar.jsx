@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, initialsOf } from '../context/AuthContext'
 import { t } from '../i18n'
+import { resetFavoriteCount, useFavoriteCount } from '../lib/favoriteCount'
 import LanguageSwitcher from './LanguageSwitcher'
 import Logo from './Logo'
 import { ChartIcon, ChevronIcon, HeartIcon, HomeIcon, SearchIcon } from './NavIcons'
@@ -19,6 +20,7 @@ const CURRENT = { search: 'nav.search', compare: 'nav.compare', fav: 'nav.favori
 
 export default function Navbar({ active = '' }) {
   const { user, displayName, signOut } = useAuth()
+  const favoriteCount = useFavoriteCount(Boolean(user))
   const navigate = useNavigate()
   // « state » est transmis aux liens visiteurs pour ne pas perdre la page demandée
   const { pathname, state } = useLocation()
@@ -50,6 +52,7 @@ export default function Navbar({ active = '' }) {
 
   const logout = async () => {
     await signOut()
+    resetFavoriteCount()
     navigate('/login', { replace: true })
   }
   const close = () => setOpen(false)
@@ -108,6 +111,7 @@ export default function Navbar({ active = '' }) {
                   <span className="navbar__item-label">{t(label)}</span>
                   <span className="navbar__item-desc">{t(desc)}</span>
                 </span>
+                {key === 'fav' && favoriteCount > 0 && <span className="navbar__count" aria-label={t('nav.favoritesCount', { count: favoriteCount })}>{favoriteCount}</span>}
                 {key === active && <span className="navbar__item-dot" aria-hidden="true" />}
               </Link>
             ))}

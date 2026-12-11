@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { adjustFavoriteCount } from '../lib/favoriteCount'
 import { addFavorite, removeFavorite } from '../services/listings'
 
 // Ajout et retrait de favoris : affichage immédiat, annulé si l'API refuse
@@ -18,6 +19,7 @@ export function useFavorites() {
     setChanged((current) => ({ ...current, [id]: wanted }))
     try {
       await (wanted ? addFavorite(id) : removeFavorite(id))
+      adjustFavoriteCount(wanted ? 1 : -1)
     } catch (failure) {
       setChanged((current) => ({ ...current, [id]: !wanted }))
       setError(failure.message)

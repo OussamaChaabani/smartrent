@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { t } from '../i18n'
+import { useFavoriteCount } from '../lib/favoriteCount'
 import { HeartIcon, MapIcon, SearchIcon, UserIcon } from './NavIcons'
 import './TabBar.css'
 
@@ -12,11 +13,15 @@ const TABS = [
 ]
 
 export default function TabBar({ active = '' }) {
+  const favoriteCount = useFavoriteCount()
   return (
     <nav className="tab-bar" aria-label={t('nav.tabs')}>
       {TABS.map(({ key, to, label, Icon }) => (
         <NavLink key={key} to={to} className={key === active ? 'tab-bar__tab tab-bar__tab--on' : 'tab-bar__tab'} aria-current={key === active ? 'page' : undefined}>
-          <Icon width={22} height={22} />
+          <span className="tab-bar__icon">
+            <Icon width={22} height={22} />
+            {key === 'fav' && favoriteCount > 0 && <span className="tab-bar__count" aria-label={t('nav.favoritesCount', { count: favoriteCount })}>{favoriteCount}</span>}
+          </span>
           {t(label)}
         </NavLink>
       ))}

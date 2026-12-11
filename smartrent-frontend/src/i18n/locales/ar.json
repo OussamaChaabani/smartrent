@@ -21,7 +21,13 @@
     "descFav": "المساكن التي حفظتها",
     "descMine": "المساكن التي تعرضها",
     "descDash": "بحثك في لمحة",
-    "tabs": "التنقل"
+    "tabs": "التنقل",
+    "favoritesCount_zero": "لا مفضلة",
+    "favoritesCount_one": "مفضلة واحدة",
+    "favoritesCount_two": "مفضلتان",
+    "favoritesCount_few": "{{count}} مفضلات",
+    "favoritesCount_many": "{{count}} مفضلة",
+    "favoritesCount_other": "{{count}} مفضلة"
   },
   "footer": {
     "tagline": "SmartRent · منصّة ذكية للمساعدة على كراء المساكن",

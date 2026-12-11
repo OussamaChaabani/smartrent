@@ -21,7 +21,9 @@
     "descFav": "Tes logements gardés de côté",
     "descMine": "Les logements que tu proposes",
     "descDash": "Ta recherche en un coup d’œil",
-    "tabs": "Navigation"
+    "tabs": "Navigation",
+    "favoritesCount_one": "{{count}} favori",
+    "favoritesCount_other": "{{count}} favoris"
   },
   "footer": {
     "tagline": "SmartRent · Plateforme intelligente d’aide à la location",

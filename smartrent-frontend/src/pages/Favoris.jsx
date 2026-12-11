@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import FavoriteCard from '../components/FavoriteCard'
 import LocationNotice from '../components/LocationNotice'
@@ -7,6 +8,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { t } from '../i18n'
+import { setFavoriteCount } from '../lib/favoriteCount'
 import { MAX_COMPARED, MIN_COMPARED } from '../lib/compareSelection'
 import { getFavorites } from '../services/listings'
 import './Favoris.css'
@@ -19,6 +21,9 @@ export default function Favoris() {
   const selection = useCompareSelection()
   // Les favoris retirés disparaissent de la liste
   const listings = state.data?.listings.filter(favorites.isFavorite) ?? []
+  useEffect(() => {
+    if (state.data) setFavoriteCount(state.data.listings.length)
+  }, [state.data])
   const context = state.data?.context
 
   return (

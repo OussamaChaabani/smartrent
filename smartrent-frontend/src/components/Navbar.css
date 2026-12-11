@@ -270,3 +270,18 @@
     padding-inline: 8px;
   }
 }
+
+/* Nombre de favoris */
+.navbar__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-favorite);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
