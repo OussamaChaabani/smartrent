@@ -135,7 +135,75 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
   erreurs) ; le frontend les traduit avec `i18next`. Un test vérifie que les trois fichiers de traduction ont les mêmes clés,
   les mêmes variables et, pour l'arabe, les six formes de pluriel. [À COMPLÉTER : relecture du texte arabe par l'auteur du projet.]
 
-[À COMPLÉTER : captures d'écran de la recherche, de la fiche, de la carte, du formulaire d'annonce et du tableau de bord.]
+### Captures d'écran
+
+Captures du site en production (https://smartrent-6lhe.vercel.app), en français et en arabe, sur ordinateur (1280 px) et sur téléphone (390 px). Elles utilisent un compte de test ; le prénom et l'adresse e-mail y sont remplacés avant la capture. Les annonces de la recherche sont des données de test. La barre d'onglets du téléphone, fixe, apparaît parfois au milieu des captures longues : c'est un effet de la capture. Fichiers dans `rapport/captures/`.
+
+**Figure 1 – Connexion avec Google.** Page de connexion : « Continuer avec Google » (OAuth via Supabase Auth) ou e-mail et mot de passe.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Connexion avec Google (français, ordinateur)](captures/01-connexion-google-fr-bureau.png) | ![Connexion avec Google (arabe, ordinateur)](captures/01-connexion-google-ar-bureau.png) | ![Connexion avec Google (français, téléphone)](captures/01-connexion-google-fr-telephone.png) | ![Connexion avec Google (arabe, téléphone)](captures/01-connexion-google-ar-telephone.png) |
+
+**Figure 2 – Accueil.** Recherche rapide (lieu, budget) et présentation des fonctions ; l'exemple de carte est illustratif.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Accueil (français, ordinateur)](captures/02-accueil-fr-bureau.png) | ![Accueil (arabe, ordinateur)](captures/02-accueil-ar-bureau.png) | ![Accueil (français, téléphone)](captures/02-accueil-fr-telephone.png) | ![Accueil (arabe, téléphone)](captures/02-accueil-ar-telephone.png) |
+
+**Figure 3 – Recherche.** Filtres rapides, tri par compatibilité, badges de prix, coût mensuel tout compris.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Recherche (français, ordinateur)](captures/03-recherche-fr-bureau.png) | ![Recherche (arabe, ordinateur)](captures/03-recherche-ar-bureau.png) | ![Recherche (français, téléphone)](captures/03-recherche-fr-telephone.png) | ![Recherche (arabe, téléphone)](captures/03-recherche-ar-telephone.png) |
+
+**Figure 4 – Carte.** Même liste affichée sur une carte Leaflet / OpenStreetMap ; repère bleu = lieu du profil.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Carte (français, ordinateur)](captures/04-carte-fr-bureau.png) | ![Carte (arabe, ordinateur)](captures/04-carte-ar-bureau.png) | ![Carte (français, téléphone)](captures/04-carte-fr-telephone.png) | ![Carte (arabe, téléphone)](captures/04-carte-ar-telephone.png) |
+
+**Figure 5 – Fiche d'une annonce.** Score expliqué, analyse du prix (estimation, fourchette, écart), coût détaillé ; sur téléphone, le résumé du prix est sous la photo.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Fiche d'une annonce (français, ordinateur)](captures/05-fiche-fr-bureau.png) | ![Fiche d'une annonce (arabe, ordinateur)](captures/05-fiche-ar-bureau.png) | ![Fiche d'une annonce (français, téléphone)](captures/05-fiche-fr-telephone.png) | ![Fiche d'une annonce (arabe, téléphone)](captures/05-fiche-ar-telephone.png) |
+
+**Figure 6 – Favoris.** Logements sauvegardés, avec le compteur dans le menu.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Favoris (français, ordinateur)](captures/06-favoris-fr-bureau.png) | ![Favoris (arabe, ordinateur)](captures/06-favoris-ar-bureau.png) | ![Favoris (français, téléphone)](captures/06-favoris-fr-telephone.png) | ![Favoris (arabe, téléphone)](captures/06-favoris-ar-telephone.png) |
+
+**Figure 7 – Comparaison.** « Notre avis », valeurs les plus favorables en vert, coût réel par mois.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Comparaison (français, ordinateur)](captures/07-comparer-fr-bureau.png) | ![Comparaison (arabe, ordinateur)](captures/07-comparer-ar-bureau.png) | ![Comparaison (français, téléphone)](captures/07-comparer-fr-telephone.png) | ![Comparaison (arabe, téléphone)](captures/07-comparer-ar-telephone.png) |
+
+**Figure 8 – Tableau de bord.** Indicateurs, loyers moyens par quartier, budget, recommandations, activité récente.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Tableau de bord (français, ordinateur)](captures/08-tableau-de-bord-fr-bureau.png) | ![Tableau de bord (arabe, ordinateur)](captures/08-tableau-de-bord-ar-bureau.png) | ![Tableau de bord (français, téléphone)](captures/08-tableau-de-bord-fr-telephone.png) | ![Tableau de bord (arabe, téléphone)](captures/08-tableau-de-bord-ar-telephone.png) |
+
+**Figure 9 – Mes annonces.** Onglets par statut, nombre de consultations, repère de prix pour l'annonceur.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Mes annonces (français, ordinateur)](captures/09-mes-annonces-fr-bureau.png) | ![Mes annonces (arabe, ordinateur)](captures/09-mes-annonces-ar-bureau.png) | ![Mes annonces (français, téléphone)](captures/09-mes-annonces-fr-telephone.png) | ![Mes annonces (arabe, téléphone)](captures/09-mes-annonces-ar-telephone.png) |
+
+**Figure 10 – Publication d'une annonce.** Formulaire en quatre étapes : lieu, logement, prix (avec estimation), photos.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Publication d'une annonce (français, ordinateur)](captures/10-publication-fr-bureau.png) | ![Publication d'une annonce (arabe, ordinateur)](captures/10-publication-ar-bureau.png) | ![Publication d'une annonce (français, téléphone)](captures/10-publication-fr-telephone.png) | ![Publication d'une annonce (arabe, téléphone)](captures/10-publication-ar-telephone.png) |
+
+**Figure 11 – Profil.** Préférences, poids des critères et compte ; l'adresse e-mail affichée ici est masquée.
+
+| Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
+|---|---|---|---|
+| ![Profil (français, ordinateur)](captures/11-profil-fr-bureau.png) | ![Profil (arabe, ordinateur)](captures/11-profil-ar-bureau.png) | ![Profil (français, téléphone)](captures/11-profil-fr-telephone.png) | ![Profil (arabe, téléphone)](captures/11-profil-ar-telephone.png) |
 
 ## 7. Sécurité et vie privée
 
