@@ -362,6 +362,9 @@
     "title": "How this score is obtained",
     "ignoredIntro": "Criteria not scored, with no effect on the score:",
     "footnote": "The score weights the scored criteria according to the priorities in your profile.",
+    "capDistance": "Too far from your work or study place: score capped at {{limit}}%",
+    "capSurface": "Too small for you: score capped at {{limit}}%",
+    "capBoth": "Too far and too small: score capped at {{limit}}%",
     "lines": {
       "budget_ok": "Budget · {{price}} of {{max}}",
       "budget_over": "Budget · {{price}} against a {{max}} maximum",

@@ -14,6 +14,8 @@ export const SCORING = {
   // (même seuil que le drapeau « low » du modèle de la phase 5B)
   atypicalGap: 0.35,
   farBelowScore: 70,
+  // Distance ou surface notée 0 : le score global ne dépasse pas ce plafond
+  hardFailCap: 40,
   // Seuils d'appréciation d'une note
   goodFrom: 80,
   partialFrom: 50,

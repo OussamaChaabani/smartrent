@@ -1,11 +1,11 @@
 import { t } from '../i18n'
 import { formatPercent } from '../lib/format'
 import { ignoredText } from '../lib/listingText'
-import { scoreLine } from '../lib/scoreText'
+import { capText, scoreLine } from '../lib/scoreText'
 import './ScoreExplanation.css'
 
 // Détail du score tel que fourni par le backend (aucun calcul ici)
-export default function ScoreExplanation({ details, ignored, context }) {
+export default function ScoreExplanation({ details, ignored, cap, context }) {
   return (
     <section className="ui-card">
       <h2 className="ui-card__title">{t('score.title')}</h2>
@@ -17,6 +17,7 @@ export default function ScoreExplanation({ details, ignored, context }) {
           </div>
         ))}
       </div>
+      {cap && <p className="ui-alert score-explanation__cap">{capText(cap)}</p>}
       {ignored.length > 0 && (
         <div className="score-explanation__ignored">
           <p className="ui-note">{t('score.ignoredIntro')}</p>

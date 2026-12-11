@@ -94,6 +94,29 @@ describe('score de compatibilité', () => {
     expect(result.ignored).toEqual([])
   })
 
+  describe('plafond quand la distance ou la surface vaut 0', () => {
+    const far = { distance_max_km: 12 }
+    it('limite le score à 40 % (distance 131,9 km pour 12 km max, surface 28 m² pour 101 m² min)', () => {
+      const result = score({ surface: 28 }, { ...far, surface_min: 101 }, 131.9)
+      expect(result.cap).toEqual({ code: 'hard_fail', limit: 40, params: { failed: ['distance', 'surface'] } })
+      expect(result.score).toBe(40)
+    })
+    it('plafonne aussi pour une seule distance trop grande', () => {
+      const result = score({}, far, 40)
+      expect(result.score).toBe(40)
+      expect(result.cap.params.failed).toEqual(['distance'])
+    })
+    it('ne touche pas un score déjà sous le plafond ni un logement correct', () => {
+      expect(score({}, {}, 1).cap).toBeNull()
+      const low = score({ price: 1200 }, { ...far }, 40)
+      expect(low.score).toBeLessThanOrEqual(40)
+    })
+    it('ignore un critère dont le poids est nul', () => {
+      const result = score({}, { ...far, w_distance: 0 }, 40)
+      expect(result.cap).toBeNull()
+    })
+  })
+
   it.each([[600, 100], [750, 50], [900, 0], [1200, 0]])('budget : loyer %s DT → %s', (price, expected) => {
     expect(detail(score({ price }), 'budget').score).toBe(expected)
   })

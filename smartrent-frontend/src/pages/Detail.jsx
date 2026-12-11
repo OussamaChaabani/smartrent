@@ -52,7 +52,7 @@ function ListingDetail({ listing, context }) {
 
         {!context.has_location && <LocationNotice />}
 
-        <ScoreExplanation details={listing.compatibility.details} ignored={listing.compatibility.ignored} context={context} />
+        <ScoreExplanation details={listing.compatibility.details} ignored={listing.compatibility.ignored} cap={listing.compatibility.cap} context={context} />
 
         <PriceAnalysis listing={listing} />
 

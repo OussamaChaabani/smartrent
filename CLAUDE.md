@@ -168,7 +168,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 
 ## Phase 8 : avancement
 - Tests (fait le 10 déc.) : essais de bout en bout sur le site en ligne (estimation, CORS, 401, IA non exposée, routes de lecture) ;
-  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux : frontend 150, backend 213, IA 369.
+  tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux : frontend 151, backend 217, IA 369.
 - Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : captures, essai téléphone, conclusion).
 - Données de démonstration : `supabase/seed_realistes.sql` (prix des annonces `seed` ramenés à ±10 % de l'estimation, 3 gardées
   pour montrer les drapeaux ; à exécuter dans Supabase puis `npm run recalcul`). Données de démonstration, pas de vraies annonces.
@@ -221,7 +221,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 - Affichage adapté : seuils 640 px (téléphone), 960 px (tablette), 1100 px (menu repliable) ; zones tactiles de 44 px ; titres et marges réglés dans `styles/tokens.css`.
 - Tout texte de l'interface passe par les fichiers de traduction (`src/i18n/locales/fr.json`, `en.json`, `ar.json`) : jamais de texte en dur dans les composants, et l'API ne renvoie que des codes.
 - Le score de compatibilité et le coût global sont calculés côté backend, pas dans React.
-- Le score de compatibilité est calculé dans Express (pas dans le service IA). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
+- Le score de compatibilité est calculé dans Express (pas dans le service IA).  Règle du 11 déc. : distance ou surface notée 0 → score global plafonné à 40 (`SCORING.hardFailCap`, champ `cap` de l’API, phrase affichée dans l’explication). L'API renvoie le score et l'explication des raisons (budget, distance, surface, meublé, transport, etc.).
 - La détection de prix atypique est présentée comme une aide à la décision, jamais comme une accusation de fraude.
 - Avant une modification importante, présenter le plan et attendre validation.
 - Après chaque modification, vérifier que `npm run build` et `npm test` passent (`npm test` aussi dans `backend/`).
