@@ -6,12 +6,12 @@ describe('translateAuthError', () => {
     ['Invalid login credentials', 'E-mail ou mot de passe incorrect.'],
     ['User already registered', 'Un compte existe déjà avec cet e-mail.'],
     ['Password should be at least 6 characters.', 'Le mot de passe doit contenir au moins 6 caractères.'],
-    ['New password should be different from the old password.', 'Choisissez un mot de passe différent de l’ancien.'],
-    ['Email not confirmed', 'Confirmez votre e-mail avant de vous connecter.'],
+    ['New password should be different from the old password.', 'Choisis un mot de passe différent de l’ancien.'],
+    ['Email not confirmed', 'Confirme ton e-mail avant de te connecter.'],
     ['Unable to validate email address: invalid format', 'Adresse e-mail invalide.'],
-    ['email rate limit exceeded', 'Trop de tentatives. Patientez un moment avant de réessayer.'],
-    ['Auth session missing!', 'Votre session a expiré. Demandez un nouveau lien.'],
-    ['Failed to fetch', 'Impossible de joindre le serveur. Vérifiez votre connexion et le fichier .env.'],
+    ['email rate limit exceeded', 'Trop de tentatives. Patiente un moment avant de réessayer.'],
+    ['Auth session missing!', 'Ta session a expiré. Demande un nouveau lien.'],
+    ['Failed to fetch', 'Impossible de joindre le serveur. Vérifie ta connexion et le fichier .env.'],
   ])('traduit « %s »', (message, expected) => {
     expect(translateAuthError(message)).toBe(expected)
   })

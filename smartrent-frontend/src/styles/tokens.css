@@ -1,39 +1,45 @@
 /* Variables du design SmartRent */
 :root {
-  --color-primary: #0f766e;
-  --color-primary-hover: #115e59;
-  --color-primary-strong: #0b5f58;
-  --color-primary-soft: #e6f4f1;
-  --color-primary-dark: #0f3d3a;
-  --color-on-dark: #d3ece8;
+  --color-primary: #2459e0;
+  --color-primary-hover: #1c47b8;
+  --color-primary-strong: #1c47b8;
+  --color-primary-soft: #e8eefd;
+  --color-primary-dark: #0e1b33;
+  --color-on-dark: #c9d8ff;
 
-  --color-bg: #f6f7f9;
+  --color-bg: #f4f6fa;
   --color-surface: #ffffff;
-  --color-surface-hover: #f1f5f9;
-  --color-surface-muted: #e9edf2;
-  --color-border: #e3e7ec;
-  --color-border-strong: #cbd5e1;
+  --color-surface-hover: #f2f5fb;
+  --color-surface-muted: #e9edf4;
+  --color-border: #e4e8f0;
+  --color-border-strong: #d5dbe6;
 
-  --color-text: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #475569;
+  --color-text: #0e1b33;
+  --color-text-secondary: #3a4660;
+  --color-text-muted: #5a6680;
 
-  --color-success-bg: #e8f5ec;
-  --color-success-text: #166534;
-  --color-good-bg: #dcf3e3;
-  --color-good-text: #14532d;
-  --color-warning-bg: #fef3c7;
-  --color-warning-text: #92400e;
+  --color-success-bg: #e2f5ec;
+  --color-success-text: #0f7b55;
+  --color-good-bg: #e2f5ec;
+  --color-good-text: #0f7b55;
+  --color-warning-bg: #fdf0dc;
+  --color-warning-text: #9a4b06;
+  /* Badges de prix et favoris (maquette v2) */
+  --color-normal-bg: #e8eefd;
+  --color-normal-text: #2e4a86;
+  --color-favorite: #f2603d;
+  --color-favorite-soft: #fde9e3;
+
   --color-error-bg: #fee2e2;
   --color-error-text: #991b1b;
 
-  --font-body: Inter, 'Noto Sans Arabic', system-ui, sans-serif;
-  --font-title: 'Space Grotesk', Inter, 'Noto Sans Arabic', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-title: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-xl: 18px;
   --radius-pill: 999px;
 
   --space-1: 4px;

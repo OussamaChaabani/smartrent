@@ -68,10 +68,14 @@
 .pg-detail .detail__summary {
   gap: 14px;
 }
-.pg-detail .detail__score {
-  padding-block: 6px;
-  padding-inline: var(--space-3);
-  font-size: 15px;
+.pg-detail .detail__match {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-size: 14px;
+  font-weight: 800;
 }
 .pg-detail .detail__price {
   display: flex;
@@ -83,6 +87,7 @@
   color: var(--color-text);
   font-family: var(--font-title);
   font-size: 38px;
+  font-weight: 800;
 }
 
 @media (max-width: 639.98px) {
@@ -93,4 +98,31 @@
 
 .pg-detail .detail__map {
   min-height: 300px;
+}
+
+@media (min-width: 960px) {
+  .pg-detail .detail__aside {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+/* Téléphone et tablette : le résumé du prix vient juste sous la photo */
+@media (max-width: 959.98px) {
+  .pg-detail .detail__columns {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .pg-detail .detail__content,
+  .pg-detail .detail__aside {
+    display: contents;
+  }
+  .pg-detail .detail__content > *,
+  .pg-detail .detail__aside > * {
+    order: 3;
+  }
+  .pg-detail .detail__head { order: 0; }
+  .pg-detail .detail__photos { order: 1; }
+  .pg-detail .detail__summary { order: 2; }
 }

@@ -1,5 +1,6 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import FavoriteCard from '../components/FavoriteCard'
+import ListingCard from '../components/ListingCard'
 import LocationNotice from '../components/LocationNotice'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
@@ -7,6 +8,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
 import { t } from '../i18n'
+import { setFavoriteCount } from '../lib/favoriteCount'
 import { MAX_COMPARED, MIN_COMPARED } from '../lib/compareSelection'
 import { getFavorites } from '../services/listings'
 import './Favoris.css'
@@ -19,6 +21,9 @@ export default function Favoris() {
   const selection = useCompareSelection()
   // Les favoris retirés disparaissent de la liste
   const listings = state.data?.listings.filter(favorites.isFavorite) ?? []
+  useEffect(() => {
+    if (state.data) setFavoriteCount(state.data.listings.length)
+  }, [state.data])
   const context = state.data?.context
 
   return (
@@ -62,14 +67,15 @@ export default function Favoris() {
       >
         {() => (
           <div className="favorites__grid">
-            {listings.map((listing, i) => (
-              <FavoriteCard
+            {listings.map((listing) => (
+              <ListingCard
                 key={listing.id}
                 listing={listing}
                 context={context}
-                tone={i}
-                busy={favorites.isPending(listing.id)}
-                onRemove={() => favorites.toggle(listing)}
+                from="/favoris"
+                favorite
+                favoriteBusy={favorites.isPending(listing.id)}
+                onToggleFavorite={() => favorites.toggle(listing)}
                 compared={selection.includes(listing.id)}
                 onToggleCompare={() => selection.toggle(listing.id)}
               />

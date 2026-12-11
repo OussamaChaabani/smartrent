@@ -20,6 +20,7 @@ Document de travail pour l'auteur du projet, qui présente SmartRent (soutenance
 ## 2. Scénario (environ 10 minutes)
 
 ### 2.1 Accueil et profil (1 min 30)
+- Montrer la page de connexion : bouton « Continuer avec Google » (OAuth via Supabase Auth ; application Google en mode Test, donc seuls les comptes de test déclarés fonctionnent : utiliser l'un d'eux, et vérifier la veille que la connexion aboutit). Sinon, connexion par e-mail.
 - Montrer que tout exige une connexion, puis l'accueil : lieu et budget saisis ici sont enregistrés dans le profil.
 - Ouvrir « Mon profil » : statut, budget, lieu d'étude ou de travail, **poids du score** (budget, distance, surface, meublé, transport).
 - À dire : le score est calculé dans Express, jamais dans React ; aucune valeur par défaut ne suppose un lieu, le projet couvre les 24 gouvernorats.
@@ -41,7 +42,7 @@ Document de travail pour l'auteur du projet, qui présente SmartRent (soutenance
 - Ajouter un favori, ouvrir « Favoris ».
 
 ### 2.5 Publier une annonce avec photos (1 min 30)
-- « Publier une annonce » (formulaire sur « Mes annonces ») : titre, région, quartier proposé dans la liste, loyer, équipements.
+- « + Publier » : parcours en 4 étapes (où, le logement, le loyer, photos) : région, quartier proposé dans la liste, titre, équipements, loyer.
 - Ajouter 2 ou 3 photos : réduites dans le navigateur (1600 px), 10 photos et 2 Mo au plus, la première est la couverture. Publier, puis ouvrir la fiche : galerie.
 - À dire : l'estimation est recalculée à l'enregistrement ; la photo va directement à Supabase Storage, l'API ne garde que le chemin et supprime les fichiers retirés.
 - Prévoir de supprimer cette annonce après la démonstration.

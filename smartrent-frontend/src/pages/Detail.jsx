@@ -8,14 +8,14 @@ import MapView from '../components/MapView'
 import PageLayout from '../components/PageLayout'
 import PhotoGallery from '../components/PhotoGallery'
 import PriceAnalysis from '../components/PriceAnalysis'
-import ScoreBadge from '../components/ScoreBadge'
 import ScoreExplanation from '../components/ScoreExplanation'
 import { AsyncContent, EmptyState } from '../components/states'
 import { useAsync } from '../hooks/useAsync'
 import { t } from '../i18n'
 import { useCompareSelection } from '../hooks/useCompareSelection'
 import { useFavorites } from '../hooks/useFavorites'
-import { formatBedrooms, formatFloor, formatFurnished, formatPrice } from '../lib/format'
+import { matchLevel } from '../lib/matchLevel'
+import { formatBedrooms, formatFloor, formatFurnished, formatPercent, formatPrice } from '../lib/format'
 import { amenitiesOf } from '../lib/listing'
 import { originOf } from '../lib/mapPoints'
 import { areaOf, distanceText, joinFacts, publishedText } from '../lib/listingText'
@@ -40,7 +40,7 @@ function ListingDetail({ listing, context }) {
   return (
     <div className="detail__columns">
       <div className="detail__content">
-        <section>
+        <section className="detail__head">
           <h1 className="ui-title detail__title">{joinFacts(listing.title, listing.district)}</h1>
           <p className="ui-text detail__subtitle">
             {joinFacts([listing.district, listing.region].filter(Boolean).join(', '), publishedText(listing.published_days_ago))}
@@ -48,13 +48,13 @@ function ListingDetail({ listing, context }) {
           <AmenityPills items={pills} />
         </section>
 
-        <PhotoGallery photos={listing.photos} />
+        <div className="detail__photos"><PhotoGallery photos={listing.photos} /></div>
 
         {!context.has_location && <LocationNotice />}
 
-        <ScoreExplanation details={listing.compatibility.details} ignored={listing.compatibility.ignored} cap={listing.compatibility.cap} context={context} />
-
         <PriceAnalysis listing={listing} />
+
+        <ScoreExplanation details={listing.compatibility.details} ignored={listing.compatibility.ignored} cap={listing.compatibility.cap} score={listing.compatibility.score} context={context} />
 
         <section className="ui-card">
           <h2 className="ui-card__title">{t('detail.description')}</h2>
@@ -83,7 +83,7 @@ function ListingDetail({ listing, context }) {
 
       <aside className="detail__aside">
         <div className="ui-card detail__summary">
-          <div><ScoreBadge score={listing.compatibility.score} suffix={t('home.example.suffix')} className="detail__score" /></div>
+          <div><span className="detail__match">{t(`match.${matchLevel(listing.compatibility.score)}`)} · {formatPercent(listing.compatibility.score)}</span></div>
           <div className="detail__price"><strong>{formatPrice(listing.price)}</strong><span>{t('detail.perMonth')}</span></div>
           <button
             type="button"

@@ -20,12 +20,12 @@ function Indicators({ stats, budget }) {
     { to: '/favoris', value: stats.favorites, label: t('dashboard.favorites') },
     { to: '/comparer', value: stats.comparisons, label: t('dashboard.comparisons') },
     { to: '/recherche', value: stats.recommendations, label: t('dashboard.recommendations') },
-    { to: '/profil', value: formatPrice(budget), label: t('dashboard.budgetMax') },
+    { to: '/profil', value: formatPrice(budget), label: t('dashboard.budgetMax'), dark: true },
   ]
   return (
     <div className="dashboard__indicators">
-      {items.map(({ to, value, label }) => (
-        <Link key={label} to={to} className="dashboard__indicator">
+      {items.map(({ to, value, label, dark }) => (
+        <Link key={label} to={to} className={dark ? 'dashboard__indicator dashboard__indicator--dark' : 'dashboard__indicator'}>
           <span className="dashboard__value">{value}</span>
           <span className="dashboard__label">{label}</span>
         </Link>

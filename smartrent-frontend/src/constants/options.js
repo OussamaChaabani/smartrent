@@ -97,8 +97,8 @@ export const LISTING_STATUSES = [
 
 // listings.price_flag : aide à la décision, jamais une accusation
 export const PRICE_FLAGS = [
-  option('ok', 'options.flag.ok', { tone: 'success' }),
-  option('good', 'options.flag.good', { tone: 'good' }),
+  option('ok', 'options.flag.ok', { tone: 'normal' }),
+  option('good', 'options.flag.good', { tone: 'success' }),
   option('high', 'options.flag.high', { tone: 'warning' }),
   option('low', 'options.flag.low', { tone: 'warning' }),
 ]

@@ -156,6 +156,10 @@ Français (défaut), anglais, arabe (droite à gauche). Étapes : 7A noyau, 7B c
 - Limites : pas de recadrage ni de glisser-déposer, pas de modération ; un fichier envoyé puis abandonné (formulaire fermé sans enregistrer) reste dans le bucket.
 - Essai réel en ligne (annonce de test supprimée ensuite) : envoi, refus GIF / > 2 Mo / dossier d'autrui, 11 photos refusées, suppression des fichiers.
 
+## Refonte « design v2 » (branche `design-v2`, non fusionnée dans `main`)
+Maquette dans `maquettev2/` (hors Git). Palette #F4F6FA / bleu #2459E0 / bleu nuit #0E1B33 / corail #F2603D, police Plus Jakarta Sans, menu du logo (bureau) et barre d'onglets (téléphone), bouton Google (Supabase Auth, configuration Google Cloud à faire par l'utilisateur).
+Écrans refaits : connexion / inscription / mot de passe oublié, recherche (bandeau, filtres rapides, liste ou carte `?carte=1`), cartes verticales, fiche, favoris (+ compteur dans le menu), comparer, dashboard, mes annonces (onglets) et publication en 4 étapes (`/publier`, `/publier/:id`), profil. Badges de prix : « Prix normal », « Bonne affaire », « Un peu cher » (écart ≥ 15 % avec un drapeau `ok`, `lib/priceLevel.js`), « Cher » (drapeau `high`). Textes à la tutoyée.
+
 ## Déploiement (phase 8, préparé tôt)
 Frontend sur Vercel ; Express + service IA dans un seul conteneur sur Render gratuit (réveil avant la soutenance) ; Azure for
 Students en secours (même conteneur). Voir `DEPLOIEMENT.md`, `Dockerfile`, `deploy/start.sh`, `render.yaml`,

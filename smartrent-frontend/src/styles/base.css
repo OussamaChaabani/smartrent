@@ -181,9 +181,13 @@
   display: inline-block;
   padding-block: 6px;
   padding-inline: var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+}
+.ui-badge--normal {
+  background: var(--color-normal-bg);
+  color: var(--color-normal-text);
 }
 .ui-badge--success {
   background: var(--color-success-bg);

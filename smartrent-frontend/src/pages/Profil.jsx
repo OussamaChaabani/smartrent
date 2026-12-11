@@ -19,12 +19,29 @@ import { getPlaces } from '../services/places'
 import { getProfile, saveProfile } from '../services/profile'
 import './Profil.css'
 
+// Initiales affichées dans la pastille du profil
+const initialsOf = (name) => String(name).replace(/@.*/, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('')
+
 // Lieu enregistré mais absent de la liste : il reste proposé tel quel
 const KEPT_PLACE = 'actuel'
 
 async function loadProfileScreen() {
   const [profile, { places }] = await Promise.all([getProfile(), getPlaces()])
   return { profile, places }
+}
+
+function AccountCard() {
+  const { user, signOut } = useAuth()
+  return (
+    <div className="ui-card profile__account">
+      <h2>{t('profilePage.account')}</h2>
+      <div className="ui-field">
+        <span className="ui-label">{t('profilePage.email')}</span>
+        <span className="profile__email">{user?.email}</span>
+      </div>
+      <button type="button" className="ui-btn ui-btn--secondary" onClick={() => signOut()}>{t('nav.logout')}</button>
+    </div>
+  )
 }
 
 function PlaceField({ places, form, onChoose }) {
@@ -172,18 +189,25 @@ function ProfileForm({ initial, places }) {
           </div>
           <span className="ui-note">{t('profilePage.note')}</span>
         </div>
+        <AccountCard />
       </aside>
     </form>
   )
 }
 
 export default function Profil() {
+  const { displayName } = useAuth()
   const state = useAsync(loadProfileScreen)
 
   return (
-    <PageLayout className="pg-profil" mainClassName="profile">
-      <h1 className="ui-title profile__title">{t('profilePage.title')}</h1>
-      <p className="ui-text profile__subtitle">{t('profilePage.subtitle')}</p>
+    <PageLayout active="profile" className="pg-profil" mainClassName="profile">
+      <header className="profile__header">
+        <span className="profile__avatar" aria-hidden="true">{initialsOf(displayName)}</span>
+        <div>
+          <h1 className="ui-title profile__title">{t('profilePage.title')}</h1>
+          <p className="ui-text profile__subtitle">{t('profilePage.subtitle')}</p>
+        </div>
+      </header>
       <AsyncContent state={state}>
         {({ profile, places }) => <ProfileForm initial={profile} places={places} />}
       </AsyncContent>

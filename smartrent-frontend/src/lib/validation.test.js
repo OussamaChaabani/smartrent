@@ -10,7 +10,7 @@ describe('emailError', () => {
 
   it('demande une adresse quand le champ est vide', () => {
     for (const email of ['', '   ', undefined, null]) {
-      expect(emailError(email)).toBe('Indiquez votre adresse e-mail.')
+      expect(emailError(email)).toBe('Indique ton adresse e-mail.')
     }
   })
 

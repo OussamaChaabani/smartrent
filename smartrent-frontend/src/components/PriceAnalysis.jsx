@@ -21,6 +21,7 @@ export default function PriceAnalysis({ listing }) {
       {state === 'pending' && <p className="ui-text">{t('priceAnalysis.pending')}</p>}
       {(state === 'ok' || state === 'test') && (
         <>
+          {['ok', 'good', 'high', 'low'].includes(flag) && <p className={`price-analysis__headline price-analysis__headline--${tone}`}>{t(`priceAnalysis.headline.${flag}`)}</p>}
           <div className="price-analysis__figures">
             <div><div className="price-analysis__label">{t('priceAnalysis.listingPrice')}</div><div className="price-analysis__value">{formatPrice(price)}</div></div>
             <div><div className="price-analysis__label">{estimateLabel(listing)}</div><div className="price-analysis__value">{formatPrice(estimate)}</div></div>

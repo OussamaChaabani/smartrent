@@ -89,7 +89,7 @@ export default function Home() {
         <div className="home__features">
           {features().map(({ title, text, icon }) => (
             <div key={title} className="home__feature">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2459E0" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
               <h3>{title}</h3>
               <p>{text}</p>
             </div>

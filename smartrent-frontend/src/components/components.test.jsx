@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import FilterSidebar from './FilterSidebar'
+import GoogleButton from './GoogleButton'
 import ListingForm from './ListingForm'
 import ListingPhoto from './ListingPhoto'
 import PhotoGallery from './PhotoGallery'
@@ -32,7 +33,7 @@ describe('PriceAnalysis', () => {
     const { rerender } = render(<PriceAnalysis listing={{ ...OK, estimate_status: 'ok_quartier_peu_represente' }} />)
     expect(screen.getByText(/peu représenté dans nos données/)).toBeTruthy()
     rerender(<PriceAnalysis listing={{ ...OK, district: '', is_owner: true }} />)
-    expect(screen.getByText(/Aucun quartier n’est indiqué.*précisez le quartier/)).toBeTruthy()
+    expect(screen.getByText(/Aucun quartier n’est indiqué.*précise le quartier/)).toBeTruthy()
   })
 
   it('signale une annonce sans équipement et une estimation indisponible', () => {
@@ -48,19 +49,26 @@ describe('ListingForm', () => {
   const places = [{ id: 1, type: 'quartier', region: 'Tunis', name: 'La Marsa' }]
   const setup = () => render(<ListingForm region="Tunis" places={places} onSubmit={async () => {}} />)
 
+  const next = () => fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
+
   it('invite à préciser le quartier et à cocher les équipements, puis cesse quand c’est fait', () => {
     setup()
-    expect(screen.getByText(/Précisez le quartier/)).toBeTruthy()
-    expect(screen.getByText(/Cochez les équipements du logement/)).toBeTruthy()
+    expect(screen.getByText(/Précise le quartier/)).toBeTruthy()
 
     fireEvent.change(screen.getByLabelText('Quartier'), { target: { value: 'La Marsa' } })
-    expect(screen.queryByText(/Précisez le quartier/)).toBeNull()
+    expect(screen.queryByText(/Précise le quartier/)).toBeNull()
+    next()
+    expect(screen.getByText(/Coche les équipements du logement/)).toBeTruthy()
     fireEvent.click(screen.getByText('Meublé'))
-    expect(screen.queryByText(/Cochez les équipements du logement/)).toBeNull()
+    expect(screen.queryByText(/Coche les équipements du logement/)).toBeNull()
   })
 
   it('refuse une annonce sans titre et affiche l’erreur', async () => {
     setup()
+    next()
+    next()
+    next()
+    expect(screen.getByText('4 sur 4')).toBeTruthy()
     fireEvent.click(screen.getByText('Publier l’annonce'))
     expect((await screen.findByRole('alert')).textContent).toMatch(/titre/i)
   })
@@ -79,7 +87,7 @@ describe('RentChart', () => {
     expect(screen.getByText('Skanes')).toBeTruthy()
     expect(screen.getByText('580')).toBeTruthy()
     expect(screen.getByText('Manouba').getAttribute('title')).toBe('2 annonces')
-    expect(screen.getByText(/votre budget/)).toBeTruthy()
+    expect(screen.getByText(/ton budget/)).toBeTruthy()
   })
 })
 
@@ -105,6 +113,7 @@ describe('photos', () => {
 
   it('le formulaire propose d’ajouter des photos', () => {
     render(<ListingForm region="Tunis" places={[]} onSubmit={async () => {}} />)
+    for (let i = 0; i < 3; i += 1) fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
     expect(screen.getByText(/Photos \(0\/10\)/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Ajouter des photos' })).toBeTruthy()
   })
@@ -130,5 +139,20 @@ describe('FilterSidebar : budget', () => {
   it('affiche le loyer maximum choisi', () => {
     sidebar({ price_max: 900 })
     expect(screen.getByText('900 DT')).toBeTruthy()
+  })
+})
+
+describe('GoogleButton', () => {
+  it('affiche « Continuer avec Google » avec le logo G et appelle l’action au clic', () => {
+    let clicks = 0
+    const { container } = render(<GoogleButton onClick={() => { clicks += 1 }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Continuer avec Google' }))
+    expect(clicks).toBe(1)
+    expect(container.querySelectorAll('svg path')).toHaveLength(4)
+  })
+
+  it('est inactif pendant une connexion en cours', () => {
+    render(<GoogleButton onClick={() => {}} disabled />)
+    expect(screen.getByRole('button', { name: 'Continuer avec Google' }).disabled).toBe(true)
   })
 })

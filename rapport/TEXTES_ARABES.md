@@ -787,3 +787,99 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 | Clé | Français | العربية |
 |---|---|---|
 | `compareSelection.full` | La comparaison est limitée à {{count}} logements. Retirez-en un d’abord. | المقارنة محدودة بـ {{count}} مساكن. أزل واحدًا أولًا. |
+
+
+## Ajouts et changements de la refonte « design v2 »
+
+Textes nouveaux ou modifiés depuis `main` (ton plus direct, nouveaux écrans). À relire en priorité.
+
+| Clé | Français | العربية |
+|---|---|---|
+| `comparer.reading` | Notre avis | رأينا |
+| `comparer.rows.compat` | Te correspond à | درجة توافقه معك |
+| `comparer.rows.flag` | Le prix est… | السعر… |
+| `comparer.rows.total` | Coût réel par mois | التكلفة الفعلية شهريًا |
+| `cost.title` | Ce que tu paieras vraiment | ما ستدفعه فعلًا |
+| `listingForm.back` | Retour | رجوع |
+| `listingForm.chargesHint` | Eau, électricité, syndic… Si tu laisses vide, on estime 40 DT. | الماء والكهرباء ورسوم العمارة… إن تركته فارغًا نقدّر 40 د.ت. |
+| `listingForm.estimateAfter` | Ton loyer sera comparé à l’estimation de notre IA dès l’enregistrement. | ستتم مقارنة إيجارك بتقدير ذكائنا الاصطناعي بمجرد الحفظ. |
+| `listingForm.next` | Continuer | متابعة |
+| `listingForm.pageTitle` | Publier une annonce | نشر إعلان |
+| `listingForm.recap` | Récapitulatif | ملخص |
+| `listingForm.stepOf` | {{step}} sur {{total}} | {{step}} من {{total}} |
+| `listingForm.steps.home.text` | Ces infos servent à estimer le bon prix. | تُستعمل هذه المعلومات لتقدير السعر المناسب. |
+| `listingForm.steps.home.title` | Le logement | المسكن |
+| `listingForm.steps.photos.text` | La première photo sert de couverture. | الصورة الأولى هي الغلاف. |
+| `listingForm.steps.photos.title` | Les photos | الصور |
+| `listingForm.steps.price.text` | Indique le loyer demandé par mois. | أدخل الإيجار الشهري المطلوب. |
+| `listingForm.steps.price.title` | Le loyer | الإيجار |
+| `listingForm.steps.where.text` | Choisis le quartier dans la liste : l’estimation du prix sera plus juste. | اختر الحي من القائمة: سيكون تقدير السعر أدق. |
+| `listingForm.steps.where.title` | Où se trouve le logement ? | أين يقع المسكن؟ |
+| `login.badge` | Location en Tunisie, aidée par l’IA | الإيجار في تونس بمساعدة الذكاء الاصطناعي |
+| `login.google` | Continuer avec Google | المتابعة باستخدام Google |
+| `login.headline` | Le bon logement, au juste prix. | المسكن المناسب بالسعر العادل. |
+| `login.headlineText` | Chaque annonce est comparée au marché. Tu vois tout de suite si le prix est juste et si le logement colle à ton quotidien. | تتم مقارنة كل إعلان بالسوق. ترى فورًا إن كان السعر عادلًا وإن كان المسكن يناسب يومك. |
+| `login.hidePassword` | Masquer le mot de passe | إخفاء كلمة المرور |
+| `login.intro` | Connecte-toi pour retrouver tes logements. | سجّل الدخول لتجد مساكنك من جديد. |
+| `login.introSignup` | Quelques secondes pour des recommandations faites pour toi. | ثوانٍ قليلة لتوصيات مصمّمة لك. |
+| `login.or` | ou avec ton e-mail | أو بواسطة بريدك الإلكتروني |
+| `login.remember` | Tu t’en souviens ? | تذكّرتها؟ |
+| `login.resetIntro` | Pas de souci. Entre ton adresse e-mail et on t’envoie un lien pour en choisir un nouveau. | لا مشكلة. أدخل بريدك الإلكتروني وسنرسل لك رابطًا لاختيار كلمة مرور جديدة. |
+| `login.resetSent` | E-mail envoyé. Regarde ta boîte de réception, et aussi les spams. | تم إرسال البريد. تحقق من صندوق الوارد ومن البريد المزعج أيضًا. |
+| `login.resetTitle` | Mot de passe oublié ? | هل نسيت كلمة المرور؟ |
+| `login.secure` | Connexion sécurisée. Tes données restent privées. | تسجيل دخول آمن. تبقى بياناتك خاصة. |
+| `login.sendLink` | Envoyer le lien | إرسال الرابط |
+| `login.showPassword` | Afficher le mot de passe | إظهار كلمة المرور |
+| `login.welcome` | Bon retour ! | أهلًا بعودتك! |
+| `login.welcomeSignup` | Crée ton compte | أنشئ حسابك |
+| `match.high` | Très adapté | مناسب جدًا |
+| `match.low` | Peu adapté | مناسب قليلًا |
+| `match.mid` | Adapté | مناسب |
+| `mine.new` | Nouvelle annonce | إعلان جديد |
+| `mine.subtitle` | Les logements que tu proposes à la location. | المساكن التي تعرضها للإيجار. |
+| `mine.tabs.active` | En ligne ({{count}}) | منشورة ({{count}}) |
+| `mine.tabs.all` | Toutes ({{count}}) | الكل ({{count}}) |
+| `mine.tabs.archived` | Retirées ({{count}}) | مسحوبة ({{count}}) |
+| `mine.tabs.draft` | Brouillons ({{count}}) | مسودات ({{count}}) |
+| `myListing.complete` | Compléter et publier | أكمل وانشر |
+| `myListing.estimated` | {{label}} · estimé ≈ {{price}} | {{label}} · التقدير ≈ {{price}} |
+| `nav.descDash` | Ta recherche en un coup d’œil | بحثك في لمحة |
+| `nav.descFav` | Tes logements gardés de côté | المساكن التي حفظتها |
+| `nav.descMine` | Les logements que tu proposes | المساكن التي تعرضها |
+| `nav.descSearch` | Les logements qui te correspondent | المساكن التي تناسبك |
+| `nav.favoritesCount_one` | {{count}} favori | مفضلة واحدة |
+| `nav.favoritesCount_other` | {{count}} favoris | {{count}} مفضلة |
+| `nav.map` | Carte | الخريطة |
+| `nav.menuTitle` | Menu | القائمة |
+| `nav.publishShort` | + Publier | + نشر |
+| `nav.tabProfile` | Profil | حسابي |
+| `nav.tabs` | Navigation | التنقل |
+| `options.flag.high` | Cher | مرتفع |
+| `options.flag.ok` | Prix normal | سعر عادي |
+| `options.flag.slight` | Un peu cher | مرتفع قليلًا |
+| `priceAnalysis.headline.good` | Ce loyer est plus bas que la normale | هذا الإيجار أقل من المعتاد |
+| `priceAnalysis.headline.high` | Ce loyer est plus cher que la normale | هذا الإيجار أعلى من المعتاد |
+| `priceAnalysis.headline.low` | Ce loyer est très bas, à vérifier | هذا الإيجار منخفض جدًا ويستحق التحقق |
+| `priceAnalysis.headline.ok` | Ce loyer est dans la normale | هذا الإيجار في المعدل العادي |
+| `priceAnalysis.title` | Le prix, en clair | السعر بوضوح |
+| `profilePage.account` | Mon compte | حسابي |
+| `profilePage.email` | Adresse e-mail | البريد الإلكتروني |
+| `score.title` | Pourquoi il te correspond | لماذا يناسبك |
+| `search.budgetMax` | Budget maximum | الميزانية القصوى |
+| `search.chipFurnished` | Meublé | مفروش |
+| `search.countFor_one` | {{count}} logement pour toi | مسكن واحد لك |
+| `search.countFor_other` | {{count}} logements pour toi | {{count}} مسكن لك |
+| `search.fewerFilters` | Moins de filtres | مرشحات أقل |
+| `search.hello` | Bonjour {{name}} | مرحبًا {{name}} |
+| `search.heroTitle` | Trouve un logement qui te correspond, au juste prix. | ابحث عن مسكن يناسبك بالسعر العادل. |
+| `search.hiddenOverBudget_one` | {{count}} logement au-dessus de ton budget ({{price}}) est caché. | مسكن واحد أعلى من ميزانيتك ({{price}}) مخفي. |
+| `search.hiddenOverBudget_other` | {{count}} logements au-dessus de ton budget ({{price}}) sont cachés. | {{count}} مسكن أعلى من ميزانيتك ({{price}}) مخفية. |
+| `search.moreFilters` | Plus de filtres | المزيد من المرشحات |
+| `search.rooms` | Chambres | الغرف |
+| `search.showHidden` | Les afficher | إظهارها |
+| `search.sortLabel` | Trier les résultats | ترتيب النتائج |
+| `search.sortOption` | Trier : {{label}} | الترتيب: {{label}} |
+| `search.submit` | Rechercher | بحث |
+| `search.viewList` | Liste | قائمة |
+| `search.viewMap` | Carte | خريطة |
+| `search.where` | Où ? | أين؟ |

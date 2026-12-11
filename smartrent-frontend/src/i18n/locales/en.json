@@ -12,7 +12,18 @@
     "publish": "Post a listing",
     "profile": "My profile",
     "logout": "Log out",
-    "language": "Language"
+    "language": "Language",
+    "map": "Map",
+    "tabProfile": "Profile",
+    "publishShort": "+ Post",
+    "menuTitle": "Menu",
+    "descSearch": "Homes that fit you",
+    "descFav": "Homes you saved",
+    "descMine": "Homes you list",
+    "descDash": "Your search at a glance",
+    "tabs": "Navigation",
+    "favoritesCount_one": "{{count}} favourite",
+    "favoritesCount_other": "{{count}} favourites"
   },
   "footer": {
     "tagline": "SmartRent · Smart rental assistance platform",
@@ -79,8 +90,9 @@
     "flag": {
       "ok": "Fair price",
       "good": "Good deal",
-      "high": "Above the estimate",
-      "low": "Below the estimate"
+      "high": "Pricey",
+      "low": "Below the estimate",
+      "slight": "A bit pricey"
     },
     "region": {
       "all": "All of Tunisia",
@@ -247,8 +259,8 @@
     "region": "Region",
     "regionPlaceholder": "Choose a governorate",
     "district": "Neighbourhood",
-    "districtHint": "Pick a neighbourhood from the list so that the distance to the home can be calculated.",
-    "districtInvite": "Specify the neighbourhood: the price estimate depends on it a lot, and without it the estimate stays approximate.",
+    "districtHint": "Choose a district from the list so the distance to the home can be calculated.",
+    "districtInvite": "Add the district: the price estimate depends a lot on it, and without it the estimate stays approximate.",
     "address": "Address (optional)",
     "addressPlaceholder": "Street, city",
     "price": "Rent (TND / month)",
@@ -258,7 +270,7 @@
     "rooms": "Rooms",
     "floor": "Floor (0 = ground)",
     "amenities": "Amenities",
-    "amenitiesInvite": "Tick the home’s amenities (furnished, parking, air conditioning, heating, elevator): the price estimate is more reliable and does not compare your rent with a home without amenities.",
+    "amenitiesInvite": "Tick the home’s amenities (furnished, parking, air conditioning, heating, lift): the price estimate is more reliable and does not compare your rent with a home that has none.",
     "description": "Description",
     "descriptionPlaceholder": "Describe the home",
     "cancel": "Cancel",
@@ -277,10 +289,35 @@
       "title": "The title must contain at least 3 characters.",
       "region": "Choose the home’s governorate.",
       "priceMissing": "Enter the monthly rent."
+    },
+    "pageTitle": "Publish a listing",
+    "stepOf": "{{step}} of {{total}}",
+    "back": "Back",
+    "next": "Continue",
+    "recap": "Summary",
+    "chargesHint": "Water, electricity, building fees… If left empty, we estimate 40 DT.",
+    "estimateAfter": "Your rent will be compared with our AI estimate as soon as you save.",
+    "steps": {
+      "where": {
+        "title": "Where is the home?",
+        "text": "Pick the district from the list: the price estimate will be more accurate."
+      },
+      "home": {
+        "title": "The home",
+        "text": "This information is used to estimate a fair price."
+      },
+      "price": {
+        "title": "The rent",
+        "text": "Enter the monthly rent you ask."
+      },
+      "photos": {
+        "title": "The photos",
+        "text": "The first photo is the cover."
+      }
     }
   },
   "priceAnalysis": {
-    "title": "Price analysis",
+    "title": "The price, in plain words",
     "pending": "The estimate is not yet available for this listing.",
     "listingPrice": "Listing price",
     "gap": "Gap",
@@ -297,7 +334,13 @@
       "high": "The asking price is above the estimate for similar homes.",
       "low": "The asking price is well below the estimate. Check the home’s characteristics."
     },
-    "disclaimer": "Indicative estimate provided as a decision aid. It proves neither the quality nor the reliability of a listing."
+    "disclaimer": "Indicative estimate provided as a decision aid. It proves neither the quality nor the reliability of a listing.",
+    "headline": {
+      "ok": "This rent is about normal",
+      "good": "This rent is lower than normal",
+      "high": "This rent is higher than normal",
+      "low": "This rent is very low, worth checking"
+    }
   },
   "listing": {
     "view": "View {{name}}",
@@ -347,10 +390,12 @@
     "confirmYes": "Yes, delete",
     "cancel": "Cancel",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "complete": "Complete and publish",
+    "estimated": "{{label}} · estimated ≈ {{price}}"
   },
   "score": {
-    "title": "How this score is obtained",
+    "title": "Why it suits you",
     "ignoredIntro": "Criteria not scored, with no effect on the score:",
     "footnote": "The score weights the scored criteria according to the priorities in your profile.",
     "capDistance": "Too far from your work or study place: score capped at {{limit}}%",
@@ -382,7 +427,7 @@
     }
   },
   "cost": {
-    "title": "Total monthly cost",
+    "title": "What you will really pay",
     "rent": "Rent",
     "transport": "Transport",
     "transportBy": {
@@ -488,7 +533,7 @@
   },
   "comparer": {
     "rows": {
-      "compat": "Compatibility",
+      "compat": "Matches you at",
       "rent": "Rent",
       "gap": "Gap from the estimate",
       "surface": "Area",
@@ -501,22 +546,23 @@
       "transport": "Estimated transport",
       "unknown": "Unknown",
       "charges": "Estimated charges",
-      "total": "Total monthly cost",
-      "excludingTransport": "{{price}} excluding transport"
+      "total": "Real monthly cost",
+      "excludingTransport": "{{price}} excluding transport",
+      "flag": "The price is…"
     },
     "best": "Best",
     "saved": "Comparison saved",
     "save": "Save this comparison",
     "removeLabel": "Remove {{title}} from the comparison",
     "remove": "Remove",
-    "reading": "Our reading",
+    "reading": "Our take",
     "noStandout": "No home clearly stands out on cost, compatibility, distance or area.",
-    "aid": "A decision aid based on your criteria; estimates remain indicative.",
+    "aid": "A decision aid based on your criteria: estimates remain indicative.",
     "unavailable": "One of the chosen homes is no longer available. Clear the selection, then choose others.",
     "clear": "Clear selection",
     "titleMany": "Compare {{count}} homes",
     "title": "Compare homes",
-    "highlight": "The best value of each row is highlighted in green.",
+    "highlight": "The best of each row is in green.",
     "add": "+ Add a home",
     "emptyOne": "Add a second home",
     "emptyNone": "No homes to compare",
@@ -533,20 +579,19 @@
     "busy": "Please wait…"
   },
   "login": {
+    "google": "Continue with Google",
+    "or": "or with your email",
     "benefits": {
       "ranked": "Recommendations ranked by compatibility",
-      "hiddenOverBudget_one": "{{count}} home above your budget ({{price}}) is hidden.",
-      "hiddenOverBudget_other": "{{count}} homes above your budget ({{price}}) are hidden.",
-      "showHidden": "Show them",
       "estimate": "Estimated price compared with the listing price",
       "cost": "Total monthly cost including transport",
       "compare": "Comparison of several homes"
     },
     "nameRequired": "Enter your full name.",
     "created": "Account created. Check your inbox to confirm your address, then sign in.",
-    "resetSent": "A reset email has been sent to you.",
-    "welcome": "Welcome to SmartRent",
-    "intro": "Access your recommendations and your favourites.",
+    "resetSent": "Email sent. Check your inbox, and your spam folder too.",
+    "welcome": "Welcome back!",
+    "intro": "Sign in to find your homes again.",
     "tabLogin": "Sign in",
     "tabSignup": "Sign up",
     "fullName": "Full name",
@@ -557,9 +602,19 @@
     "submitLogin": "Sign in",
     "submitSignup": "Create my account",
     "forgot": "Forgot your password?",
-    "reset": "Reset",
     "next": "Next step: set up your search profile.",
-    "asideTitle": "A faster, clearer, fairer search."
+    "welcomeSignup": "Create your account",
+    "introSignup": "A few seconds for recommendations made for you.",
+    "badge": "Renting in Tunisia, helped by AI",
+    "headline": "The right home, at the right price.",
+    "headlineText": "Every listing is compared with the market. You see right away if the price is fair and if the home fits your daily life.",
+    "secure": "Secure sign-in. Your data stays private.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "resetTitle": "Forgot your password?",
+    "resetIntro": "No worries. Enter your email address and we’ll send you a link to choose a new one.",
+    "sendLink": "Send the link",
+    "remember": "Remembered it?"
   },
   "newPassword": {
     "tooShort": "The password must contain at least {{count}} characters.",
@@ -610,8 +665,8 @@
     "full": "Comparison is limited to {{count}} homes. Remove one first."
   },
   "profilePage": {
-    "title": "My search profile",
-    "subtitle": "The more precise it is, the more relevant your recommendations.",
+    "title": "My profile",
+    "subtitle": "This information is used to work out how well each home matches you.",
     "place": "Place of study or work",
     "noPlace": "No place chosen",
     "placeHelp": "Used to calculate the distance and transport cost.",
@@ -634,14 +689,19 @@
     "saving": "Saving…",
     "saveAndSearch": "Save and see my homes",
     "save": "Save",
-    "note": "You can edit this profile at any time.",
+    "note": "You can change this profile at any time.",
     "outOf10": "{{value}} / 10",
-    "summaryLine": "{{label}}: "
+    "summaryLine": "{{label}}: ",
+    "account": "My account",
+    "email": "Email address"
   },
   "search": {
     "title": "Homes recommended for you",
     "around": "Around {{place}}",
     "ranked": "ranked according to your profile",
+    "hiddenOverBudget_one": "{{count}} home above your budget ({{price}}) is hidden.",
+    "hiddenOverBudget_other": "{{count}} homes above your budget ({{price}}) are hidden.",
+    "showHidden": "Show them",
     "loading": "Loading…",
     "more": "See more homes",
     "filters": "Filters",
@@ -656,7 +716,22 @@
     "editProfile": "Edit my profile",
     "showMap": "Show the map",
     "hideMap": "Hide the map",
-    "map": "Map"
+    "map": "Map",
+    "hello": "Hello {{name}}",
+    "heroTitle": "Find a home that fits you, at the right price.",
+    "where": "Where?",
+    "budgetMax": "Maximum budget",
+    "rooms": "Bedrooms",
+    "submit": "Search",
+    "moreFilters": "More filters",
+    "fewerFilters": "Fewer filters",
+    "countFor_one": "{{count}} home for you",
+    "countFor_other": "{{count}} homes for you",
+    "viewList": "List",
+    "viewMap": "Map",
+    "sortOption": "Sort: {{label}}",
+    "sortLabel": "Sort results",
+    "chipFurnished": "Furnished"
   },
   "detail": {
     "approx": "approximate position (district centre)",
@@ -701,15 +776,15 @@
     "margin": "Margin on your budget",
     "budgetScale": "Budget {{price}}",
     "chartTitle": "Average rents by district",
-    "chartHint": "Online listings ({{region}}), compared with your budget of {{budget}}.",
+    "chartHint": "Listings online ({{region}}), compared with your budget of {{budget}}.",
     "noDistricts": "No listing with a district in this region for now.",
     "recommended": "Recommendations",
-    "noRecommended": "No listing matches your profile strongly yet.",
+    "noRecommended": "No listing strongly matches your profile yet.",
     "seeAll": "See all homes",
     "activity": "Recent activity",
     "noActivity": "Your views, favourites and comparisons will appear here.",
     "hello": "Hello {{name}}",
-    "subtitle": "Here is where your search stands.",
+    "subtitle": "Your search at a glance.",
     "act": {
       "favorite": "You added “{{name}}” to your favourites",
       "view": "You viewed “{{name}}”",
@@ -728,10 +803,22 @@
     "deleted": "Listing deleted.",
     "listTitle": "My listings ({{count}})",
     "emptyTitle": "No listings",
-    "emptyText": "Add your first listing with the form.",
+    "emptyText": "Add your first listing: it will appear here.",
     "edit": "Edit listing",
     "add": "Add a listing",
     "title": "My listings",
-    "subtitle": "Publish, edit or remove your listings."
+    "subtitle": "The homes you offer for rent.",
+    "new": "New listing",
+    "tabs": {
+      "all": "All ({{count}})",
+      "active": "Online ({{count}})",
+      "draft": "Drafts ({{count}})",
+      "archived": "Withdrawn ({{count}})"
+    }
+  },
+  "match": {
+    "high": "Great match",
+    "mid": "Good match",
+    "low": "Weak match"
   }
 }
