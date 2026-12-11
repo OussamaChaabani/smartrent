@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import FavoriteCard from '../components/FavoriteCard'
+import ListingCard from '../components/ListingCard'
 import LocationNotice from '../components/LocationNotice'
 import PageLayout from '../components/PageLayout'
 import { AsyncContent, EmptyState } from '../components/states'
@@ -67,14 +67,15 @@ export default function Favoris() {
       >
         {() => (
           <div className="favorites__grid">
-            {listings.map((listing, i) => (
-              <FavoriteCard
+            {listings.map((listing) => (
+              <ListingCard
                 key={listing.id}
                 listing={listing}
                 context={context}
-                tone={i}
-                busy={favorites.isPending(listing.id)}
-                onRemove={() => favorites.toggle(listing)}
+                from="/favoris"
+                favorite
+                favoriteBusy={favorites.isPending(listing.id)}
+                onToggleFavorite={() => favorites.toggle(listing)}
                 compared={selection.includes(listing.id)}
                 onToggleCompare={() => selection.toggle(listing.id)}
               />
