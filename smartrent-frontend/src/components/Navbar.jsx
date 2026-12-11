@@ -61,8 +61,8 @@ export default function Navbar({ active = '' }) {
           <Link to="/" state={state} className="navbar__brand"><Logo /></Link>
           <div className="navbar__spacer" />
           <LanguageSwitcher />
-          <Link to="/login" state={state} className="btn2">{t('nav.login')}</Link>
-          <Link to="/login?mode=signup" state={state} className="btn1">{t('nav.signup')}</Link>
+          <Link to="/login" state={state} className="btn2 navbar__guest-login">{t('nav.login')}</Link>
+          <Link to="/login?mode=signup" state={state} className="btn1 navbar__guest-login">{t('nav.signup')}</Link>
         </div>
       </header>
     )

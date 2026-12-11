@@ -26,6 +26,7 @@ export default function Login() {
   const [error, setError] = useState('')
   const [info, setInfo] = useState('')
   const [busy, setBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   // L'onglet actif vient de l'URL (?mode=signup)
   const mode = params.get('mode') === 'signup' ? 'signup' : 'login'
@@ -101,11 +102,22 @@ export default function Login() {
 
   return (
     <PageLayout width="full" className="pg-login" mainClassName="login">
+      <aside className="login__aside">
+        <div className="login__aside-content">
+          <span className="login__badge">● {t('login.badge')}</span>
+          <h2>{t('login.headline')}</h2>
+          <p>{t('login.headlineText')}</p>
+          <div className="login__benefits">
+            {benefits().map((benefit) => <span key={benefit}><span className="login__tick" aria-hidden="true">✓</span>{benefit}</span>)}
+          </div>
+        </div>
+      </aside>
+
       <section className="login__form-side">
         <div className="login__content">
           <div>
-            <h1 className="ui-title login__title">{t('login.welcome')}</h1>
-            <p className="ui-text">{t('login.intro')}</p>
+            <h1 className="ui-title login__title">{isLogin ? t('login.welcome') : t('login.welcomeSignup')}</h1>
+            <p className="ui-text">{isLogin ? t('login.intro') : t('login.introSignup')}</p>
           </div>
 
           <div className="login__tabs" role="tablist">
@@ -137,37 +149,35 @@ export default function Login() {
             </div>
             <div className="ui-field">
               <label htmlFor="mdp" className="ui-label">{t('login.password')}</label>
-              <input id="mdp" className="ui-input" type="password" autoComplete={isLogin ? 'current-password' : 'new-password'} required minLength={MIN_PASSWORD_LENGTH} value={form.password} onChange={set('password')} />
+              <div className="login__password">
+                <input id="mdp" className="ui-input" type={showPassword ? 'text' : 'password'} autoComplete={isLogin ? 'current-password' : 'new-password'} required minLength={MIN_PASSWORD_LENGTH} value={form.password} onChange={set('password')} />
+                <button type="button" className="login__eye" aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
+                    {showPassword && <path d="M4 4l16 16" />}
+                  </svg>
+                </button>
+              </div>
               {isSignup && <span className="ui-hint">{t('login.minChars', { count: MIN_PASSWORD_LENGTH })}</span>}
             </div>
 
             {shownError && <p role="alert" className="ui-alert ui-alert--error">{shownError}</p>}
             {info && <p role="status" className="ui-alert ui-alert--success">{info}</p>}
 
-            <button type="submit" className="ui-btn ui-btn--primary" disabled={busy}>
+            {isLogin && (
+              <div className="login__forgot">
+                <button type="button" className="ui-link-button" onClick={onReset}>{t('login.forgot')} {t('login.reset')}</button>
+              </div>
+            )}
+
+            <button type="submit" className="ui-btn ui-btn--primary login__submit" disabled={busy}>
               {busy ? t('common.busy') : isLogin ? t('login.submitLogin') : t('login.submitSignup')}
             </button>
 
-            {isLogin ? (
-              <span className="login__note">
-                {t('login.forgot')}{' '}
-                <button type="button" className="ui-link-button" onClick={onReset}>{t('login.reset')}</button>
-              </span>
-            ) : (
-              <span className="login__note">{t('login.next')}</span>
-            )}
+            <span className="login__note">{isLogin ? t('login.secure') : t('login.next')}</span>
           </form>
         </div>
       </section>
-
-      <aside className="login__aside">
-        <div className="login__aside-content">
-          <h2>{t('login.asideTitle')}</h2>
-          <div className="login__benefits">
-            {benefits().map((benefit) => <span key={benefit}>✓ {benefit}</span>)}
-          </div>
-        </div>
-      </aside>
     </PageLayout>
   )
 }

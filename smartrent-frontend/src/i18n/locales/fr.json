@@ -543,18 +543,18 @@
   },
   "login": {
     "google": "Continuer avec Google",
-    "or": "ou",
+    "or": "ou avec ton e-mail",
     "benefits": {
       "ranked": "Recommandations classées par compatibilité",
       "estimate": "Prix estimé comparé au prix de l’annonce",
       "cost": "Coût mensuel global avec le transport",
       "compare": "Comparaison de plusieurs logements"
     },
-    "nameRequired": "Indiquez votre nom complet.",
-    "created": "Compte créé. Vérifiez votre boîte mail pour confirmer votre adresse, puis connectez-vous.",
-    "resetSent": "Un e-mail de réinitialisation vous a été envoyé.",
-    "welcome": "Bienvenue sur SmartRent",
-    "intro": "Accédez à vos recommandations et à vos favoris.",
+    "nameRequired": "Indique ton nom complet.",
+    "created": "Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.",
+    "resetSent": "Un e-mail de réinitialisation t’a été envoyé.",
+    "welcome": "Bon retour !",
+    "intro": "Connecte-toi pour retrouver tes logements.",
     "tabLogin": "Connexion",
     "tabSignup": "Inscription",
     "fullName": "Nom complet",
@@ -566,8 +566,15 @@
     "submitSignup": "Créer mon compte",
     "forgot": "Mot de passe oublié ?",
     "reset": "Réinitialiser",
-    "next": "Étape suivante : définir votre profil de recherche.",
-    "asideTitle": "Une recherche plus rapide, plus claire, plus juste."
+    "next": "Étape suivante : définir ton profil de recherche.",
+    "welcomeSignup": "Crée ton compte",
+    "introSignup": "Quelques secondes pour des recommandations faites pour toi.",
+    "badge": "Location en Tunisie, aidée par l’IA",
+    "headline": "Le bon logement, au juste prix.",
+    "headlineText": "Chaque annonce est comparée au marché. Tu vois tout de suite si le prix est juste et si le logement colle à ton quotidien.",
+    "secure": "Connexion sécurisée. Tes données restent privées.",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "newPassword": {
     "tooShort": "Le mot de passe doit contenir au moins {{count}} caractères.",

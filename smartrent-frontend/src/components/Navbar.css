@@ -258,7 +258,15 @@
   .navbar .btn2 {
     padding-inline: var(--space-3);
   }
-  .navbar__guest-text {
+  .navbar__guest-text,
+  .navbar .navbar__guest-login {
     display: none;
+  }
+  .navbar .btn1 {
+    white-space: nowrap;
+  }
+  .navbar__inner > .language-switcher {
+    max-width: 110px;
+    padding-inline: 8px;
   }
 }

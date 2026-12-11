@@ -53,33 +53,126 @@
   text-align: center;
 }
 .pg-login .login__aside {
+  position: relative;
   display: flex;
-  flex: 1 1 420px;
+  flex: 1 1 560px;
   align-items: center;
+  overflow: hidden;
   box-sizing: border-box;
-  padding: var(--space-7);
+  padding: var(--space-7) 56px;
   background: var(--color-primary-dark);
   color: #fff;
 }
+.pg-login .login__aside::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  content: '';
+}
 .pg-login .login__aside-content {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  max-width: 440px;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 520px;
+}
+.pg-login .login__badge {
+  padding: 6px 12px;
+  border: 1px solid rgba(120, 155, 240, 0.4);
+  border-radius: 999px;
+  background: rgba(36, 89, 224, 0.22);
+  color: #c9d8ff;
+  font-size: 13px;
+  font-weight: 700;
 }
 .pg-login .login__aside h2 {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 34px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.pg-login .login__aside p {
+  margin: 0;
+  color: #b9c6de;
+  font-size: 17px;
+  line-height: 1.6;
 }
 .pg-login .login__benefits {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  margin-block-start: 12px;
   color: var(--color-on-dark);
-  font-size: 17px;
+  font-size: 16px;
+}
+.pg-login .login__benefits > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pg-login .login__tick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(127, 162, 255, 0.2);
+  color: #7fa2ff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.pg-login .login__password {
+  position: relative;
+}
+.pg-login .login__password .ui-input {
+  padding-inline-end: 52px;
+}
+.pg-login .login__eye {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.pg-login .login__forgot {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 14px;
+}
+.pg-login .login__submit {
+  min-height: 54px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(36, 89, 224, 0.28);
+}
+.pg-login .ui-input {
+  min-height: 52px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 14px;
+}
+.pg-login .ui-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+  outline: none;
+}
+.pg-login .login__title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 /* Tablette et téléphone : le formulaire commence sous la barre, sans centrage vertical */
@@ -95,9 +188,12 @@
     padding-block: var(--space-6);
   }
   .pg-login .login__aside {
-    flex: 1 0 auto;
-    align-items: flex-start;
-    justify-content: center;
+    flex: none;
+    order: 2;
+    padding: var(--space-6) var(--page-gutter);
+  }
+  .pg-login .login__aside h2 {
+    font-size: 34px;
   }
 }
 @media (max-width: 639.98px) {
