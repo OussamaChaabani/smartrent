@@ -90,8 +90,9 @@
     "flag": {
       "ok": "Fair price",
       "good": "Good deal",
-      "high": "A bit pricey",
-      "low": "Below the estimate"
+      "high": "Pricey",
+      "low": "Below the estimate",
+      "slight": "A bit pricey"
     },
     "region": {
       "all": "All of Tunisia",

@@ -90,8 +90,9 @@
     "flag": {
       "ok": "Prix normal",
       "good": "Bonne affaire",
-      "high": "Un peu cher",
-      "low": "En dessous de l’estimation"
+      "high": "Cher",
+      "low": "En dessous de l’estimation",
+      "slight": "Un peu cher"
     },
     "region": {
       "all": "Toute la Tunisie",

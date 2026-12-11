@@ -40,7 +40,7 @@ function ListingDetail({ listing, context }) {
   return (
     <div className="detail__columns">
       <div className="detail__content">
-        <section>
+        <section className="detail__head">
           <h1 className="ui-title detail__title">{joinFacts(listing.title, listing.district)}</h1>
           <p className="ui-text detail__subtitle">
             {joinFacts([listing.district, listing.region].filter(Boolean).join(', '), publishedText(listing.published_days_ago))}
@@ -48,7 +48,7 @@ function ListingDetail({ listing, context }) {
           <AmenityPills items={pills} />
         </section>
 
-        <PhotoGallery photos={listing.photos} />
+        <div className="detail__photos"><PhotoGallery photos={listing.photos} /></div>
 
         {!context.has_location && <LocationNotice />}
 
