@@ -88,7 +88,7 @@
     "flag": {
       "ok": "Fair price",
       "good": "Good deal",
-      "high": "Above the estimate",
+      "high": "A bit pricey",
       "low": "Below the estimate"
     },
     "region": {
@@ -677,7 +677,22 @@
     "editProfile": "Edit my profile",
     "showMap": "Show the map",
     "hideMap": "Hide the map",
-    "map": "Map"
+    "map": "Map",
+    "hello": "Hello {{name}}",
+    "heroTitle": "Find a home that fits you, at the right price.",
+    "where": "Where?",
+    "budgetMax": "Maximum budget",
+    "rooms": "Bedrooms",
+    "submit": "Search",
+    "moreFilters": "More filters",
+    "fewerFilters": "Fewer filters",
+    "countFor_one": "{{count}} home for you",
+    "countFor_other": "{{count}} homes for you",
+    "viewList": "List",
+    "viewMap": "Map",
+    "sortOption": "Sort: {{label}}",
+    "sortLabel": "Sort results",
+    "chipFurnished": "Furnished"
   },
   "detail": {
     "approx": "approximate position (district centre)",
@@ -754,5 +769,10 @@
     "add": "Add a listing",
     "title": "My listings",
     "subtitle": "Publish, edit or remove your listings."
+  },
+  "match": {
+    "high": "Great match",
+    "mid": "Good match",
+    "low": "Weak match"
   }
 }

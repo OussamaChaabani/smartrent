@@ -86,9 +86,9 @@
       "archived": "Archivée"
     },
     "flag": {
-      "ok": "Prix cohérent",
+      "ok": "Prix normal",
       "good": "Bonne affaire",
-      "high": "Au-dessus de l’estimation",
+      "high": "Un peu cher",
       "low": "En dessous de l’estimation"
     },
     "region": {
@@ -677,7 +677,22 @@
     "editProfile": "Modifier mon profil",
     "showMap": "Afficher la carte",
     "hideMap": "Masquer la carte",
-    "map": "Carte"
+    "map": "Carte",
+    "hello": "Bonjour {{name}}",
+    "heroTitle": "Trouve un logement qui te correspond, au juste prix.",
+    "where": "Où ?",
+    "budgetMax": "Budget maximum",
+    "rooms": "Chambres",
+    "submit": "Rechercher",
+    "moreFilters": "Plus de filtres",
+    "fewerFilters": "Moins de filtres",
+    "countFor_one": "{{count}} logement pour toi",
+    "countFor_other": "{{count}} logements pour toi",
+    "viewList": "Liste",
+    "viewMap": "Carte",
+    "sortOption": "Trier : {{label}}",
+    "sortLabel": "Trier les résultats",
+    "chipFurnished": "Meublé"
   },
   "detail": {
     "approx": "position approximative (centre du quartier)",
@@ -754,5 +769,10 @@
     "add": "Ajouter une annonce",
     "title": "Mes annonces",
     "subtitle": "Publiez, modifiez ou retirez vos annonces."
+  },
+  "match": {
+    "high": "Très adapté",
+    "mid": "Adapté",
+    "low": "Peu adapté"
   }
 }
