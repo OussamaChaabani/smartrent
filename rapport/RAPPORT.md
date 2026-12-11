@@ -121,7 +121,7 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
 
 ## 6. Fonctionnalités
 
-- **Compte** : inscription, connexion, mot de passe oublié, profil (budget, lieu, préférences, poids).
+- **Compte** : inscription, connexion par e-mail ou avec Google, mot de passe oublié, profil (budget, lieu, préférences, poids).
 - **Recherche** : filtres (région, loyer, distance, surface, chambres, meublé, équipements), tri, « Voir plus », filtres conservés dans l'adresse.
 - **Carte** (Leaflet + OpenStreetMap, attribution affichée) : un repère par annonce avec son loyer ; les annonces d'un même quartier sont
   regroupées en un repère numéroté ; le lieu de la personne est un repère bleu.
@@ -140,6 +140,13 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
 ## 7. Sécurité et vie privée
 
 - **Authentification Supabase** ; l'API vérifie le jeton JWT à chaque requête.
+- **Connexion avec Google** (OAuth 2.0 géré par Supabase Auth) : le bouton « Continuer avec Google » envoie vers Google, qui renvoie vers Supabase ;
+  Supabase crée ou retrouve le compte puis renvoie vers l'application avec une session, identique à celle d'une connexion par e-mail (même profil créé
+  par le même déclencheur, même vérification du jeton par l'API). Le secret du client OAuth n'est que dans la configuration Supabase, jamais dans le frontend ni dans Git ;
+  les adresses de retour autorisées sont celles de Vercel (production et aperçu) et de Supabase. **Limites du mode Test** : l'application Google Cloud est de type
+  « Externe » en mode Test, donc seuls les utilisateurs de test déclarés peuvent se connecter (les autres reçoivent une erreur de Google), et l'écran de consentement
+  indique que l'application n'est pas vérifiée. Ouvrir la connexion à tous demande de passer l'application en production (page de consentement complète, adresses
+  de politique de confidentialité, vérification éventuelle par Google) ; ce n'est pas prévu pour le rendu. La connexion par e-mail reste disponible pour tout le monde.
 - **RLS activé sur toutes les tables** : les requêtes passent avec le jeton de la personne. Un propriétaire ne peut pas écrire
   `estimated_price`, `price_flag`, `source` (droits par colonne) ; une estimation redevient vide si le loyer ou le logement change.
 - **La clé secrète Supabase** n'est utilisée que par le serveur pour enregistrer les estimations ; elle n'est jamais dans le frontend ni dans Git.
