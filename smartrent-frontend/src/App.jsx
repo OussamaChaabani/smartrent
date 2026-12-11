@@ -10,6 +10,7 @@ import Comparer from './pages/Comparer'
 import Favoris from './pages/Favoris'
 import Dashboard from './pages/Dashboard'
 import MesAnnonces from './pages/MesAnnonces'
+import Publier from './pages/Publier'
 import NotFound from './pages/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -54,6 +55,8 @@ function AppRoutes() {
           <Route path="/favoris" element={<Favoris />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/mes-annonces" element={<MesAnnonces />} />
+          <Route path="/publier" element={<Publier />} />
+          <Route path="/publier/:id" element={<Publier />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

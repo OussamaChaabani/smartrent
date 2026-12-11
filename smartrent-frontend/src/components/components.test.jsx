@@ -49,19 +49,26 @@ describe('ListingForm', () => {
   const places = [{ id: 1, type: 'quartier', region: 'Tunis', name: 'La Marsa' }]
   const setup = () => render(<ListingForm region="Tunis" places={places} onSubmit={async () => {}} />)
 
+  const next = () => fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
+
   it('invite à préciser le quartier et à cocher les équipements, puis cesse quand c’est fait', () => {
     setup()
-    expect(screen.getByText(/Précisez le quartier/)).toBeTruthy()
-    expect(screen.getByText(/Cochez les équipements du logement/)).toBeTruthy()
+    expect(screen.getByText(/Précise le quartier/)).toBeTruthy()
 
     fireEvent.change(screen.getByLabelText('Quartier'), { target: { value: 'La Marsa' } })
-    expect(screen.queryByText(/Précisez le quartier/)).toBeNull()
+    expect(screen.queryByText(/Précise le quartier/)).toBeNull()
+    next()
+    expect(screen.getByText(/Coche les équipements du logement/)).toBeTruthy()
     fireEvent.click(screen.getByText('Meublé'))
-    expect(screen.queryByText(/Cochez les équipements du logement/)).toBeNull()
+    expect(screen.queryByText(/Coche les équipements du logement/)).toBeNull()
   })
 
   it('refuse une annonce sans titre et affiche l’erreur', async () => {
     setup()
+    next()
+    next()
+    next()
+    expect(screen.getByText('4 sur 4')).toBeTruthy()
     fireEvent.click(screen.getByText('Publier l’annonce'))
     expect((await screen.findByRole('alert')).textContent).toMatch(/titre/i)
   })
@@ -106,6 +113,7 @@ describe('photos', () => {
 
   it('le formulaire propose d’ajouter des photos', () => {
     render(<ListingForm region="Tunis" places={[]} onSubmit={async () => {}} />)
+    for (let i = 0; i < 3; i += 1) fireEvent.click(screen.getByRole('button', { name: 'Continuer' }))
     expect(screen.getByText(/Photos \(0\/10\)/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Ajouter des photos' })).toBeTruthy()
   })

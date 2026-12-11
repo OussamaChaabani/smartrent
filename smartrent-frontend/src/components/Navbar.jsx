@@ -94,7 +94,7 @@ export default function Navbar({ active = '' }) {
         </button>
         <div className="navbar__spacer" />
         <span className="navbar__lang navbar__lang--bar"><LanguageSwitcher /></span>
-        <Link to="/mes-annonces" className="navbar__publish">{t('nav.publishShort')}</Link>
+        <Link to="/publier" className="navbar__publish">{t('nav.publishShort')}</Link>
         <Link to="/profil" className={active === 'profile' ? 'navbar__avatar navbar__avatar--on' : 'navbar__avatar'} aria-label={t('nav.profile')} title={displayName}>
           {initialsOf(displayName)}
         </Link>
@@ -117,7 +117,7 @@ export default function Navbar({ active = '' }) {
             ))}
             <div className="navbar__rule" />
             <span className="navbar__lang navbar__lang--panel"><LanguageSwitcher /></span>
-            <Link to="/mes-annonces" onClick={close} className="navbar__panel-publish">+ {t('nav.publish')}</Link>
+            <Link to="/publier" onClick={close} className="navbar__panel-publish">+ {t('nav.publish')}</Link>
             <button type="button" className="navbar__logout" onClick={logout}>{t('nav.logout')}</button>
           </nav>
         </div>

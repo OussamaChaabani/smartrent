@@ -2,21 +2,69 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--space-3) 18px;
   padding: var(--space-4);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+.my-listing--draft {
+  border-style: dashed;
+}
+.my-listing .my-listing__photo {
+  flex: none;
+  width: 140px;
+  height: 100px;
   border-radius: var(--radius-lg);
 }
-.my-listing--editing {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px var(--color-primary);
+.my-listing__main {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
-.my-listing__view {
-  display: inline-flex;
+.my-listing__badges {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: var(--control-height);
+  gap: var(--space-2);
+}
+.my-listing .my-listing__title {
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.my-listing__facts {
+  color: var(--color-text-muted);
   font-size: 14px;
+}
+.my-listing__price {
+  flex: 0 1 220px;
+}
+.my-listing__rent {
+  margin: 0;
+  font-size: 22px;
+}
+.my-listing__rent span {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.my-listing__note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.my-listing__note--success {
+  color: var(--color-success-text);
+}
+.my-listing__note--normal {
+  color: var(--color-text-muted);
+}
+.my-listing__note--warning {
+  color: var(--color-warning-text);
 }
 .my-listing__question {
   font-size: 14px;
@@ -29,41 +77,31 @@
 .my-listing > .my-listing__error {
   flex-basis: 100%;
 }
-.my-listing__title {
-  font-weight: 600;
-}
-.my-listing__facts {
-  color: var(--color-text-muted);
-  font-size: 14px;
-}
 .my-listing__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
-.my-listing__status {
-  padding-block: var(--space-1);
-  padding-inline: 10px;
-  border-radius: var(--radius-pill);
+.my-listing .my-listing__actions a.ui-btn--primary {
+  color: #fff;
+}
+.my-listing .my-listing__actions a.ui-btn--secondary {
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 @media (max-width: 639.98px) {
-  .my-listing > div,
+  .my-listing .my-listing__photo {
+    width: 100%;
+    height: 140px;
+  }
+  .my-listing__main,
+  .my-listing__price,
   .my-listing__actions {
     flex: 1 1 100%;
   }
-  .my-listing__question {
-    order: 2;
-    flex-basis: 100%;
-  }
-  .my-listing__actions::before {
-    content: '';
-    order: 1;
-    flex-basis: 100%;
-  }
   .my-listing__actions .ui-btn {
-    order: 2;
     flex: 1;
   }
 }

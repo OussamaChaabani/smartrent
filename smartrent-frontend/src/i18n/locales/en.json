@@ -259,8 +259,8 @@
     "region": "Region",
     "regionPlaceholder": "Choose a governorate",
     "district": "Neighbourhood",
-    "districtHint": "Pick a neighbourhood from the list so that the distance to the home can be calculated.",
-    "districtInvite": "Specify the neighbourhood: the price estimate depends on it a lot, and without it the estimate stays approximate.",
+    "districtHint": "Choose a district from the list so the distance to the home can be calculated.",
+    "districtInvite": "Add the district: the price estimate depends a lot on it, and without it the estimate stays approximate.",
     "address": "Address (optional)",
     "addressPlaceholder": "Street, city",
     "price": "Rent (TND / month)",
@@ -270,7 +270,7 @@
     "rooms": "Rooms",
     "floor": "Floor (0 = ground)",
     "amenities": "Amenities",
-    "amenitiesInvite": "Tick the home’s amenities (furnished, parking, air conditioning, heating, elevator): the price estimate is more reliable and does not compare your rent with a home without amenities.",
+    "amenitiesInvite": "Tick the home’s amenities (furnished, parking, air conditioning, heating, lift): the price estimate is more reliable and does not compare your rent with a home that has none.",
     "description": "Description",
     "descriptionPlaceholder": "Describe the home",
     "cancel": "Cancel",
@@ -289,6 +289,31 @@
       "title": "The title must contain at least 3 characters.",
       "region": "Choose the home’s governorate.",
       "priceMissing": "Enter the monthly rent."
+    },
+    "pageTitle": "Publish a listing",
+    "stepOf": "{{step}} of {{total}}",
+    "back": "Back",
+    "next": "Continue",
+    "recap": "Summary",
+    "chargesHint": "Water, electricity, building fees… If left empty, we estimate 40 DT.",
+    "estimateAfter": "Your rent will be compared with our AI estimate as soon as you save.",
+    "steps": {
+      "where": {
+        "title": "Where is the home?",
+        "text": "Pick the district from the list: the price estimate will be more accurate."
+      },
+      "home": {
+        "title": "The home",
+        "text": "This information is used to estimate a fair price."
+      },
+      "price": {
+        "title": "The rent",
+        "text": "Enter the monthly rent you ask."
+      },
+      "photos": {
+        "title": "The photos",
+        "text": "The first photo is the cover."
+      }
     }
   },
   "priceAnalysis": {
@@ -365,7 +390,9 @@
     "confirmYes": "Yes, delete",
     "cancel": "Cancel",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "complete": "Complete and publish",
+    "estimated": "{{label}} · estimated ≈ {{price}}"
   },
   "score": {
     "title": "Why it suits you",
@@ -774,11 +801,18 @@
     "deleted": "Listing deleted.",
     "listTitle": "My listings ({{count}})",
     "emptyTitle": "No listings",
-    "emptyText": "Add your first listing with the form.",
+    "emptyText": "Add your first listing: it will appear here.",
     "edit": "Edit listing",
     "add": "Add a listing",
     "title": "My listings",
-    "subtitle": "Publish, edit or remove your listings."
+    "subtitle": "The homes you offer for rent.",
+    "new": "New listing",
+    "tabs": {
+      "all": "All ({{count}})",
+      "active": "Online ({{count}})",
+      "draft": "Drafts ({{count}})",
+      "archived": "Withdrawn ({{count}})"
+    }
   },
   "match": {
     "high": "Great match",

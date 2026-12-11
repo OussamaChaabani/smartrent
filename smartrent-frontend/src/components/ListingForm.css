@@ -47,3 +47,76 @@
 .listing-form .listing-form__estimate {
   margin: 0;
 }
+
+/* Parcours en 4 étapes */
+.listing-form__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.listing-form__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.listing-form__heading {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+}
+.listing-form__count {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.listing-form__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 22px;
+  cursor: pointer;
+}
+.listing-form__progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.listing-form__progress span {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-border);
+}
+.listing-form__progress .is-done {
+  background: var(--color-primary);
+}
+.listing-form .listing-form__title {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-title);
+  font-size: var(--title-size-lg);
+  font-weight: 800;
+}
+.listing-form .listing-form__lead {
+  margin: 0;
+}
+.listing-form__recap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+}
+.listing-form__recap-title {
+  margin: 0;
+  font-weight: 700;
+}
+.listing-form__recap-facts {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}

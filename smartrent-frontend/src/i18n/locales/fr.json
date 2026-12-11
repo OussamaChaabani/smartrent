@@ -259,8 +259,8 @@
     "region": "Région",
     "regionPlaceholder": "Choisir un gouvernorat",
     "district": "Quartier",
-    "districtHint": "Choisissez un quartier proposé dans la liste pour que la distance au logement puisse être calculée.",
-    "districtInvite": "Précisez le quartier : l’estimation du prix en dépend beaucoup, et sans lui elle reste approximative.",
+    "districtHint": "Choisis un quartier proposé dans la liste pour que la distance au logement puisse être calculée.",
+    "districtInvite": "Précise le quartier : l’estimation du prix en dépend beaucoup, et sans lui elle reste approximative.",
     "address": "Adresse (facultative)",
     "addressPlaceholder": "Rue, ville",
     "price": "Loyer (DT / mois)",
@@ -270,16 +270,16 @@
     "rooms": "Pièces",
     "floor": "Étage (0 = RDC)",
     "amenities": "Équipements",
-    "amenitiesInvite": "Cochez les équipements du logement (meublé, parking, climatisation, chauffage, ascenseur) : l’estimation du prix est plus fiable et ne compare pas votre loyer à un logement sans équipement.",
+    "amenitiesInvite": "Coche les équipements du logement (meublé, parking, climatisation, chauffage, ascenseur) : l’estimation du prix est plus fiable et ne compare pas ton loyer à un logement sans équipement.",
     "description": "Description",
-    "descriptionPlaceholder": "Décrivez le logement",
+    "descriptionPlaceholder": "Décris le logement",
     "cancel": "Annuler",
     "publish": "Publier l’annonce",
     "saveDraft": "Enregistrer en brouillon",
     "save": "Enregistrer les modifications",
     "withdraw": "Retirer de la recherche",
     "estimatePending": "Estimation du prix : elle sera calculée à l’enregistrement.",
-    "estimateRecalc": "Elle est recalculée quand vous enregistrez des modifications.",
+    "estimateRecalc": "Elle est recalculée quand tu enregistres des modifications.",
     "errors": {
       "price": "Le loyer doit être un montant entier en dinars.",
       "surface": "La superficie doit être un nombre entier de m².",
@@ -287,8 +287,33 @@
       "floor": "L’étage doit être un nombre entier (0 pour le rez-de-chaussée).",
       "charges_est": "Les charges doivent être un montant entier en dinars.",
       "title": "Le titre doit contenir au moins 3 caractères.",
-      "region": "Choisissez le gouvernorat du logement.",
-      "priceMissing": "Indiquez le loyer mensuel."
+      "region": "Choisis le gouvernorat du logement.",
+      "priceMissing": "Indique le loyer mensuel."
+    },
+    "pageTitle": "Publier une annonce",
+    "stepOf": "{{step}} sur {{total}}",
+    "back": "Retour",
+    "next": "Continuer",
+    "recap": "Récapitulatif",
+    "chargesHint": "Eau, électricité, syndic… Si tu laisses vide, on estime 40 DT.",
+    "estimateAfter": "Ton loyer sera comparé à l’estimation de notre IA dès l’enregistrement.",
+    "steps": {
+      "where": {
+        "title": "Où se trouve le logement ?",
+        "text": "Choisis le quartier dans la liste : l’estimation du prix sera plus juste."
+      },
+      "home": {
+        "title": "Le logement",
+        "text": "Ces infos servent à estimer le bon prix."
+      },
+      "price": {
+        "title": "Le loyer",
+        "text": "Indique le loyer demandé par mois."
+      },
+      "photos": {
+        "title": "Les photos",
+        "text": "La première photo sert de couverture."
+      }
     }
   },
   "priceAnalysis": {
@@ -365,7 +390,9 @@
     "confirmYes": "Oui, supprimer",
     "cancel": "Annuler",
     "edit": "Modifier",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "complete": "Compléter et publier",
+    "estimated": "{{label}} · estimé ≈ {{price}}"
   },
   "score": {
     "title": "Pourquoi il te correspond",
@@ -774,11 +801,18 @@
     "deleted": "Annonce supprimée.",
     "listTitle": "Mes annonces ({{count}})",
     "emptyTitle": "Aucune annonce",
-    "emptyText": "Ajoutez votre première annonce avec le formulaire.",
+    "emptyText": "Ajoute ta première annonce : elle apparaîtra ici.",
     "edit": "Modifier l’annonce",
     "add": "Ajouter une annonce",
     "title": "Mes annonces",
-    "subtitle": "Publiez, modifiez ou retirez vos annonces."
+    "subtitle": "Les logements que tu proposes à la location.",
+    "new": "Nouvelle annonce",
+    "tabs": {
+      "all": "Toutes ({{count}})",
+      "active": "En ligne ({{count}})",
+      "draft": "Brouillons ({{count}})",
+      "archived": "Retirées ({{count}})"
+    }
   },
   "match": {
     "high": "Très adapté",
