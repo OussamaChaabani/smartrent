@@ -552,7 +552,7 @@
     },
     "nameRequired": "Indique ton nom complet.",
     "created": "Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.",
-    "resetSent": "Un e-mail de réinitialisation t’a été envoyé.",
+    "resetSent": "E-mail envoyé. Regarde ta boîte de réception, et aussi les spams.",
     "welcome": "Bon retour !",
     "intro": "Connecte-toi pour retrouver tes logements.",
     "tabLogin": "Connexion",
@@ -565,7 +565,6 @@
     "submitLogin": "Se connecter",
     "submitSignup": "Créer mon compte",
     "forgot": "Mot de passe oublié ?",
-    "reset": "Réinitialiser",
     "next": "Étape suivante : définir ton profil de recherche.",
     "welcomeSignup": "Crée ton compte",
     "introSignup": "Quelques secondes pour des recommandations faites pour toi.",
@@ -574,7 +573,11 @@
     "headlineText": "Chaque annonce est comparée au marché. Tu vois tout de suite si le prix est juste et si le logement colle à ton quotidien.",
     "secure": "Connexion sécurisée. Tes données restent privées.",
     "showPassword": "Afficher le mot de passe",
-    "hidePassword": "Masquer le mot de passe"
+    "hidePassword": "Masquer le mot de passe",
+    "resetTitle": "Mot de passe oublié ?",
+    "resetIntro": "Pas de souci. Entre ton adresse e-mail et on t’envoie un lien pour en choisir un nouveau.",
+    "sendLink": "Envoyer le lien",
+    "remember": "Tu t’en souviens ?"
   },
   "newPassword": {
     "tooShort": "Le mot de passe doit contenir au moins {{count}} caractères.",

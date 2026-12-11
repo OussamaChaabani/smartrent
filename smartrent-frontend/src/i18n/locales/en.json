@@ -552,7 +552,7 @@
     },
     "nameRequired": "Enter your full name.",
     "created": "Account created. Check your inbox to confirm your address, then sign in.",
-    "resetSent": "A reset email has been sent to you.",
+    "resetSent": "Email sent. Check your inbox, and your spam folder too.",
     "welcome": "Welcome back!",
     "intro": "Sign in to find your homes again.",
     "tabLogin": "Sign in",
@@ -565,7 +565,6 @@
     "submitLogin": "Sign in",
     "submitSignup": "Create my account",
     "forgot": "Forgot your password?",
-    "reset": "Reset",
     "next": "Next step: set up your search profile.",
     "welcomeSignup": "Create your account",
     "introSignup": "A few seconds for recommendations made for you.",
@@ -574,7 +573,11 @@
     "headlineText": "Every listing is compared with the market. You see right away if the price is fair and if the home fits your daily life.",
     "secure": "Secure sign-in. Your data stays private.",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "resetTitle": "Forgot your password?",
+    "resetIntro": "No worries. Enter your email address and we’ll send you a link to choose a new one.",
+    "sendLink": "Send the link",
+    "remember": "Remembered it?"
   },
   "newPassword": {
     "tooShort": "The password must contain at least {{count}} characters.",
