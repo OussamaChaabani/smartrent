@@ -56,7 +56,7 @@ Document de travail pour l'auteur du projet, qui présente SmartRent (soutenance
 - À dire : les textes sont dans trois fichiers de traduction ; l'API ne renvoie que des codes et des paramètres ; un test vérifie que les trois fichiers ont les mêmes clés, les mêmes variables et les six formes du pluriel arabe.
 
 ### 2.8 Pour finir (30 s)
-- Architecture, sécurité (RLS Supabase, jeton vérifié côté Express, clé secrète jamais dans le frontend, service IA non exposé), tests (frontend 146, API 210, IA 369), déploiement (Vercel, Render, Supabase).
+- Architecture, sécurité (RLS Supabase, jeton vérifié côté Express, clé secrète jamais dans le frontend, service IA non exposé), tests (frontend 155, API 217, IA 369), déploiement (Vercel, Render, Supabase).
 
 ## 3. Questions probables et réponses courtes
 

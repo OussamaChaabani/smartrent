@@ -227,8 +227,8 @@ Captures du site en production (https://smartrent-6lhe.vercel.app), en français
 
 | Partie | Outil | Nombre de tests |
 |---|---|---|
-| API Express (routes, score, coût, sécurité, estimation) | Vitest + Supertest | 210 |
-| Frontend (fonctions, services, composants, carte) | Vitest + Testing Library (jsdom) | 146 |
+| API Express (routes, score, coût, sécurité, estimation) | Vitest + Supertest | 217 |
+| Frontend (fonctions, services, composants, carte) | Vitest + Testing Library (jsdom) | 155 |
 | Service IA (collecte, nettoyage, modèles, API) | pytest | 369 |
 
 Essais de bout en bout avec un compte de test, en local puis sur le site en ligne : création, modification, colocation,
