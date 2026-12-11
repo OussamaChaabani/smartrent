@@ -353,6 +353,9 @@
     "title": "Comment ce score est obtenu",
     "ignoredIntro": "Critères non notés, sans effet sur le score :",
     "footnote": "Le score pondère les critères notés selon les priorités de votre profil.",
+    "capDistance": "Trop loin de ton lieu de travail ou d’études : score limité à {{limit}} %",
+    "capSurface": "Logement trop petit pour toi : score limité à {{limit}} %",
+    "capBoth": "Trop loin et trop petit : score limité à {{limit}} %",
     "lines": {
       "budget_ok": "Budget · {{price}} sur {{max}}",
       "budget_over": "Budget · {{price}} pour {{max}} max",

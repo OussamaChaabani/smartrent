@@ -27,3 +27,10 @@ export function scoreLine({ key, code, params = {} }) {
       return t(`score.lines.${code}`)
   }
 }
+
+// Plafond du score : une phrase qui dit pourquoi (distance, surface ou les deux)
+export function capText({ limit, params = {} }) {
+  const failed = params.failed ?? []
+  const key = failed.length > 1 ? 'capBoth' : failed[0] === 'surface' ? 'capSurface' : 'capDistance'
+  return t(`score.${key}`, { limit })
+}

@@ -47,3 +47,12 @@ describe('textes écrits d’après les codes de l’API', () => {
     expect(detailText({ field: 'title', code: 'no_change', params: {} })).toBe('title: No change provided.')
   })
 })
+
+import { capText } from './scoreText'
+describe('plafond du score', () => {
+  it('choisit la phrase selon le critère en échec', () => {
+    expect(capText({ limit: 40, params: { failed: ['distance'] } })).toContain('40')
+    expect(capText({ limit: 40, params: { failed: ['surface'] } })).not.toBe(capText({ limit: 40, params: { failed: ['distance'] } }))
+    expect(capText({ limit: 40, params: { failed: ['distance', 'surface'] } })).not.toBe(capText({ limit: 40, params: { failed: ['surface'] } }))
+  })
+})

@@ -76,6 +76,8 @@ function price(listing) {
   return criterion('price', score, code, { price: rent, estimate })
 }
 
+const HARD_CRITERIA = ['distance', 'surface']
+
 const levelOf = (score) =>
   score >= SCORING.goodFrom ? 'good' : score >= SCORING.partialFrom ? 'partial' : 'weak'
 
@@ -95,10 +97,16 @@ export function compatibility(listing, profile, km) {
   const useWeights = rated.some((r) => r.weight > 0)
   const weightOf = (r) => (useWeights ? r.weight : 1)
   const total = rated.reduce((sum, r) => sum + weightOf(r), 0)
-  const score = Math.round(rated.reduce((sum, r) => sum + r.score * weightOf(r), 0) / total)
+  const average = Math.round(rated.reduce((sum, r) => sum + r.score * weightOf(r), 0) / total)
+
+  // Distance ou surface à 0 : le logement ne convient pas, un bon prix ne rattrape pas (plafond)
+  const failed = rated.filter((r) => weightOf(r) > 0 && HARD_CRITERIA.includes(r.key) && Math.round(r.score) === 0).map((r) => r.key)
+  const capped = failed.length > 0 && average > SCORING.hardFailCap
+  const score = capped ? SCORING.hardFailCap : average
 
   return {
     score,
+    cap: capped ? { code: 'hard_fail', limit: SCORING.hardFailCap, params: { failed } } : null,
     details: rated.map((r) => ({ ...r, score: Math.round(r.score), level: levelOf(r.score) })),
     ignored: results.filter((r) => r.ignored).map(({ key, ignored }) => ({ key, reason: ignored })),
   }
