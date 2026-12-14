@@ -797,7 +797,7 @@ Textes nouveaux ou modifiés depuis `main` (ton plus direct, nouveaux écrans). 
 |---|---|---|
 | `comparer.reading` | Notre avis | رأينا |
 | `comparer.rows.compat` | Te correspond à | درجة توافقه معك |
-| `comparer.rows.flag` | Le prix est… | السعر… |
+| `comparer.rows.flag` | Le prix est… | تقييم السعر |
 | `comparer.rows.total` | Coût réel par mois | التكلفة الفعلية شهريًا |
 | `cost.title` | Ce que tu paieras vraiment | ما ستدفعه فعلًا |
 | `listingForm.back` | Retour | رجوع |
