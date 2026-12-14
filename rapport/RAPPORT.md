@@ -294,6 +294,7 @@ l'entraînement. Leurs loyers avaient été inventés et donnaient des écarts �
 ramenés à ±10 % de l'estimation du modèle, sauf trois annonces gardées pour montrer les drapeaux : ce sont des **données de
 démonstration alignées sur le modèle** (raisonnement circulaire assumé), pas de vraies annonces. L'application n'a donc pas été
 validée sur des annonces réelles d'utilisateurs.
+Les photos des annonces de démonstration sont des photos d'illustration libres de droits (Pixabay).
 
 **Écarts avec la maquette.** Certaines fonctions dessinées dans la maquette ne sont pas réalisées, faute de données ou de temps :
 - un seul lieu important par profil (pas de liste « université, travail, famille ») ;

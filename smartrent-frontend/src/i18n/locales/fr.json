@@ -734,6 +734,7 @@
     "chipFurnished": "Meublé"
   },
   "detail": {
+    "photoCredit": "Photos : Pixabay",
     "approx": "position approximative (centre du quartier)",
     "description": "Description",
     "noDescription": "L’annonce ne contient pas de description.",

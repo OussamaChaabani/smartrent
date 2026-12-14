@@ -48,7 +48,12 @@ function ListingDetail({ listing, context }) {
           <AmenityPills items={pills} />
         </section>
 
-        <div className="detail__photos"><PhotoGallery photos={listing.photos} /></div>
+        <div className="detail__photos">
+          <PhotoGallery photos={listing.photos} />
+          {listing.source === 'seed' && listing.photos?.length > 0 && (
+            <p className="detail__credit"><a href="https://pixabay.com/" target="_blank" rel="noreferrer">{t('detail.photoCredit')}</a></p>
+          )}
+        </div>
 
         {!context.has_location && <LocationNotice />}
 

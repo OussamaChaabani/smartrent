@@ -25,6 +25,11 @@
   gap: var(--space-5);
   min-width: 0;
 }
+.pg-detail .detail__credit {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  text-align: end;
+}
 .pg-detail .detail__title {
   margin-block-end: 6px;
   font-size: var(--title-size-lg);

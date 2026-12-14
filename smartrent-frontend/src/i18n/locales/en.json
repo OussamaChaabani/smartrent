@@ -734,6 +734,7 @@
     "chipFurnished": "Furnished"
   },
   "detail": {
+    "photoCredit": "Photos: Pixabay",
     "approx": "approximate position (district centre)",
     "description": "Description",
     "noDescription": "The listing has no description.",

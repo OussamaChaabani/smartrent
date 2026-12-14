@@ -696,6 +696,7 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 
 | Clé | Français | العربية |
 |---|---|---|
+| `detail.photoCredit` | Photos : Pixabay | الصور: Pixabay |
 | `detail.approx` | position approximative (centre du quartier) | موقع تقريبي (وسط الحي) |
 | `detail.description` | Description | الوصف |
 | `detail.noDescription` | L’annonce ne contient pas de description. | لا يحتوي الإعلان على وصف. |

@@ -20,3 +20,6 @@ Thumbs.db
 
 # PDF du rapport (généré depuis le Word)
 rapport/RAPPORT.pdf
+
+# Photos de démonstration téléchargées de Pixabay (copiées dans Supabase, pas versionnées)
+photos-demo/
