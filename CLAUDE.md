@@ -173,7 +173,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 ## Phase 8 : avancement
 - Tests (fait le 10 déc.) : essais de bout en bout sur le site en ligne (estimation, CORS, 401, IA non exposée, routes de lecture) ;
   tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux : frontend 155, backend 217, IA 369.
-- Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : relecture de l'arabe, essai téléphone, conclusion) ; version Word `rapport/RAPPORT.docx` générée par `python rapport/generer_docx.py` (python-docx, pillow).
+- Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : relecture de l'arabe, essai téléphone, conclusion) ; version Word `rapport/RAPPORT.docx` générée par `python rapport/generer_docx.py` (python-docx, pillow) ; PDF par `rapport/word_vers_pdf.ps1` (Word installé).
 - Données de démonstration : `supabase/seed_realistes.sql` (prix des annonces `seed` ramenés à ±10 % de l'estimation, 3 gardées
   pour montrer les drapeaux ; à exécuter dans Supabase puis `npm run recalcul`). Données de démonstration, pas de vraies annonces.
 - Ordre décidé : tests, rapport, multilingue (fr + en, puis arabe RTL) si le temps le permet, photos en dernier.

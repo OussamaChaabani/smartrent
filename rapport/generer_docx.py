@@ -18,7 +18,14 @@ from docx.shared import Cm, Pt, RGBColor
 from PIL import Image
 
 DOSSIER = Path(__file__).parent
-COUVERTURE = {'Université': '', 'Intitulé du cours': '', 'Encadrant': '', 'Année universitaire': '', 'Réalisé par': ''}
+# Champs de la page de garde ; un champ vide laisse des pointillés
+COUVERTURE = {
+    'Université': '',
+    'Intitulé du cours': '',
+    'Encadrant': '',
+    'Année universitaire': '2026-2027',
+    'Réalisé par': 'Oussama Chaabani',
+}
 BLEU_NUIT = RGBColor(0x0E, 0x1B, 0x33)
 BLEU = RGBColor(0x24, 0x59, 0xE0)
 # Captures : largeur affichée et hauteur maximale (en proportion de la largeur) ; au-delà, on garde le haut
@@ -258,7 +265,8 @@ def convertir():
                 en_ligne(doc.add_paragraph(), texte)
 
     proprietes = doc.core_properties
-    proprietes.title, proprietes.author, proprietes.last_modified_by, proprietes.comments = titre, '', '', ''
+    proprietes.title, proprietes.author = titre, COUVERTURE['Réalisé par']
+    proprietes.last_modified_by, proprietes.comments = '', ''
     doc.save(DOSSIER / 'RAPPORT.docx')
     print('rapport/RAPPORT.docx créé')
 
