@@ -209,7 +209,7 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 | `validation.fields.surface_min` | superficie minimale | المساحة الدنيا |
 | `validation.fields.rooms` | pièces | الغرف |
 | `validation.fields.furnished` | ameublement | التأثيث |
-| `validation.fields.title` | titre | العنوان |
+| `validation.fields.title` | titre | عنوان الإعلان |
 | `validation.fields.property_type` | type de bien | نوع العقار |
 | `validation.fields.district` | quartier | الحي |
 | `validation.fields.address` | adresse | العنوان البريدي |
@@ -267,7 +267,7 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 
 | Clé | Français | العربية |
 |---|---|---|
-| `listingForm.title` | Titre | العنوان |
+| `listingForm.title` | Titre | عنوان الإعلان |
 | `listingForm.titlePlaceholder` | Ex. S+1 meublé | مثال: S+1 مفروش |
 | `listingForm.type` | Type de logement | نوع المسكن |
 | `listingForm.region` | Région | المنطقة |
@@ -299,7 +299,7 @@ Choix de vocabulaire à confirmer : « إيجار » pour *loyer*, « مسكن �
 | `listingForm.errors.rooms` | Le nombre de pièces est invalide. | عدد الغرف غير صالح. |
 | `listingForm.errors.floor` | L’étage doit être un nombre entier (0 pour le rez-de-chaussée). | يجب أن يكون الطابق عددًا صحيحًا (0 للطابق الأرضي). |
 | `listingForm.errors.charges_est` | Les charges doivent être un montant entier en dinars. | يجب أن تكون المصاريف مبلغًا صحيحًا بالدينار. |
-| `listingForm.errors.title` | Le titre doit contenir au moins 3 caractères. | يجب أن يحتوي العنوان على 3 أحرف على الأقل. |
+| `listingForm.errors.title` | Le titre doit contenir au moins 3 caractères. | يجب أن يحتوي عنوان الإعلان على 3 أحرف على الأقل. |
 | `listingForm.errors.region` | Choisissez le gouvernorat du logement. | اختر ولاية المسكن. |
 | `listingForm.errors.priceMissing` | Indiquez le loyer mensuel. | أدخل الإيجار الشهرية. |
 

@@ -1,0 +1,39 @@
+<!-- Modèle « Reset password » de Supabase Auth. Objet : Réinitialise ton mot de passe SmartRent -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F6FA;padding:32px 12px;font-family:'Plus Jakarta Sans',Segoe UI,Helvetica,Arial,sans-serif;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;background:#FFFFFF;border-radius:16px;overflow:hidden;">
+        <tr>
+          <td style="background:#0E1B33;padding:20px 28px;font-size:20px;font-weight:700;color:#FFFFFF;">
+            SmartRent<span style="color:#F2603D;">.</span>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px 28px 8px;color:#0E1B33;">
+            <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0E1B33;">Réinitialise ton mot de passe</h1>
+            <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#0E1B33;">
+              Tu as demandé un nouveau mot de passe pour ton compte SmartRent. Clique sur le bouton pour le choisir.
+            </p>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background:#2459E0;border-radius:10px;">
+                  <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 24px;font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none;">Choisir un nouveau mot de passe</a>
+                </td>
+              </tr>
+            </table>
+            <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#55627A;">
+              Ce lien ne sert qu'une fois et expire rapidement. Si tu n'as rien demandé, ignore ce message : ton mot de passe ne change pas.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:16px 28px 28px;font-size:12px;line-height:1.6;color:#55627A;">
+            Le bouton ne marche pas ? Copie cette adresse dans ton navigateur :<br>
+            <a href="{{ .ConfirmationURL }}" style="color:#2459E0;word-break:break-all;">{{ .ConfirmationURL }}</a>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:16px 0 0;font-size:12px;color:#55627A;">SmartRent, aide à la location en Tunisie (projet académique)</p>
+    </td>
+  </tr>
+</table>

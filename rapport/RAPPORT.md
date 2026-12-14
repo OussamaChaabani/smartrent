@@ -304,6 +304,31 @@ Les photos des annonces de démonstration sont des photos d'illustration libres 
 - pas de suppression de compte depuis l'application ;
 - pas de contact de l'annonceur (aucune information de contact n'est stockée).
 
+**Choix simplifiés par rapport au cahier des charges.** Trois points que le cahier présentait comme possibles ont été traités
+simplement, pour des raisons de données et d'explicabilité :
+- **Recommandation.** Le score est une somme pondérée calculée dans Express, et non un modèle hybride dans le service IA. Aucun
+  historique d'interactions n'existait pour apprendre les goûts, les poids sont réglés par la personne et chaque note peut être
+  expliquée. Pour aller plus loin : enregistrer consultations et favoris en nombre suffisant, puis entraîner un modèle de classement
+  (ou un filtrage collaboratif) dans le service IA et le combiner au score actuel, en mesurant ce qu'il apporte.
+- **Prix atypiques.** Ils sont repérés par l'écart entre le loyer demandé et le loyer estimé (seuils de la section 4), sans
+  algorithme dédié de détection d'anomalies. La règle est lisible et ne demande pas d'exemples étiquetés, mais elle dépend entièrement
+  de la qualité de l'estimation. Pour aller plus loin : une méthode comme Isolation Forest sur le loyer au m² et les caractéristiques,
+  ou une régression par quantiles, évaluée sur des annonces vérifiées à la main.
+- **Coût mensuel global.** Il additionne le loyer, le transport et les charges, sans « autres dépenses » : les annonces ne donnent
+  ni la caution, ni les frais d'agence, ni l'internet. Pour aller plus loin : ajouter ces champs au formulaire de publication et
+  répartir les frais payés une seule fois sur la durée de location prévue.
+
+**Autres limites.**
+- Le nombre de pièces souhaité compte dans le score avec les préférences (équipements), pas comme un critère séparé.
+- L'adresse e-mail n'est pas vérifiée à l'inscription (confirmation désactivée dans Supabase) : on peut créer un compte avec
+  l'adresse d'une autre personne. Pour aller plus loin : activer la confirmation avec un service d'envoi dédié.
+- Les e-mails passent par le service intégré de Supabase, prévu pour les essais (quelques messages par heure, livraison non
+  garantie). Pour aller plus loin : configurer un serveur d'envoi (SMTP) propre au projet.
+- Au 14 décembre 2026, `npm audit` ne signale rien pour l'API et 9 alertes pour le frontend, dont 3 dans des bibliothèques livrées
+  (`react-router`, `i18next`) et les autres dans les outils de développement. Les corriger demande des montées de version majeures,
+  non faites avant le rendu. L'exposition est jugée faible (pas de rendu côté serveur, textes de traduction fixes), sans avoir été
+  éprouvée par un test d'attaque.
+
 **Affichage du prix.** Le badge « Un peu cher » repose sur un seuil de +15 % fixé pour l'affichage : il n'est pas issu du modèle et ne
 modifie ni le drapeau enregistré ni le score. Avec une fourchette qui ne contient qu'un peu plus de la moitié des loyers du test
 (section 4), un écart modéré n'est pas une preuve qu'un loyer est excessif.
