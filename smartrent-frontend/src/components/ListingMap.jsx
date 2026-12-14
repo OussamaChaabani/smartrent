@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { t } from '../i18n'
 import { formatPrice } from '../lib/format'
 import { groupByPosition } from '../lib/mapPoints'
+import { photoUrl } from '../lib/photos'
 import 'leaflet/dist/leaflet.css'
 import './ListingMap.css'
 
@@ -63,8 +64,11 @@ function GroupPopup({ group, from }) {
     <div className="map-popup">
       {group.listings.map((listing) => (
         <Link key={listing.id} to={`/logement/${listing.id}`} state={{ from }} className="map-popup__item">
-          <strong>{listing.title}</strong>
-          <span>{formatPrice(listing.price)}{listing.compatibility ? ` · ${t('map.compatible', { score: listing.compatibility.score })}` : ''}</span>
+          {listing.photos?.[0] && <img className="map-popup__photo" src={photoUrl(listing.photos[0])} alt="" loading="lazy" />}
+          <span className="map-popup__text">
+            <strong>{listing.title}</strong>
+            <span>{formatPrice(listing.price)}{listing.compatibility ? ` · ${t('map.compatible', { score: listing.compatibility.score })}` : ''}</span>
+          </span>
         </Link>
       ))}
       {group.approximate && <p className="map-popup__note">{t('map.approximate')}</p>}
