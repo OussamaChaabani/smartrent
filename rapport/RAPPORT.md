@@ -3,7 +3,8 @@
 Plateforme web d'aide à la location immobilière en Tunisie. Projet académique, 2026.
 
 > **État : version de travail.** Les passages entre crochets [À COMPLÉTER] attendent des éléments que seul l'auteur peut fournir
-> (nom, encadrant, captures d'écran, résultats de la démonstration). Les chiffres viennent des rapports générés par le code
+> (relecture de l'arabe, essai sur téléphone, bilan personnel ; la page de garde de la version Word
+> attend l'université, le cours, l'encadrant et l'année). Les chiffres viennent des rapports générés par le code
 > (`ai-service/rapport/`) et des suites de tests.
 
 ## 1. Contexte et objectifs
@@ -25,11 +26,15 @@ Périmètre : application web uniquement, avec un affichage adapté au télépho
 
 ## 2. Architecture
 
+**Figure 1 – Architecture de la plateforme.**
+
 ```
 React (Vercel) ──► Express (API REST, Render) ──► FastAPI (IA, même conteneur, 127.0.0.1)
      │                    │
      └─ authentification ─┴──► Supabase (PostgreSQL, Auth, Storage)
 ```
+
+**Tableau 1 – Couches et technologies.**
 
 | Couche | Technologie | Rôle |
 |---|---|---|
@@ -68,6 +73,8 @@ moins de 30 lignes pour huit gouvernorats.
 ### 4.1 Méthode
 Six modèles sont comparés par validation croisée (5 plis × 3 répétitions), sur 1 211 lignes ; 302 lignes sont mises de côté
 pour un test final. Les lignes de même profil restent du même côté pour éviter toute fuite.
+
+**Tableau 2 – Comparaison des modèles (validation croisée).**
 
 | Modèle | MAE (DT) | RMSE (DT) | R² |
 |---|---|---|---|
@@ -135,71 +142,105 @@ quartiers du Grand Tunis) : aucun service de géocodage externe.
   erreurs) ; le frontend les traduit avec `i18next`. Un test vérifie que les trois fichiers de traduction ont les mêmes clés,
   les mêmes variables et, pour l'arabe, les six formes de pluriel. [À COMPLÉTER : relecture du texte arabe par l'auteur du projet.]
 
-### Captures d'écran
+### 6.1 Charte graphique et ergonomie
+
+La maquette de l'interface a servi de **point de départ** ; les écrans ont ensuite été adaptés aux données réelles de l'API (aucun
+chiffre de la maquette n'est repris) et au périmètre du projet.
+
+**Tableau 3 – Palette.**
+
+| Rôle | Couleur |
+|---|---|
+| Fond des pages | gris bleuté `#F4F6FA` |
+| Action principale (boutons, liens) | bleu `#2459E0` |
+| Texte, bandeaux | bleu nuit `#0E1B33` |
+| Favoris et compteur | corail `#F2603D` |
+| Prix favorable / prix à vérifier | vert `#0F7B55` / orange `#9A4B06` |
+
+- **Polices** : Plus Jakarta Sans pour les titres et le texte, Noto Sans Arabic pour l'arabe.
+- **Navigation sur ordinateur** : un menu unique, ouvert depuis le logo, qui affiche la page en cours ; « + Publier » et le compte restent visibles.
+- **Navigation sur téléphone** : une barre d'onglets fixe en bas (Rechercher, Carte, Favoris, Profil), avec des zones tactiles d'au moins 44 px.
+- **Mots simples** : l'interface tutoie et préfère les phrases courtes aux termes techniques (« Te correspond à », « Coût réel par mois », « Notre avis »).
+- **Badges de prix** : la couleur accompagne toujours un texte, et le badge reste une aide à la décision.
+
+**Tableau 4 – Badges de prix.**
+
+| Badge | Signification |
+|---|---|
+| Bonne affaire | loyer sous la fourchette conseillée |
+| Prix normal | loyer cohérent avec l'estimation |
+| Un peu cher | loyer cohérent mais supérieur d'au moins 15 % à l'estimation (seuil choisi pour l'affichage, sans effet sur le score) |
+| Cher | loyer au-delà de +50 % |
+| En dessous de l'estimation | loyer sous −35 % : à vérifier |
+
+- **Arabe de droite à gauche** : toute la mise en page est inversée (menu, onglets, cartes, tableaux) grâce aux propriétés CSS logiques ;
+  les chiffres restent occidentaux et les noms de lieux en lettres latines.
+
+### 6.2 Captures d'écran
 
 Captures du site en production (https://smartrent-6lhe.vercel.app), en français et en arabe, sur ordinateur (1280 px) et sur téléphone (390 px). Elles utilisent un compte de test ; le prénom et l'adresse e-mail y sont remplacés avant la capture. Les annonces de la recherche sont des données de test. La barre d'onglets du téléphone, fixe, apparaît parfois au milieu des captures longues : c'est un effet de la capture. Fichiers dans `rapport/captures/`.
 
-**Figure 1 – Connexion avec Google.** Page de connexion : « Continuer avec Google » (OAuth via Supabase Auth) ou e-mail et mot de passe.
+**Figure 2 – Connexion avec Google.** Page de connexion : « Continuer avec Google » (OAuth via Supabase Auth) ou e-mail et mot de passe.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Connexion avec Google (français, ordinateur)](captures/01-connexion-google-fr-bureau.png) | ![Connexion avec Google (arabe, ordinateur)](captures/01-connexion-google-ar-bureau.png) | ![Connexion avec Google (français, téléphone)](captures/01-connexion-google-fr-telephone.png) | ![Connexion avec Google (arabe, téléphone)](captures/01-connexion-google-ar-telephone.png) |
 
-**Figure 2 – Accueil.** Recherche rapide (lieu, budget) et présentation des fonctions ; l'exemple de carte est illustratif.
+**Figure 3 – Accueil.** Recherche rapide (lieu, budget) et présentation des fonctions ; l'exemple de carte est illustratif.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Accueil (français, ordinateur)](captures/02-accueil-fr-bureau.png) | ![Accueil (arabe, ordinateur)](captures/02-accueil-ar-bureau.png) | ![Accueil (français, téléphone)](captures/02-accueil-fr-telephone.png) | ![Accueil (arabe, téléphone)](captures/02-accueil-ar-telephone.png) |
 
-**Figure 3 – Recherche.** Filtres rapides, tri par compatibilité, badges de prix, coût mensuel tout compris.
+**Figure 4 – Recherche.** Filtres rapides, tri par compatibilité, badges de prix, coût mensuel tout compris.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Recherche (français, ordinateur)](captures/03-recherche-fr-bureau.png) | ![Recherche (arabe, ordinateur)](captures/03-recherche-ar-bureau.png) | ![Recherche (français, téléphone)](captures/03-recherche-fr-telephone.png) | ![Recherche (arabe, téléphone)](captures/03-recherche-ar-telephone.png) |
 
-**Figure 4 – Carte.** Même liste affichée sur une carte Leaflet / OpenStreetMap ; repère bleu = lieu du profil.
+**Figure 5 – Carte.** Même liste affichée sur une carte Leaflet / OpenStreetMap ; repère bleu = lieu du profil.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Carte (français, ordinateur)](captures/04-carte-fr-bureau.png) | ![Carte (arabe, ordinateur)](captures/04-carte-ar-bureau.png) | ![Carte (français, téléphone)](captures/04-carte-fr-telephone.png) | ![Carte (arabe, téléphone)](captures/04-carte-ar-telephone.png) |
 
-**Figure 5 – Fiche d'une annonce.** Score expliqué, analyse du prix (estimation, fourchette, écart), coût détaillé ; sur téléphone, le résumé du prix est sous la photo.
+**Figure 6 – Fiche d'une annonce.** Score expliqué, analyse du prix (estimation, fourchette, écart), coût détaillé ; sur téléphone, le résumé du prix est sous la photo.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Fiche d'une annonce (français, ordinateur)](captures/05-fiche-fr-bureau.png) | ![Fiche d'une annonce (arabe, ordinateur)](captures/05-fiche-ar-bureau.png) | ![Fiche d'une annonce (français, téléphone)](captures/05-fiche-fr-telephone.png) | ![Fiche d'une annonce (arabe, téléphone)](captures/05-fiche-ar-telephone.png) |
 
-**Figure 6 – Favoris.** Logements sauvegardés, avec le compteur dans le menu.
+**Figure 7 – Favoris.** Logements sauvegardés, avec le compteur dans le menu.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Favoris (français, ordinateur)](captures/06-favoris-fr-bureau.png) | ![Favoris (arabe, ordinateur)](captures/06-favoris-ar-bureau.png) | ![Favoris (français, téléphone)](captures/06-favoris-fr-telephone.png) | ![Favoris (arabe, téléphone)](captures/06-favoris-ar-telephone.png) |
 
-**Figure 7 – Comparaison.** « Notre avis », valeurs les plus favorables en vert, coût réel par mois.
+**Figure 8 – Comparaison.** « Notre avis », valeurs les plus favorables en vert, coût réel par mois.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Comparaison (français, ordinateur)](captures/07-comparer-fr-bureau.png) | ![Comparaison (arabe, ordinateur)](captures/07-comparer-ar-bureau.png) | ![Comparaison (français, téléphone)](captures/07-comparer-fr-telephone.png) | ![Comparaison (arabe, téléphone)](captures/07-comparer-ar-telephone.png) |
 
-**Figure 8 – Tableau de bord.** Indicateurs, loyers moyens par quartier, budget, recommandations, activité récente.
+**Figure 9 – Tableau de bord.** Indicateurs, loyers moyens par quartier, budget, recommandations, activité récente.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Tableau de bord (français, ordinateur)](captures/08-tableau-de-bord-fr-bureau.png) | ![Tableau de bord (arabe, ordinateur)](captures/08-tableau-de-bord-ar-bureau.png) | ![Tableau de bord (français, téléphone)](captures/08-tableau-de-bord-fr-telephone.png) | ![Tableau de bord (arabe, téléphone)](captures/08-tableau-de-bord-ar-telephone.png) |
 
-**Figure 9 – Mes annonces.** Onglets par statut, nombre de consultations, repère de prix pour l'annonceur.
+**Figure 10 – Mes annonces.** Onglets par statut, nombre de consultations, repère de prix pour l'annonceur.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Mes annonces (français, ordinateur)](captures/09-mes-annonces-fr-bureau.png) | ![Mes annonces (arabe, ordinateur)](captures/09-mes-annonces-ar-bureau.png) | ![Mes annonces (français, téléphone)](captures/09-mes-annonces-fr-telephone.png) | ![Mes annonces (arabe, téléphone)](captures/09-mes-annonces-ar-telephone.png) |
 
-**Figure 10 – Publication d'une annonce.** Formulaire en quatre étapes : lieu, logement, prix (avec estimation), photos.
+**Figure 11 – Publication d'une annonce.** Formulaire en quatre étapes : lieu, logement, prix (avec estimation), photos.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
 | ![Publication d'une annonce (français, ordinateur)](captures/10-publication-fr-bureau.png) | ![Publication d'une annonce (arabe, ordinateur)](captures/10-publication-ar-bureau.png) | ![Publication d'une annonce (français, téléphone)](captures/10-publication-fr-telephone.png) | ![Publication d'une annonce (arabe, téléphone)](captures/10-publication-ar-telephone.png) |
 
-**Figure 11 – Profil.** Préférences, poids des critères et compte ; l'adresse e-mail affichée ici est masquée.
+**Figure 12 – Profil.** Préférences, poids des critères et compte ; l'adresse e-mail affichée ici est masquée.
 
 | Ordinateur, français | Ordinateur, arabe | Téléphone, français | Téléphone, arabe |
 |---|---|---|---|
@@ -225,6 +266,8 @@ Captures du site en production (https://smartrent-6lhe.vercel.app), en français
 
 ## 8. Tests
 
+**Tableau 5 – Tests automatisés.**
+
 | Partie | Outil | Nombre de tests |
 |---|---|---|
 | API Express (routes, score, coût, sécurité, estimation) | Vitest + Supertest | 217 |
@@ -246,15 +289,35 @@ Le service gratuit de Render s'endort après une période d'inactivité : un app
 
 ## 10. Limites et perspectives
 
-**Données de démonstration.** Les 32 annonces de l'application sont des données de test (`source = 'seed'`), exclues de
+**Données de démonstration.** Les 32 annonces de démonstration sont des données de test (`source = 'seed'`), exclues de
 l'entraînement. Leurs loyers avaient été inventés et donnaient des écarts étonnants avec l'estimation (jusqu'à −65 %). Ils ont été
 ramenés à ±10 % de l'estimation du modèle, sauf trois annonces gardées pour montrer les drapeaux : ce sont des **données de
 démonstration alignées sur le modèle** (raisonnement circulaire assumé), pas de vraies annonces. L'application n'a donc pas été
 validée sur des annonces réelles d'utilisateurs.
 
-**Perspectives.** Davantage de données par gouvernorat, notamment hors de la côte ; réentraînement régulier ; modération et recadrage des photos ;
-traduction des noms de lieux (quartiers, gouvernorats, universités) en arabe, aujourd'hui écrits en lettres latines dans les trois langues ;
-traduction des textes saisis par les annonceurs ; fond de carte dédié pour un trafic important ; temps de trajet réels à la place de la distance.
+**Écarts avec la maquette.** Certaines fonctions dessinées dans la maquette ne sont pas réalisées, faute de données ou de temps :
+- un seul lieu important par profil (pas de liste « université, travail, famille ») ;
+- pas de choix du mode de déplacement : le transport est estimé à partir de la seule distance ;
+- la distance est donnée en kilomètres à vol d'oiseau, pas en minutes de trajet ;
+- pas d'alerte de baisse de prix ;
+- pas de suppression de compte depuis l'application ;
+- pas de contact de l'annonceur (aucune information de contact n'est stockée).
+
+**Affichage du prix.** Le badge « Un peu cher » repose sur un seuil de +15 % fixé pour l'affichage : il n'est pas issu du modèle et ne
+modifie ni le drapeau enregistré ni le score. Avec une fourchette qui ne contient qu'un peu plus de la moitié des loyers du test
+(section 4), un écart modéré n'est pas une preuve qu'un loyer est excessif.
+
+**Connexion avec Google.** L'application Google Cloud reste en mode Test : seuls les utilisateurs de test déclarés peuvent l'utiliser
+(section 7). La connexion par e-mail reste ouverte à tous.
+
+**Exploitation.** L'hébergement gratuit de l'API s'endort après une période d'inactivité (premier appel lent) ; les photos n'ont ni
+recadrage ni modération ; l'arabe attend la relecture de son contenu par l'auteur.
+
+**Perspectives.** Davantage de données par gouvernorat, notamment hors de la côte ; réentraînement régulier ; plusieurs lieux importants
+et temps de trajet réels selon le mode de déplacement ; alertes de baisse de prix ; suppression du compte et de ses données ; mise en
+production de la connexion Google ; modération et recadrage des photos ; traduction des noms de lieux (quartiers, gouvernorats,
+universités) en arabe, aujourd'hui écrits en lettres latines dans les trois langues ; traduction des textes saisis par les annonceurs ;
+fond de carte dédié pour un trafic important.
 
 ## 11. Conclusion
 

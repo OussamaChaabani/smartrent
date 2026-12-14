@@ -156,7 +156,7 @@ Français (défaut), anglais, arabe (droite à gauche). Étapes : 7A noyau, 7B c
 - Limites : pas de recadrage ni de glisser-déposer, pas de modération ; un fichier envoyé puis abandonné (formulaire fermé sans enregistrer) reste dans le bucket.
 - Essai réel en ligne (annonce de test supprimée ensuite) : envoi, refus GIF / > 2 Mo / dossier d'autrui, 11 photos refusées, suppression des fichiers.
 
-## Refonte « design v2 » (branche `design-v2`, non fusionnée dans `main`)
+## Refonte « design v2 » (fusionnée dans `main` le 11 déc., branche supprimée)
 Maquette dans `maquettev2/` (hors Git). Palette #F4F6FA / bleu #2459E0 / bleu nuit #0E1B33 / corail #F2603D, police Plus Jakarta Sans, menu du logo (bureau) et barre d'onglets (téléphone), bouton Google (Supabase Auth, configuration Google Cloud à faire par l'utilisateur).
 Écrans refaits : connexion / inscription / mot de passe oublié, recherche (bandeau, filtres rapides, liste ou carte `?carte=1`), cartes verticales, fiche, favoris (+ compteur dans le menu), comparer, dashboard, mes annonces (onglets) et publication en 4 étapes (`/publier`, `/publier/:id`), profil. Badges de prix : « Prix normal », « Bonne affaire », « Un peu cher » (écart ≥ 15 % avec un drapeau `ok`, `lib/priceLevel.js`), « Cher » (drapeau `high`). Textes à la tutoyée.
 
@@ -173,7 +173,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 ## Phase 8 : avancement
 - Tests (fait le 10 déc.) : essais de bout en bout sur le site en ligne (estimation, CORS, 401, IA non exposée, routes de lecture) ;
   tests de composants (jsdom + Testing Library, `components.test.jsx`, `ListingMap.test.jsx`). Totaux : frontend 155, backend 217, IA 369.
-- Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : captures, essai téléphone, conclusion).
+- Rapport : brouillon dans `rapport/RAPPORT.md` (passages [À COMPLÉTER] : relecture de l'arabe, essai téléphone, conclusion) ; version Word `rapport/RAPPORT.docx` générée par `python rapport/generer_docx.py` (python-docx, pillow).
 - Données de démonstration : `supabase/seed_realistes.sql` (prix des annonces `seed` ramenés à ±10 % de l'estimation, 3 gardées
   pour montrer les drapeaux ; à exécuter dans Supabase puis `npm run recalcul`). Données de démonstration, pas de vraies annonces.
 - Ordre décidé : tests, rapport, multilingue (fr + en, puis arabe RTL) si le temps le permet, photos en dernier.
@@ -221,7 +221,7 @@ Supabase : Site URL et Redirect URLs réglés sur l'adresse Vercel. Piège : `CO
 - Ne jamais mettre la clé secrète Supabase (`sb_secret_…` / service_role) dans le frontend ni dans un fichier versionné. Elle va uniquement dans `backend/.env`.
 - Ne jamais afficher, recopier ou committer le contenu des fichiers `.env`.
 - Ne pas lancer `npm audit fix --force` (casse les versions de Vite/esbuild).
-- Garder le design actuel (couleur principale #0F766E, polices Space Grotesk pour les titres et Inter pour le texte).
+- Garder le design actuel (« design v2 » : couleur principale #2459E0, police Plus Jakarta Sans, Noto Sans Arabic en arabe ; variables dans `styles/tokens.css`).
 - Affichage adapté : seuils 640 px (téléphone), 960 px (tablette), 1100 px (menu repliable) ; zones tactiles de 44 px ; titres et marges réglés dans `styles/tokens.css`.
 - Tout texte de l'interface passe par les fichiers de traduction (`src/i18n/locales/fr.json`, `en.json`, `ar.json`) : jamais de texte en dur dans les composants, et l'API ne renvoie que des codes.
 - Le score de compatibilité et le coût global sont calculés côté backend, pas dans React.

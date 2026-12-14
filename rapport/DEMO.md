@@ -102,7 +102,7 @@ Pour la section 8 du rapport (essai sur téléphone), noter l'appareil, le navig
 **Avant le rendu**
 1. **Relire l'arabe** (`rapport/TEXTES_ARABES.md`, 547 clés) et m'envoyer les corrections ; puis compléter dans le rapport la phrase marquée `[À COMPLÉTER]` de la section 6 sur la relecture.
 2. **Tester les e-mails Supabase** : inscription, confirmation, réinitialisation du mot de passe, avec une vraie boîte mail.
-3. **Faire les captures** de la section 4 et les insérer dans la section 6 du rapport.
+3. **Page de garde** : remplir l'université, le cours, l'encadrant et l'année dans `rapport/RAPPORT.docx`.
 4. **Essai sur téléphone** : parcourir le site (voir la liste de la section 4), noter le résultat dans la section 8.
 5. **Rédiger la conclusion** (section 11) : bilan personnel, difficultés, ce qui a été appris.
 6. **Relire le rapport** en entier (chiffres, orthographe, cohérence avec le site en ligne) et le mettre au format demandé par l'établissement.
