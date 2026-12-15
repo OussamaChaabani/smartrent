@@ -2,9 +2,8 @@
 
 Plateforme web d'aide à la location immobilière en Tunisie. Projet académique, 2026.
 
-> **État : version de travail.** Les passages entre crochets [À COMPLÉTER] attendent des éléments que seul l'auteur peut fournir
-> (relecture de l'arabe, essai sur téléphone, bilan personnel ; la page de garde de la version Word
-> attend l'université, le cours, l'encadrant et l'année). Les chiffres viennent des rapports générés par le code
+> **État : version de travail.** Un seul passage reste entre crochets [À COMPLÉTER] : la relecture de l'arabe, que seul l'auteur
+> peut fournir. Les chiffres viennent des rapports générés par le code
 > (`ai-service/rapport/`) et des suites de tests.
 
 ## 1. Contexte et objectifs
@@ -279,7 +278,7 @@ gouvernorat non couvert, annonce sans équipement, service IA arrêté (l'annonc
 chiffres du tableau de bord contre un calcul indépendant sur la base ; vérification de CORS, des routes protégées (401 sans jeton)
 et de la non-exposition du service IA. Toutes les annonces créées pour les essais sont supprimées.
 
-[À COMPLÉTER : résultats de l'essai sur téléphone.]
+Essai réalisé le 15 décembre 2026 sur un iPhone 11 Pro, navigateur Safari, sur https://smartrent-6lhe.vercel.app : connexion avec Google, recherche et carte, fiche d'une annonce, favoris, comparaison et publication d'une annonce avec photo, en français et en arabe (mise en page de droite à gauche). Toutes les fonctions testées marchent, sans débordement à l'écran.
 
 ## 9. Déploiement
 
@@ -347,7 +346,15 @@ fond de carte dédié pour un trafic important.
 
 ## 11. Conclusion
 
-[À COMPLÉTER : bilan personnel, difficultés rencontrées, ce qui a été appris.]
+J'ai conçu et réalisé SmartRent de bout en bout, comme un produit réel : de l'analyse du besoin jusqu'à une application en ligne, testée et documentée. Le point de départ était un constat simple : en Tunisie, il est difficile de savoir si un loyer est juste et si un logement convient vraiment à son quotidien.
+
+Pour y répondre, j'ai construit une plateforme web complète : une interface React en trois langues (français, anglais et arabe de droite à gauche), une API Node.js/Express organisée en couches, une base Supabase protégée par des règles d'accès par ligne, et un service d'intelligence artificielle en Python. J'ai constitué moi-même le jeu de données (1 464 annonces collectées dans le respect des conditions des sites, et 120 réponses à un formulaire), puis je l'ai nettoyé et j'ai comparé quatre modèles avant de retenir le Gradient Boosting, avec une erreur moyenne de 383 DT.
+
+J'ai suivi une démarche professionnelle : un travail par phases, un dépôt Git avec un historique clair, des tests automatisés (155 côté interface, 217 côté API, 369 côté IA), un déploiement continu sur Vercel et Render, et une attention constante à la sécurité (clés secrètes jamais exposées, données personnelles exclues).
+
+Les principales difficultés ont été la collecte des données, la qualité des annonces, la mise en ligne de plusieurs services qui doivent se faire confiance, et la prise en charge de l'arabe. Chacune m'a appris à faire des choix raisonnés : préférer un modèle que l'on peut expliquer, montrer une fourchette plutôt qu'un prix unique, et ne rien afficher plutôt qu'un faux signal.
+
+Ce projet m'a permis de maîtriser tout le cycle d'une application moderne. Plusieurs améliorations restent possibles : couvrir les 24 gouvernorats avec plus de données, calculer le temps de trajet réel, envoyer des alertes de baisse de prix et ouvrir la connexion Google à tous les utilisateurs.
 
 ## Annexes
 - A. Rapport statistique des données : `ai-service/rapport/statistiques.md`

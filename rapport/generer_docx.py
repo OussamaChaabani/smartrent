@@ -22,7 +22,7 @@ DOSSIER = Path(__file__).parent
 COUVERTURE = {
     'Université': 'Université de Monastir',
     'Établissement': 'Institut Supérieur d\'Informatique et de Mathématiques de Monastir (ISIMM)',
-    'Intitulé du cours': '',
+    'Intitulé du cours': 'Projet universitaire',
     'Encadrant': 'M. Nizar Omhani',
     'Année universitaire': '2026-2027',
     'Réalisé par': 'Oussama Chaabani',
