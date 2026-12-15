@@ -20,9 +20,10 @@ from PIL import Image
 DOSSIER = Path(__file__).parent
 # Champs de la page de garde ; un champ vide laisse des pointillés
 COUVERTURE = {
-    'Université': '',
+    'Université': 'Université de Monastir',
+    'Établissement': 'Institut Supérieur d\'Informatique et de Mathématiques de Monastir (ISIMM)',
     'Intitulé du cours': '',
-    'Encadrant': '',
+    'Encadrant': 'M. Nizar Omhani',
     'Année universitaire': '2026-2027',
     'Réalisé par': 'Oussama Chaabani',
 }
@@ -176,6 +177,7 @@ def page_de_garde(doc, titre, sous_titre):
         valeur.font.size = Pt(13)
 
     a_remplir('Université')
+    a_remplir('Établissement')
     a_remplir('Intitulé du cours')
     centre(titre.split(' — ')[0], 40, True, BLEU, avant=110)
     centre('Rapport de projet', 18, avant=4)
