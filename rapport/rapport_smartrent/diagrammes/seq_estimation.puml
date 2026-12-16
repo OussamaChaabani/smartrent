@@ -1,0 +1,25 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 24
+skinparam SequenceMessageFontSize 24
+skinparam ParticipantFontSize 24
+skinparam ActorFontSize 24
+hide footbox
+actor "Annonceur" as U
+participant "Interface" as R
+participant "API Express" as A
+participant "Service IA\nFastAPI" as IA
+database "PostgreSQL" as D
+U -> R : publie son annonce
+R -> A : POST /api/listings (JWT)
+A -> D : enregistre l'annonce\n(jeton de la personne)
+A -> IA : POST /predict\n(clé partagée)
+alt logement couvert
+  IA --> A : estimation, fourchette,\nécart, drapeau
+else non couvert
+  IA --> A : indisponible et raison
+end
+A -> D : enregistre l'estimation\n(clé secrète du serveur)
+A --> R : annonce avec estimation
+R --> U : affiche le résultat
+@enduml
