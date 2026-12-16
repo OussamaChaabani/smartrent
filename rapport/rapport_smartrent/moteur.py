@@ -600,7 +600,7 @@ class Rapport:
         droite = Cm(LARGEUR_TEXTE)
         niveaux = (  # niveau, taille, gras, retrait, position du titre, points de suite, avant
             (1, 12, True, 0, 0.6, False, 12), (2, 11.5, False, 0.6, 1.7, True, 2), (3, 11.5, False, 1.7, 3.1, True, 1),
-            (4, 11.5, False, 0.4, 1.6, True, 2), (5, 11.5, False, 0.4, 1.6, True, 2))
+            (4, 11.5, False, 0.4, 1.6, True, 1), (5, 11.5, False, 0.4, 1.6, True, 1))
         for n, taille, gras, retrait, position, points, avant in niveaux:
             s = style(f'toc {n}')
             s.element.styleId = f'TOC{n}'  # identifiant que Word attend pour ses styles de sommaire

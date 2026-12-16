@@ -151,7 +151,7 @@ def ecrire(r):
         'découpe le travail en phases numérotées de 0 à 8, menées une à la fois selon le cycle de la figure '
         '{fig:demarche}. Les méthodes agiles conçues pour une équipe, avec des rôles distincts, n’ont pas été '
         'reprises telles quelles. Le tableau {tab:adaptation} précise ce qui en a été gardé.')
-    r.figure('demarche', 'images/diagrammes/demarche.png', 'Cycle suivi pour chaque phase', largeur=9.5,
+    r.figure('demarche', 'images/diagrammes/demarche.png', 'Cycle suivi pour chaque phase', largeur=14,
              hauteur=7.8)
     r.tableau('adaptation', 'Adaptation de la démarche à un développeur seul', ['Élément', 'Application au projet'],
               [['Backlog', 'Besoins écrits en user stories et priorisés avec MoSCoW {ref:moscow}.'],

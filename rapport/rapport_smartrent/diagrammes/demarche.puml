@@ -1,18 +1,17 @@
 @startuml
 !include _style.iuml
-|Démarche suivie pour chaque phase|
-start
-:Rédiger le plan de la phase;
-:Valider le plan;
-:Développer la fonctionnalité\net écrire ses tests;
-:Vérifier la construction et les tests\n(npm run build, npm test, pytest);
-:Essayer dans le navigateur;
-if (Résultat conforme ?) then (oui)
-  :Enregistrer un commit Git;
-  :Passer à la phase suivante;
-  stop
-else (non)
-  :Corriger et recommencer l'essai;
-  detach
-endif
+skinparam defaultFontSize 16
+skinparam ActivityFontSize 16
+rectangle "1. Rédiger le plan\nde la phase" as a #E6E6FF
+rectangle "2. Valider le plan" as b #E6E6FF
+rectangle "3. Développer et\nécrire les tests" as c #E6E6FF
+rectangle "4. Vérifier la construction\net les tests" as d #E6E6FF
+rectangle "5. Essayer dans\nle navigateur" as e #E6E6FF
+rectangle "6. Commit Git,\nphase suivante" as f #E6E6FF
+a -right-> b
+b -right-> c
+c -down-> d
+e <-right- d
+f <-right- e : conforme
+e -up-> c : non conforme
 @enduml
