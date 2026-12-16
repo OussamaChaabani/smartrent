@@ -1,0 +1,42 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam ComponentFontSize 20
+skinparam ArtifactFontSize 20
+skinparam NodeFontSize 20
+skinparam PackageFontSize 20
+skinparam CloudFontSize 20
+skinparam FrameFontSize 20
+skinparam DatabaseFontSize 20
+node "Appareil de l'utilisateur\n(ordinateur ou téléphone)" as client {
+  artifact "Navigateur :\napplication React" as web
+}
+cloud "Vercel" as vercel {
+  artifact "Fichiers statiques\nde l'interface" as statique
+}
+node "Render : un conteneur Docker" as render {
+  component "API Express\n(Node.js 22)\nport public" as api
+  component "Service IA FastAPI\n(Python 3.12)\n127.0.0.1:8000" as ia
+  artifact "Modèle\nGradient Boosting" as modele
+}
+frame "Supabase" as supa {
+  component "Auth" as auth
+  database "PostgreSQL\n(RLS)" as db
+  component "Storage\n(photos)" as storage
+}
+cloud "Services externes" as ext {
+  component "Google OAuth" as google
+  component "Tuiles\nOpenStreetMap" as osm
+}
+statique -down-> web : HTTPS
+web -down-> api : HTTPS / JSON\n+ jeton JWT
+api -right-> ia : HTTP local\n+ clé partagée
+ia -down-> modele
+api -down-> db : lecture, écriture
+api --> storage : suppression\nde photos
+web --> auth : connexion
+web --> storage : envoi de photos
+auth --> google
+web --> osm : fond de carte
+@enduml

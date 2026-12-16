@@ -1,0 +1,44 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Visiteur" as V
+actor "Utilisateur\n(locataire)" as U
+actor "Annonceur" as A
+actor "Google" as G <<externe>>
+actor "Service IA" as IA <<système>>
+A -up-|> U
+rectangle "SmartRent" {
+  usecase "Créer un compte" as inscrire
+  usecase "Se connecter" as connecter
+  usecase "Réinitialiser le\nmot de passe" as mdp
+  usecase "S'authentifier" as auth
+  usecase "Gérer son profil" as profil
+  usecase "Rechercher des logements\n(liste et carte)" as rech
+  usecase "Consulter la fiche\nd'un logement" as fiche
+  usecase "Gérer ses favoris" as fav
+  usecase "Comparer des logements" as comp
+  usecase "Consulter le\ntableau de bord" as dash
+  usecase "Gérer ses annonces\net leurs photos" as annonces
+  usecase "Estimer le loyer" as estim
+}
+V -- inscrire
+V -- connecter
+V -- mdp
+U -- profil
+U -- rech
+U -- fiche
+U -- fav
+U -- comp
+U -- dash
+A -- annonces
+connecter -up- G
+estim -- IA
+annonces ..> estim : <<include>>
+profil ..> auth : <<include>>
+rech ..> auth : <<include>>
+fiche ..> auth : <<include>>
+fav ..> auth : <<include>>
+comp ..> auth : <<include>>
+dash ..> auth : <<include>>
+annonces ..> auth : <<include>>
+@enduml

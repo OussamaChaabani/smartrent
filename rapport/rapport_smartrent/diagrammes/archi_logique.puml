@@ -1,0 +1,46 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam ComponentFontSize 20
+skinparam ArtifactFontSize 20
+skinparam NodeFontSize 20
+skinparam PackageFontSize 20
+skinparam CloudFontSize 20
+skinparam FrameFontSize 20
+skinparam DatabaseFontSize 20
+package "Interface (React 18 + Vite)" as front {
+  component "Pages et\ncomposants" as pages
+  component "Contexte et hooks\n(session, favoris)" as hooks
+  component "services/\nappels à l'API" as services
+  component "i18n\n(fr, en, ar)" as i18n
+}
+package "API (Express)" as back {
+  component "routes" as routes
+  component "middlewares\n(JWT, validation, erreurs)" as mw
+  component "controllers" as ctrl
+  component "services\n(règles métier)" as srv
+  component "domain\n(score, coût, distance)" as dom
+  component "data\n(accès Supabase)" as data
+}
+package "Service IA (FastAPI)" as ia {
+  component "api\n(/health, /predict)" as iaapi
+  component "modele\n(estimation, fourchette)" as iam
+  component "preparation\n(mêmes transformations)" as prep
+}
+database "Supabase" as db
+
+i18n <-right- pages
+pages -right-> hooks
+hooks -right-> services
+services --> routes : HTTPS
+routes -right-> mw
+mw -right-> ctrl
+ctrl --> srv
+dom <-left- srv
+srv --> data
+data --> db
+srv --> iaapi : estimation
+iaapi --> iam
+iam --> prep
+@enduml
