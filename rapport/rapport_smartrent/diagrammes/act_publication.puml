@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 16
+|Annonceur|
+start
+:Remplir les 4 étapes\n(lieu, logement, loyer, photos);
+|Interface|
+:Réduire les photos et les\nenvoyer au stockage;
+:Envoyer l'annonce à l'API;
+|API Express|
+:Vérifier le jeton et les valeurs;
+if (Valeurs valides ?) then (non)
+  |Interface|
+  :Afficher les champs à corriger;
+  stop
+else (oui)
+endif
+|API Express|
+:Enregistrer l'annonce;
+if (Service IA disponible ?) then (oui)
+  |Service IA|
+  :Estimer le loyer et la\nfourchette, ou dire pourquoi\nce n'est pas possible;
+  |API Express|
+  :Enregistrer l'estimation;
+else (non)
+  :Garder l'annonce\nsans estimation;
+endif
+|Interface|
+:Afficher l'annonce;
+stop
+@enduml

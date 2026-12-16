@@ -1,0 +1,34 @@
+@startuml
+!include _style.iuml
+skinparam defaultFontSize 25
+skinparam SequenceMessageFontSize 25
+skinparam ParticipantFontSize 25
+skinparam ActorFontSize 25
+skinparam SequenceArrowThickness 1.5
+hide footbox
+actor "Utilisateur" as U
+participant "Interface\nReact" as R
+participant "Supabase\nAuth" as S
+participant "Google" as G
+participant "API\nExpress" as A
+database "PostgreSQL" as D
+U -> R : « Continuer avec Google »
+R -> S : signInWithOAuth\n(google, adresse de retour)
+S -> G : redirection vers\nla page de Google
+U -> G : choisit son compte\net accepte
+G --> S : code d'autorisation
+S -> G : échange le code\n(secret du client)
+G --> S : identité (nom, e-mail)
+opt premier accès
+  S -> D : création du compte
+  D -> D : déclencheur handle_new_user :\ncrée le profil
+end
+S --> R : retour à l'application\navec une session (JWT)
+R -> A : GET /api/profile (Bearer JWT)
+A -> S : vérifie le jeton
+S --> A : identifiant de la personne
+A -> D : lit le profil (règles RLS)
+D --> A : profil
+A --> R : profil
+R --> U : page demandée
+@enduml

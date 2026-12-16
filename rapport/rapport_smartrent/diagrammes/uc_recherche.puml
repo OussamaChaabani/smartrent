@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Utilisateur" as U
+actor "Annonceur" as A
+rectangle "Recherche, décision et annonces" {
+  usecase "Rechercher des\nlogements" as rech
+  usecase "Filtrer et trier" as filt
+  usecase "Voir la carte" as carte
+  usecase "Consulter une fiche" as fiche
+  usecase "Ajouter aux favoris" as fav
+  usecase "Comparer 2 à 4\nlogements" as comp
+  usecase "Enregistrer la\ncomparaison" as save
+  usecase "Consulter le tableau\nde bord" as dash
+  usecase "Publier une annonce" as pub
+  usecase "Modifier ou retirer\nson annonce" as mod
+  usecase "Ajouter des photos" as photo
+}
+U -- rech
+U -- fiche
+U -- fav
+U -- comp
+U -- dash
+rech <.. filt : <<extend>>
+rech <.. carte : <<extend>>
+comp <.. save : <<extend>>
+pub -- A
+mod -- A
+pub <.. photo : <<extend>>
+mod <.. photo : <<extend>>
+@enduml

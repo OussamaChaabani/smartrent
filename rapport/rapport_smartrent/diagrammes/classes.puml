@@ -1,0 +1,52 @@
+@startuml
+!include _style.iuml
+hide circle
+hide methods
+left to right direction
+class "Profil (profiles)" as P {
+  id : uuid
+  full_name : texte
+  status : texte
+  budget_max : entier
+  workplace_name, lat, lng
+  region : texte
+  distance_max_km, surface_min
+  rooms, furnished
+  want_parking, want_transport…
+  w_budget, w_distance, w_surface
+  w_equipment, w_price
+}
+class "Annonce (listings)" as L {
+  id : uuid
+  title, property_type
+  region, district, address
+  lat, lng
+  price : entier
+  surface, rooms, bedrooms, floor
+  furnished, parking, heating…
+  description : texte
+  photos : liste
+  status : draft | active | archived
+  estimated_price, estimate_low
+  estimate_high, price_gap_pct
+  price_flag, estimate_status
+  source : texte
+}
+class "Favori (favorites)" as F {
+  created_at : date
+}
+class "Consultation (listing_views)" as V {
+  viewed_at : date
+}
+class "Comparaison (comparisons)" as C {
+  listing_ids : 2 à 4 identifiants
+  created_at : date
+}
+P "0..1" -- "*" L : publie >
+P "1" -- "*" F
+F "*" -- "1" L
+P "1" -- "*" V
+V "*" -- "1" L
+P "1" -- "*" C
+C ..> L : référence
+@enduml

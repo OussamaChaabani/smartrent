@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Visiteur" as V
+actor "Utilisateur" as U
+actor "Google" as G <<externe>>
+rectangle "Compte et profil" {
+  usecase "S'inscrire par\ne-mail" as ins
+  usecase "Se connecter par\ne-mail" as con
+  usecase "Se connecter\navec Google" as goo
+  usecase "Réinitialiser le\nmot de passe" as mdp
+  usecase "Créer le profil" as cp
+  usecase "Modifier son profil\net ses priorités" as prof
+  usecase "Choisir la langue" as lang
+  usecase "Se déconnecter" as dec
+}
+V -- ins
+V -- con
+V -- goo
+V -- mdp
+goo -- G
+ins ..> cp : <<include>>
+goo ..> cp : <<extend>>\n(premier accès)
+U -- prof
+U -- lang
+U -- dec
+@enduml
