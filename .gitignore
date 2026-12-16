@@ -23,3 +23,8 @@ rapport/RAPPORT.pdf
 
 # Photos de démonstration téléchargées de Pixabay (copiées dans Supabase, pas versionnées)
 photos-demo/
+
+# Rapport précédent et documents de référence (données personnelles de tiers) : jamais dans Git
+rapport/reference/
+# PDF du nouveau rapport (généré depuis le Word)
+rapport/RAPPORT_SmartRent.pdf
