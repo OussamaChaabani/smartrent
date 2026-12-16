@@ -1,0 +1,18 @@
+@startuml
+!include _style.iuml
+|Démarche suivie pour chaque phase|
+start
+:Rédiger le plan de la phase;
+:Valider le plan;
+:Développer la fonctionnalité\net écrire ses tests;
+:Vérifier la construction et les tests\n(npm run build, npm test, pytest);
+:Essayer dans le navigateur;
+if (Résultat conforme ?) then (oui)
+  :Enregistrer un commit Git;
+  :Passer à la phase suivante;
+  stop
+else (non)
+  :Corriger et recommencer l'essai;
+  detach
+endif
+@enduml

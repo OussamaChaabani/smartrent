@@ -1,0 +1,36 @@
+@startgantt
+skinparam dpi 220
+skinparam defaultFontName "Times New Roman"
+language fr
+printscale daily zoom 0.8
+hide footbox
+Project starts 2026-11-25
+<style>
+ganttDiagram {
+  task {
+    BackGroundColor #9999E6
+    LineColor #5B5BB0
+    FontSize 20
+  }
+}
+</style>
+[Cahier des charges et maquette] starts 2026-11-25 and ends 2026-11-28
+[Phase 0 : organisation du dépôt] starts 2026-11-29 and ends 2026-11-29
+[Phase 1 : authentification] starts 2026-11-29 and ends 2026-11-29
+[Phase 2 : nettoyage de l'interface] starts 2026-11-29 and ends 2026-11-29
+[Phases 3 et 4 : API et raccordement] starts 2026-11-29 and ends 2026-11-29
+[Formulaire des loyers] starts 2026-11-29 and ends 2026-11-30
+[Collecte des annonces] starts 2026-11-30 and ends 2026-11-30
+[Phase 5 : intelligence artificielle] starts 2026-11-30 and ends 2026-12-08
+[Phase 6 : carte et tableau de bord] starts 2026-12-08 and ends 2026-12-08
+[Déploiement] starts 2026-12-08 and ends 2026-12-10
+[Phase 7 : multilingue] starts 2026-12-10 and ends 2026-12-10
+[Phase 6 : photos] starts 2026-12-10 and ends 2026-12-10
+[Refonte du design et connexion Google] starts 2026-12-10 and ends 2026-12-11
+[Tests de l'ensemble] starts 2026-12-10 and ends 2026-12-11
+[Phase 8 : finalisation et rapport] starts 2026-12-14 and ends 2026-12-30
+[Préparation de la soutenance] starts 2026-12-26 and ends 2026-12-31
+[Phase 8 : finalisation et rapport] is colored in #9999E6/#5B5BB0
+[Préparation de la soutenance] is colored in #E6E6FF/#5B5BB0
+2026-12-16 is colored in #FFD9A0
+@endgantt

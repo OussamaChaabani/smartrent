@@ -140,7 +140,10 @@ class Rapport:
             elif morceau.startswith('__'):
                 morceau, i = morceau[2:-2], True
             r = paragraphe.add_run(morceau)
-            r.bold, r.italic = g, i
+            if g:
+                r.bold = True
+            if i:
+                r.italic = True
             if taille:
                 r.font.size = Pt(taille)
             if c is not None:
@@ -185,7 +188,8 @@ class Rapport:
             self._runs(p, ('—\t' if niveau == 0 else '•\t') + texte)
 
     def _tc(self, paragraphe, texte, drapeau, niveau):
-        champ(paragraphe, f'TC "{texte.replace(chr(34), chr(39))}" \\f {drapeau} \\l {niveau}')
+        texte = re.sub(r'([«»“”"])', r'\\\1', texte)
+        champ(paragraphe, f'TC "{texte}" \\f {drapeau} \\l {niveau}')
 
     def _intertitre(self, texte, taille=17, avant=18, apres=10, style='Titre libre'):
         return self._par(texte, style=style, taille=taille, avant=avant, apres=apres)
@@ -317,7 +321,7 @@ class Rapport:
                     self._cellule(cellule, texte, 'c', taille, gras=True, fond=MAUVE)
                 else:
                     self._cellule(cellule, texte, aligne[i], taille, gras=premiere_grasse and i == 0)
-                if n <= 2 and len(lignes) > 1:  # garder l'en-tête avec les premières lignes
+                if (n <= 2 or len(lignes) <= 8) and n < len(lignes):  # petit tableau d'un seul tenant, sinon en-tête lié
                     cellule.paragraphs[0].paragraph_format.keep_with_next = True
         for col in fusion:
             debut = 1
@@ -401,7 +405,8 @@ class Rapport:
         r.bold, r.font.small_caps = True, True
         p.add_run().add_picture(str(barre), width=Cm(6.2), height=Cm(0.25))
         p = self._par(style='Titre chapitre')
-        p.add_run(titre)
+        # en français de France, Word peut retirer les accents des petites majuscules : langue fr-CA pour ce titre
+        p.add_run(titre)._r.get_or_add_rPr().append(el('w:lang', val='fr-CA'))
         self._tc(p, f'{numero}\t{titre}', 'C', 1)
         bordure(p, top=('single', 3, 8), bottom=('single', 3, 8))
         self._par('Sommaire :', style='Titre libre', taille=17, avant=170, apres=8)

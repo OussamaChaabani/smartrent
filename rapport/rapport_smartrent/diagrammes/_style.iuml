@@ -1,0 +1,27 @@
+!pragma layout smetana
+skinparam dpi 220
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #333333
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor white
+skinparam UsecaseBorderColor #5B5BB0
+skinparam UsecaseBackgroundColor #E6E6FF
+skinparam ClassBorderColor #5B5BB0
+skinparam ClassBackgroundColor white
+skinparam ClassHeaderBackgroundColor #CCCCFF
+skinparam ActivityBorderColor #5B5BB0
+skinparam ActivityBackgroundColor #E6E6FF
+skinparam ActivityDiamondBorderColor #5B5BB0
+skinparam ActivityDiamondBackgroundColor white
+skinparam ParticipantBorderColor #5B5BB0
+skinparam ParticipantBackgroundColor #E6E6FF
+skinparam SequenceLifeLineBorderColor #777777
+skinparam NodeBackgroundColor white
+skinparam ComponentBackgroundColor #E6E6FF
+skinparam ComponentBorderColor #5B5BB0
+skinparam PackageBorderColor #777777
+skinparam NoteBackgroundColor #FFF8DC
+skinparam NoteBorderColor #999999

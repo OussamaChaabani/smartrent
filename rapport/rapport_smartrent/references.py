@@ -12,6 +12,8 @@ REFERENCES = {
     'tayara': web('Tayara — petites annonces en Tunisie', 'https://www.tayara.tn/'),
     'tecnocasa': web('Tecnocasa Tunisie — annonces immobilières', 'https://www.tecnocasa.tn/'),
     'immobiliere': web('Immobiliere.tn — annonces immobilières en Tunisie', 'https://immobiliere.tn/'),
+    'mubawabapp': web('Mubawab Tunisie — fiche de l’application sur l’App Store',
+                      'https://apps.apple.com/tn/app/mubawab-tunisie/id1488483823'),
     # Méthodes
     'tdsp': web('Microsoft. __Team Data Science Process__ (dépôt de référence)', 'https://github.com/Azure/Microsoft-TDSP'),
     'moscow': web('ProductPlan. __MoSCoW Prioritization__', 'https://www.productplan.com/glossary/moscow-prioritization/'),
