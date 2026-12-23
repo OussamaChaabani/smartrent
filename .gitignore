@@ -28,3 +28,6 @@ photos-demo/
 rapport/reference/
 # PDF du nouveau rapport (généré depuis le Word)
 rapport/RAPPORT_SmartRent.pdf
+
+# Vidéos de démonstration (trop lourdes pour Git)
+rapport/video/
